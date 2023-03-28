@@ -1,15 +1,16 @@
-import time
 import argparse
+import time
 
 from fast_logger import FastLogger
 from normal_logger import NormalLogger
+from rsyslog_logger import RsyslogLogger
 from stdout_logger import StdoutLogger
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('system')
     args = parser.parse_args()
-    #print(args.system)
+    # print(args.system)
 
     if args.system == 'stdout':
         # ubu: 449 436 517
@@ -24,6 +25,10 @@ if __name__ == '__main__':
         # ubu: 3694 3903 4262
         # win: 2618 2550 2718
         fl = NormalLogger()
+    elif args.system == 'rsyslog':
+        # ubu: 3694 3903 4262
+        # win: 2618 2550 2718
+        fl = RsyslogLogger()
     else:
         print(f'unknown system: {args.system}, choose stdout, fast, normal')
         exit(1)
