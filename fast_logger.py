@@ -7,6 +7,7 @@ class FastLogger:
     def __init__(self):
         self._max_count = 10
         self._filename = 'fastlogger.log'
+        self._loop_delay = 0.250
 
         self._queue = queue.Queue()
         self._thread = threading.Thread(target=self._runner)
@@ -25,7 +26,7 @@ class FastLogger:
     def _runner(self):
         while not self._finished:
             if self._queue.qsize() < self._max_count:
-                time.sleep(0.5)
+                time.sleep(self._loop_delay)
                 continue
 
             self._save()
