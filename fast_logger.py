@@ -2,12 +2,16 @@ import queue
 import threading
 import time
 
+
 class FastLogger:
     def __init__(self):
+        self._max_count = 10
+        self._filename = 'fastlogger.log'
+
         self._queue = queue.Queue()
         self._thread = threading.Thread(target=self._runner)
         self._finished = False
-        self._fp = open('fastlogger.log', 'w')
+        self._fp = open(self._filename, 'w')
         self._thread.start()
         time.sleep(0.1)
 
@@ -20,7 +24,7 @@ class FastLogger:
 
     def _runner(self):
         while not self._finished:
-            if self._queue.qsize() < 10:
+            if self._queue.qsize() < self._max_count:
                 time.sleep(0.5)
                 continue
 
