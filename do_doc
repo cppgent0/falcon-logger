@@ -1,0 +1,11 @@
+#! /bin/bash
+
+source set_common.sh
+cmn_setup_outdir
+cmn_setup_outfile
+cmn_clean_out doc
+
+cmn_run_doxygen
+
+cmn_log_overall 'do_doc'
+exit "${OVERALLRC}"

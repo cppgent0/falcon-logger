@@ -1,0 +1,13 @@
+{
+  // === basic related
+  "SRS-001": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "If create_xx() is not called, the values shall be created as if create_xx() was called"
+  },
+  "SRS-002": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "If create_xx() is called and the stat already exists, the create_xx() shall be ignored"
+  }
+}

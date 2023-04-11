@@ -29,8 +29,6 @@ class RsyslogLogger:
         self._logger.debug(msg)
 
 
-
-
 def create_logger(app_name, log_level=logging.DEBUG, stdout=True, syslog=False, file=False):
     # create logger
     logger = logging.getLogger(app_name)

@@ -1,0 +1,13 @@
+#! /bin/bash
+
+source set_common.sh
+
+rm -rf out
+rm -rf venv
+rm -rf dist
+rm -rf .pytest_cache
+rm -rf "${cmn_mod_dir_name}.egg-info"
+find . -not \( -path venv -prune \) -name "__pycache__" -exec rm -rf {} \;
+
+rm -f .coverage
+rm -f "${cmn_mod_dir_name}/lib/build_info.py"

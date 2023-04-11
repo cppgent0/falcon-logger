@@ -1,0 +1,60 @@
+#! /bin/bash
+
+source set_common.sh
+
+# --------------------
+# run setup
+# Note: currently unused
+function pip_setup() {
+  # install latest common modules
+  ./do_update
+}
+
+# --------------------
+# run the unit tests for named modules
+function run_verification() {
+  cmn_log_start 'run verification tests'
+
+  # TODO make this a CLI arg if possible
+  export VER_LOCAL=1
+  cmn_set_coverage_opts
+  pytest ${COV_SRC} ${COV_OPTS} ${modules} $@ | cmn_tee
+  cmn_check_rc ${tag}
+}
+
+# --------------------
+# run report
+function run_report() {
+  cmn_log_start 'run report'
+  # no coverage
+  $pyexe ver/gen_report.py | cmn_tee
+  cmn_check_rc 'report'
+}
+
+# --------------------
+# ---- Main
+tag=ver
+
+modules=""
+modules+="ver/test_tp001_basic.py "
+modules+="ver/test_tp002_average.py "
+modules+="ver/test_tp003_counter.py "
+modules+="ver/test_tp004_minmax.py "
+modules+="ver/test_tp005_stddev.py "
+modules+="ver/test_tp006_report.py "
+modules+="ver/test_tp007_report_minimal.py "
+modules+="ver/test_tp008_report_minimal_nohdrs.py "
+modules+="ver/test_tp009_stddev_accuracy.py "
+
+COV_SRC="--cov=${cmn_mod_dir_name}/lib"
+
+# run tests
+cmn_main_setup
+cmn_run_setup
+cmn_clean_out ver
+run_verification $@
+run_report
+cmn_run_coverage
+
+cmn_log_overall 'do_ver'
+exit "${OVERALLRC}"

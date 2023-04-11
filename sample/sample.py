@@ -1,10 +1,14 @@
 import argparse
+import os
+import sys
 import time
 
-from fast_logger import FastLogger
+sys.path.insert(0, os.path.join('fast_logger', 'lib'))
+
 from normal_logger import NormalLogger
 from rsyslog_logger import RsyslogLogger
 from stdout_logger import StdoutLogger
+from fast_logger import FastLogger
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
@@ -31,10 +35,10 @@ if __name__ == '__main__':
         fl = RsyslogLogger()
     else:
         print(f'unknown system: {args.system}, choose stdout, fast, normal')
-        exit(1)
+        sys.exit(1)
 
     start_time = time.time()
-    for i in range(100_000):
+    for i in range(100):
         fl.debug(f'{i}: test')
     fl.term()
     end_time = time.time()

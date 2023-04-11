@@ -1,0 +1,21 @@
+#! /bin/bash
+
+source set_common.sh
+
+# --------------------
+# run sample
+function run_it() {
+  $pyexe sample/sample.py $@
+  cmn_check_rc 'sample'
+}
+
+# --------------------
+# ---- Main
+tag='doit'
+cmn_main_setup
+cmn_run_setup
+cmn_clean_out ver
+run_it $@
+
+cmn_log_overall 'doit'
+exit "${OVERALLRC}"

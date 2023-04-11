@@ -3,8 +3,10 @@ import threading
 import time
 
 
+# TODO add doc
 class FastLogger:
     def __init__(self):
+        # TODO make these args
         self._filename = 'fastlogger.log'
         self._max_entries = 10
         self._loop_delay = 0.250
@@ -14,10 +16,11 @@ class FastLogger:
         self._queue = queue.Queue()
         self._thread = threading.Thread(target=self._runner)
         self._finished = False
-        self._fp = open(self._filename, 'w')
+        self._fp = open(self._filename, 'w', encoding='utf-8')
         self._thread.start()
         time.sleep(0.1)
 
+    # TODO add other logger functions
     def debug(self, msg=''):
         self._queue.put(msg)
 
@@ -36,7 +39,6 @@ class FastLogger:
             count = 0
             self._save()
 
-        print(f'q: {self._queue.qsize()}')
         self._save()
         self._fp.close()
 
