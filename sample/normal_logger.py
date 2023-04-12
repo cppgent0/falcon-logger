@@ -1,5 +1,5 @@
 import logging
-
+import os
 import sys
 
 
@@ -11,14 +11,10 @@ class NormalLogger:
         # set log level
         self._logger.setLevel(logging.DEBUG)
 
-        # formatter = logging.Formatter('%(asctime)s : %(levelname)s : %(name)s : %(message)s')
-
-        file_handler = logging.FileHandler('normal.log')
-        # file_handler.setFormatter(formatter)
+        file_handler = logging.FileHandler(os.path.join('out', 'sample_normal.log'))
         self._logger.addHandler(file_handler)
 
         stdout_handler = logging.StreamHandler(sys.stdout)
-        # handler.setFormatter(formatter)
         self._logger.addHandler(stdout_handler)
 
     def term(self):

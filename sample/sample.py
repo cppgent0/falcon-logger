@@ -3,12 +3,10 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join('fast_logger', 'lib'))
-
-from normal_logger import NormalLogger
-from rsyslog_logger import RsyslogLogger
-from stdout_logger import StdoutLogger
-from fast_logger import FastLogger
+from fast_logger.lib.logger import FastLogger
+from .normal_logger import NormalLogger
+from .rsyslog_logger import RsyslogLogger
+from .stdout_logger import StdoutLogger
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
@@ -24,7 +22,7 @@ if __name__ == '__main__':
         # ubu: 1239 1073 1064
         # win: 1053 1197 1077
         # 0.250 delay: 776  764 1015
-        fl = FastLogger()
+        fl = FastLogger(os.path.join('out', 'sample_fast.log'))
     elif args.system == 'normal':
         # ubu: 3694 3903 4262
         # win: 2618 2550 2718

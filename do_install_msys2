@@ -7,14 +7,14 @@ fi
 
 pacman -S --needed --noconfirm make
 pacman -S --needed --noconfirm msys2-runtime-devel
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-core
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-bin
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-latex-recommended
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-latex-extra
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-plain-generic
-#pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-fonts-recommended
-#pacman -S --needed --noconfirm mingw-w64-x86_64-doxygen
-#pacman -S --needed --noconfirm mingw-w64-x86_64-graphviz
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-core
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-bin
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-latex-recommended
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-latex-extra
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-plain-generic
+pacman -S --needed --noconfirm mingw-w64-x86_64-texlive-fonts-recommended
+pacman -S --needed --noconfirm mingw-w64-x86_64-doxygen
+pacman -S --needed --noconfirm mingw-w64-x86_64-graphviz
 
 rm -rf venv
 $pyexe -m venv ./venv

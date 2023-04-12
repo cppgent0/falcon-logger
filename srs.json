@@ -3,11 +3,21 @@
   "SRS-001": {
     "tester": "auto",
     "group": "basic",
-    "desc": "If create_xx() is not called, the values shall be created as if create_xx() was called"
+    "desc": "A log line shall be held in the queue at most for 1 second"
   },
   "SRS-002": {
     "tester": "auto",
     "group": "basic",
-    "desc": "If create_xx() is called and the stat already exists, the create_xx() shall be ignored"
+    "desc": "The loop_delay shall be 100ms or greater"
+  },
+  "SRS-003": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "Other encodings shall be supported"
+  },
+  "SRS-004": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "if term() is called, every line remaining in the queue (if any) shall be printed to the file"
   }
 }
