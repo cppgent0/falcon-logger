@@ -1,33 +1,32 @@
 import queue
 import threading
 import time
+import traceback
 
 
 # --------------------
 ## holds logging functions that replace common python logger functions
-class FastLogger:
+class FalconLogger:
 
     # --------------------
     ## constructor
     #
     # @param path        full path to the logger file
-    # @param encoding    (ooptional) encoding to use for file; default utf-8
     # @param max_entries (optional) maximum number of entries before a flush is done; default 10
     # @param loop_delay  (optional) time between checking queue; default 0.250 seconds
-    def __init__(self, path, encoding='utf-8', max_entries=10, loop_delay=0.250):
+    def __init__(self, path, max_entries=10, loop_delay=0.250):
         ## the full path to the log file
         self._path = path
-        # TODO is there a way to check if encoding is valid?
 
         ## the maximum entries to hold in the queue before saving to the file
         self._max_entries = max_entries
         if self._max_entries <= 0:
-            raise Exception('max_entries must be greater than zero')
+            raise Exception('max_entries must be greater than 0')
 
         ## the delay between checking the queue for entries to save
         self._loop_delay = loop_delay
         if self._loop_delay < 0.100:
-            raise Exception('loop_delay must be >= 0.100 secondds')
+            raise Exception('loop_delay must be >= 0.100 seconds')
 
         # print every second even if less than max_entries are in the queue
         ## the maximum number of loops before the queue is emptied
@@ -36,18 +35,16 @@ class FastLogger:
         ## the queue
         self._queue = queue.Queue()
         ## the file pointer
-        self._fp = open(self._path, 'w', encoding=encoding)  # pylint: disable=consider-using-with
+        self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
 
         ## flag to the thread to end the loop
         self._finished = False
         ## the thread pointer
         self._thread = threading.Thread(target=self._runner)
+        self._thread.daemon = True
         self._thread.start()
         # wait for thread to start
         time.sleep(0.1)
-
-    # TODO add level?
-    # TODO add other logger functions
 
     # --------------------
     ## log a debug line
@@ -58,13 +55,54 @@ class FastLogger:
         self._queue.put(msg)
 
     # --------------------
+    ## log an info line
+    #
+    # @param msg the line to print; default empty
+    # @return None
+    def info(self, msg=''):
+        self._queue.put(msg)
+
+    # --------------------
+    ## log a warning line
+    #
+    # @param msg the line to print; default empty
+    # @return None
+    def warning(self, msg=''):
+        self._queue.put(msg)
+
+    # --------------------
+    ## log an error line
+    #
+    # @param msg the line to print; default empty
+    # @return None
+    def error(self, msg=''):
+        self._queue.put(msg)
+
+    # --------------------
+    ## log a critical line
+    #
+    # @param msg the line to print; default empty
+    # @return None
+    def critical(self, msg=''):
+        self._queue.put(msg)
+
+    # --------------------
+    ## log an exception
+    #
+    # @param excp the exception to print
+    # @return None
+    def exception(self, excp):
+        for line in traceback.format_exception(excp):
+            self._queue.put(line)
+
+    # --------------------
     ## terminate
     # stop the thread, save any remaing line in the internal queue
     #
     # @return None
     def term(self):
         self._finished = True
-        if self._thread.is_alive():
+        if self._thread.is_alive():  # pragma: no cover
             self._thread.join(5)
 
     # --------------------

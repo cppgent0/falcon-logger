@@ -4,11 +4,11 @@ from pathlib import Path
 
 # set the module name (with dashes)
 # note: keep this in sync with set_common_names.sh
-cmn_mod_name = 'fast-logger'
+cmn_mod_name = 'falcon-logger'
 
 # the local directory name for the module (with underscores)
 # note: keep this in sync with set_common_names.sh
-cmn_mod_dir_name = 'fast_logger'
+cmn_mod_dir_name = 'falcon_logger'
 
 # the license for the module
 cmn_license = 'MIT'

@@ -37,14 +37,6 @@ tag=ver
 
 modules=""
 modules+="ver/test_tp001_basic.py "
-modules+="ver/test_tp002_average.py "
-modules+="ver/test_tp003_counter.py "
-modules+="ver/test_tp004_minmax.py "
-modules+="ver/test_tp005_stddev.py "
-modules+="ver/test_tp006_report.py "
-modules+="ver/test_tp007_report_minimal.py "
-modules+="ver/test_tp008_report_minimal_nohdrs.py "
-modules+="ver/test_tp009_stddev_accuracy.py "
 
 COV_SRC="--cov=${cmn_mod_dir_name}/lib"
 

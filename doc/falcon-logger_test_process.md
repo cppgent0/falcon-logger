@@ -1,6 +1,6 @@
-# How to test fast-logger
+# How to test falcon-logger
 
-There are 3 platforms that fast-logger should run correctly on:
+There are 3 platforms that falcon-logger should run correctly on:
 
 * Ubuntu
 * Windows with MSYS2 terminal
@@ -10,7 +10,7 @@ There are 3 platforms that fast-logger should run correctly on:
 
 Run the following in order:
 
-#### 1. remove out, venv directorys 
+#### 1. remove out, venv directorys
 
 This step ensures the output directory has no stale data in it
 
@@ -34,13 +34,21 @@ This step generates the low-level documentation
 ```
 
 * **Expected**: out/doxygen.txt is empty, has no warnings or errors
-* **Expected**: out/fast-logger.pdf contains full low-level documentation
+* **Expected**: out/falcon-logger.pdf contains full low-level documentation
 
-TODO @@@ HERE
+#### 4. run static analysis
 
-#### 4. run publish
+This steps runs various python tests including PEP8 static analysis
 
-This step ensures the public version of fast-logger matches the current tested version
+```bash
+./do_lint
+```
+
+* **Expected**: no warnings or errors to stdout/stderr
+
+#### 5. run publish
+
+This step ensures the public version of falcon-logger matches the current tested version
 
 ```bash
 # if necessary, update lib/version.json with the new version string
@@ -52,20 +60,9 @@ This step ensures the public version of fast-logger matches the current tested v
 
 * **Expected**: no warnings or errors to stdout/stderr
 
-#### 5. run static analysis
-
-This steps runs various python tests including PEP8 static analysis
-
-```bash
-./do_lint
-```
-
-* **Expected**: no warnings or errors to stdout/stderr
-
-
 #### 6. do_update
 
-This step updates the local fast-logger module in venv
+This step updates the local falcon-logger module in venv
 
 ```bash
 ./do_update
@@ -73,10 +70,9 @@ This step updates the local fast-logger module in venv
 
 * **Expected**: no warnings or errors to stdout/stderr
 * **Expected**: should be a series of "Requirement already satisfied" lines
-* **Expected**: fast-logger should be the latest published version
+* **Expected**: falcon-logger should be the latest published version
 
 #### 6. run sample test
-
 
 ```bash
 ./doit

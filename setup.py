@@ -8,7 +8,7 @@ print(f'==== {"version": <11}: v{common.cmn_version}')
 
 # @formatter:off
 setup(
-    description='Fast Logger - twice as fast as standard python logger',
+    description='Falcon Logger - twice as fast as standard python logger',
     keywords=['statistics', 'utility'],
     install_requires=[
         'pytest-ver',
