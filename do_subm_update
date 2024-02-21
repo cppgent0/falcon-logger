@@ -1,0 +1,39 @@
+#! /usr/bin/env bash
+function log_check {
+  rc=$1
+  if [ "$rc" == 0 ]; then
+    printf "%-4s %-8s %s\n" "OK" "$2" "rc=$rc"
+  else
+    printf "%-4s %-8s %s\n" "ERR" "$2" "rc=$rc"
+  fi
+}
+
+# do once:
+# note: any changes in tools/xplat_utils will be lost
+if [ "$1" = "full" ]; then
+  rm -rf tools/xplat_utils
+  git rm -r --cached tools/xplat_utils | sed 's/^/  >> /'
+  log_check "${PIPESTATUS[0]}" "rm prev"
+
+  git submodule add --force git@bitbucket.org:arrizza-public/xplat-utils.git tools/xplat_utils | sed 's/^/  >> /'
+  log_check "${PIPESTATUS[0]}" "clone"
+
+  git submodule update --init --recursive | sed 's/^/  >> /'
+  log_check "${PIPESTATUS[0]}" "init"
+fi
+
+git submodule sync --recursive | sed 's/^/  >> /'
+log_check "${PIPESTATUS[0]}" "sync"
+
+git submodule update --recursive --remote --rebase | sed 's/^/  >> /'
+log_check "${PIPESTATUS[0]}" "update"
+
+git submodule foreach git checkout master | sed 's/^/  >> /'
+log_check "${PIPESTATUS[0]}" "checkout"
+
+git submodule foreach git status | sed 's/^/  >> /'
+log_check "${PIPESTATUS[0]}" "status"
+
+# confirm it is the correct remote URL
+echo "---- updated from remote URL:"
+git config --get remote.origin.url

@@ -1,0 +1,9 @@
+coverage==7.4.2
+psutil==5.9.8
+pycodestyle==2.11.1
+pylint==3.0.3
+pytest==8.0.1
+pytest-cov==4.1.0
+pytest-ver>=0.0.64
+setuptools==69.1.0
+twine==5.0.0

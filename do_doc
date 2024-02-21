@@ -1,11 +1,6 @@
 #! /bin/bash
 
-source set_common.sh
-cmn_setup_outdir
-cmn_setup_outfile
-cmn_clean_out doc
-
-cmn_run_doxygen
-
-cmn_log_overall 'do_doc'
-exit "${OVERALLRC}"
+pyexe="unset"
+source tools/set_env.sh
+# do not activate
+$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_doc(verbose=True)'

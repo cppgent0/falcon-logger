@@ -1,21 +1,28 @@
 #! /bin/bash
 
-source set_common.sh
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
 
 # --------------------
-# run sample
+# run it
 function run_it() {
-  $pyexe sample/sample.py $@
-  cmn_check_rc 'sample'
+  $pyexe sample/main.py "$@" | cmn_tee
+  cmn_check_rc 'run_it'
 }
 
 # --------------------
 # ---- Main
-tag='doit'
-cmn_main_setup
+tag="doit"
+
+cmn_main_setup "$tag"
 cmn_run_setup
 cmn_clean_out ver
-run_it $@
+# generate files but no stdout
+cmn_gen_files False
 
-cmn_log_overall 'doit'
+run_it "$@"
+
+cmn_version_info
+
+cmn_log_overall "$tag"
 exit "${OVERALLRC}"

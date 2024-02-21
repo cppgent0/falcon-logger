@@ -1,52 +1,53 @@
 #! /bin/bash
 
-source set_common.sh
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
 
 # --------------------
-# run setup
-# Note: currently unused
-function pip_setup() {
-  # install latest common modules
-  ./do_update
-}
-
-# --------------------
-# run the unit tests for named modules
+# run verification tests
 function run_verification() {
   cmn_log_start 'run verification tests'
 
-  # TODO make this a CLI arg if possible
-  export VER_LOCAL=1
-  cmn_set_coverage_opts
-  pytest ${COV_SRC} ${COV_OPTS} ${modules} $@ | cmn_tee
-  cmn_check_rc ${tag}
+  COV_OPTS=$($pyexe -c 'from tools.xplat_utils import main; print(main.svc.utils.cov_opts())')
+  ptargs="${COV_OPTS} ver/"
+  if [ $# -eq 0 ]; then
+    # shellcheck disable=SC2086
+    pytest $ptargs | cmn_tee
+    cmn_check_rc "${tag}"
+  else
+    # shellcheck disable=SC2086
+    echo "$@" | xargs -t -I arg pytest $ptargs arg | cmn_tee
+    # need the rc from the pytest (2nd) pipe
+    cmn_check_rc "${tag}" 1
+  fi
 }
 
 # --------------------
 # run report
 function run_report() {
   cmn_log_start 'run report'
+
   # no coverage
-  $pyexe ver/gen_report.py | cmn_tee
+  $pyexe ver/helpers/gen_report.py | cmn_tee
   cmn_check_rc 'report'
 }
 
 # --------------------
 # ---- Main
-tag=ver
-
-modules=""
-modules+="ver/test_tp001_basic.py "
-
-COV_SRC="--cov=${cmn_mod_dir_name}/lib"
+tag="do_ver"
 
 # run tests
-cmn_main_setup
+cmn_main_setup ver
+# clear out coverage
 cmn_run_setup
 cmn_clean_out ver
-run_verification $@
+# generate files but no stdout
+cmn_gen_files False
+run_verification "$@"
 run_report
 cmn_run_coverage
 
-cmn_log_overall 'do_ver'
+cmn_version_info
+
+cmn_log_overall "$tag"
 exit "${OVERALLRC}"

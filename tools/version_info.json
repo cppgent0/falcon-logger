@@ -1,0 +1,12 @@
+{
+    "ubuntu": {
+        "Ubuntu 20.04 focal, Python 3.10": 1
+    },
+    "win": {
+        "win32 Windows 10, Python 3.10": 1
+    },
+    "macos": {
+        "macOS 14.2.1, Python 3.10": 1
+    },
+    "rpi": {}
+}

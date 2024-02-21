@@ -1,13 +1,6 @@
 #! /bin/bash
 
-source set_common.sh
-
-rm -rf out
-rm -rf venv
-rm -rf dist
-rm -rf .pytest_cache
-rm -rf "${cmn_mod_dir_name}.egg-info"
-find . -not \( -path venv -prune \) -name "__pycache__" -exec rm -rf {} \;
-
-rm -f .coverage
-rm -f "${cmn_mod_dir_name}/lib/build_info.py"
+pyexe="unset"
+source tools/set_env.sh
+# do not activate
+$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_clean(verbose=True)'

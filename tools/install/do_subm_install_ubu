@@ -1,0 +1,13 @@
+#! /usr/bin/env bash
+
+git config --global pull.rebase false
+git config --global push.autoSetupRemote true
+git config --global push.recurseSubmodules check
+
+# set up meld for submodules
+git config --global diff.tool meld
+git config --global diff.submodule diff
+git config --global difftool.meld.cmd 'meld "$LOCAL" "$REMOTE"'
+git config --global merge.tool meld
+git config --global mergetool.meld.cmd 'meld "$LOCAL" "$BASE" "$REMOTE" --output "$MERGED"'
+git config --global alias.vdiff '!git difftool --dir-diff & git submodule foreach git difftool --dir-diff'

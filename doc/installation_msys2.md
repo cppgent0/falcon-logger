@@ -11,7 +11,7 @@
 # confirm it is v6.0.1 or later
 ```
 
-* ensure python 3.10.9 is installed
+* ensure python 3.10 is installed
     * go to  https://www.python.org/downloads/
 
 * update .bashrc for PATH
@@ -28,12 +28,17 @@ PATH=$PATH:/c/msys64/mingw32/bin
   https://www.libreoffice.org/download/download-libreoffice/
 
 ```bash
-python --version
-# confirm it is 3.10.9
+python --version   # confirm it is 3.10
 ```
 
 * install on Win MSYS2
 
 ```bash
-./do_install_msys2
+./do_install
+```
+
+* check other componentts
+
+```bash
+./do_check
 ```

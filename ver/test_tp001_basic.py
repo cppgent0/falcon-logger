@@ -8,7 +8,7 @@ from tools import loader
 
 loader.loader_init()
 
-from falcon_logger import FalconLogger
+from falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
 
 
 # -------------------
@@ -31,17 +31,6 @@ class TestTp001(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         pth.term()
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.logpath):
-            os.remove(self.logpath)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.logpath, 'r') as fp:
-            lines = fp.readlines()
-        return lines
 
     # --------------------
     def test_tp_001_basic(self):
@@ -85,28 +74,12 @@ class TestTp001(unittest.TestCase):
         self._cleanup()
         try:
             log = FalconLogger(self.logpath, loop_delay=0.099)
-        except Exception as excp:
+        except Exception as excp:  # pylint: disable=broad-exception-caught
             pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
 
-        pth.proto.step('verify loop_delay must be 0.100 or greater')
-        self._cleanup()
-        excp_raised = False
-        try:
-            log = FalconLogger(self.logpath, loop_delay=0.099)
-        except Exception as excp:
-            excp_raised = True
-            pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
-        pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
-
-        pth.proto.step('verify max_entries must be greater than 0')
-        self._cleanup()
-        excp_raised = False
-        try:
-            log = FalconLogger(self.logpath, max_entries=0)
-        except Exception as excp:
-            excp_raised = True
-            pth.ver.verify_equal('max_entries must be greater than 0', str(excp), reqids=['SRS-005'])
-        pth.ver.verify_true(excp_raised, reqids=['SRS-005'])
+    # --------------------
+    def test_tp_002_standard(self):
+        pth.proto.protocol('tp-002', 'standard calls')
 
         pth.proto.step('verify all standard logger functions')
         self._cleanup()
@@ -121,6 +94,7 @@ class TestTp001(unittest.TestCase):
         log.error('error')
         log.critical('critical')
         log.term()
+
         lines = self._readlog()
         pth.ver.verify_equal(12, len(lines), reqids=['SRS-006'])
         pth.ver.verify_equal('Traceback (most recent call last):\n', lines[0], reqids=['SRS-006'])
@@ -135,3 +109,38 @@ class TestTp001(unittest.TestCase):
         pth.ver.verify_equal('warning\n', lines[9], reqids=['SRS-006'])
         pth.ver.verify_equal('error\n', lines[10], reqids=['SRS-006'])
         pth.ver.verify_equal('critical\n', lines[11], reqids=['SRS-006'])
+
+    # --------------------
+    def test_tp_003_invalid_params(self):
+        pth.proto.protocol('tp-003', 'invalid params')
+
+        pth.proto.step('verify max_entries must be greater than 0')
+        self._cleanup()
+        excp_raised = False
+        try:
+            FalconLogger(self.logpath, max_entries=0)
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('max_entries must be greater than 0', str(excp), reqids=['SRS-005'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-005'])
+
+        pth.proto.step('verify loop_delay must be 0.100 or greater')
+        self._cleanup()
+        excp_raised = False
+        try:
+            FalconLogger(self.logpath, loop_delay=0.099)
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
+
+    # --------------------
+    def _cleanup(self):
+        if os.path.isfile(self.logpath):
+            os.remove(self.logpath)
+
+    # --------------------
+    def _readlog(self):
+        with open(self.logpath, 'r', encoding='utf-8') as fp:
+            lines = fp.readlines()
+        return lines

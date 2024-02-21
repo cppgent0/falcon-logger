@@ -1,17 +1,7 @@
 #! /bin/bash
 
-source set_common.sh
-tag='do_lint'
-
-cmn_main_setup
-
-cmn_log_start 'running pycodestyle'
-pycodestyle | tee -a $OUTFILE
-cmn_check_rc 'pycodestyle'
-
-cmn_log_start 'running pylint'
-pylint --rcfile=./pylint.rc sample ${cmn_mod_dir_name} | cmn_tee
-cmn_check_rc 'pylint'
-
-cmn_log_overall 'do_lint'
-exit "${OVERALLRC}"
+pybin="unset"
+pyexe="unset"
+source tools/set_env.sh
+source "${pybin}/activate"
+$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_lint(verbose=True)'

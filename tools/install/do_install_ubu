@@ -1,0 +1,38 @@
+#! /usr/bin/env bash
+
+if [ "$1" = "full" ]; then
+  echo "Full mode ..."
+  # libreoffice does the apt update
+  sudo tools/xplat_utils/install/do_install_libreoffice_ubu
+  sudo tools/xplat_utils/install/do_install_python310_ubu
+  sudo tools/xplat_utils/install/do_install_doxygen_ubu
+  sudo tools/xplat_utils/install/do_install_tk_ubu
+  sudo apt upgrade -y
+else
+  echo "Fast mode ..."
+fi
+
+pyexe=""
+pybin=""
+source tools/set_env.sh
+
+rm -rf venv
+$pyexe -m venv ./venv
+source "${pybin}/activate"
+
+$pyexe -m ensurepip
+$pyexe -m pip install --upgrade pip
+$pyexe -m pip install --upgrade wheel
+$pyexe -m pip install -r tools/requirements.txt
+
+# should be 3.10
+$pyexe --version
+$pyexe -m pip --version
+
+source tools/xplat_utils/set_common.sh
+export tag="do_install"
+cmn_setup_outdir
+cmn_setup_outfile "$tag"
+cmn_pip_outofdate
+
+deactivate

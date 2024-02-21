@@ -1,10 +1,22 @@
+# macos
+/.DS_Store
+
 # emacs
 /.#*
 *~
 .~lock.*
 
+# vim
+*.swo
+*.swp
+
 # publish
 *.egg-info/
+/setup.py
+/MANIFEST.in
+
+# doc
+/Doxyfile
 
 # PyCharm
 /.idea/vcs.xml
@@ -22,13 +34,15 @@ __pycache__/
 .coverage.*
 
 # output directories
-/out/*
+/out/
 dist
 /dist/*
 *.log
 
 # local environment
 /venv/
+/tools/set_cfg.sh
 
 # personal files
 pf*
+

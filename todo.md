@@ -1,22 +1,14 @@
 # TODO
 
-#### hi1:
+#### hi:
 
 * add check that the .log file contains the right content
 * add formatting
 
-#### hi2:
+#### med
 
-None
-
-#### med1
-
-None
-
-#### med2
-
-None
+* None
 
 #### lo:
 
-None
+* None

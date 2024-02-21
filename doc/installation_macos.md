@@ -10,19 +10,24 @@
 Homebrew 3.6.13
 ```
 
-* ensure python 3.9.15 is installed
+* ensure python 3.10 is installed
 
 ```bash
 # do once    
-brew install python@3.9
+brew install python@3.10
 
-# confirm it is 3.9.15
+# confirm it is 3.10
 python3 --version
 ```
 
 * install on macos
 
 ```bash
-./do_install_macos
+./do_install
 ```
 
+* check other componentts
+
+```bash
+./do_check
+```

@@ -1,10 +1,12 @@
-# Falcon Logger #
+website: <https://arrizza.com/python-falcon-logger>
+
+## Summary
 
 This is a python module that provides a way to run a fast logger.
 Peregrine Falcons are the fastest animals alive (according to Google).
 They go that fast by having as minimal drag as possible.
 
-### Sample code ###
+## Sample code
 
 see sample.py for a full example
 

@@ -21,12 +21,12 @@ class FalconLogger:
         ## the maximum entries to hold in the queue before saving to the file
         self._max_entries = max_entries
         if self._max_entries <= 0:
-            raise Exception('max_entries must be greater than 0')
+            raise Exception('max_entries must be greater than 0')  # pylint: disable=broad-exception-raised
 
         ## the delay between checking the queue for entries to save
         self._loop_delay = loop_delay
         if self._loop_delay < 0.100:
-            raise Exception('loop_delay must be >= 0.100 seconds')
+            raise Exception('loop_delay must be >= 0.100 seconds')  # pylint: disable=broad-exception-raised
 
         # print every second even if less than max_entries are in the queue
         ## the maximum number of loops before the queue is emptied

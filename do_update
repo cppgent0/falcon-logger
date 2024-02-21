@@ -1,9 +1,17 @@
 #! /bin/bash
 
-source set_common.sh
+pyexe="unset"
+cmn_mod_name="unset"
+source tools/xplat_utils/set_common.sh
+
+export tag="do_update"
 cmn_activate_env
 
 # update the local modules
 $pyexe -m pip install --upgrade ${cmn_mod_name}
+$pyexe -m pip install --upgrade pytest-ver
+# TODO add here as necessary
 
 pip install --upgrade pip
+
+cmn_pip_outofdate

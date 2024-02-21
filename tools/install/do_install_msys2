@@ -1,0 +1,47 @@
+#! /usr/bin/env bash
+
+if [ "$1" = "full" ]; then
+  echo "Full mode ..."
+  # -u : system upgrade
+  # -y : refresh databases
+  pacman -Syu --needed --noconfirm
+
+  tools/xplat_utils/install/do_install_libreoffice_msys2
+  # tools/xplat_utils/install/do_install_python310_msys2
+  tools/xplat_utils/install/do_install_doxygen_msys2
+  # tools/xplat_utils/install/do_install_tk_msys2
+  # mingw-w64-x86_64-tk
+
+  # uncomment to show all installed pacman packages
+  # pacman -Qe
+else
+  echo "Fast mode ..."
+fi
+
+pyexe=""
+pybin=""
+source tools/set_env.sh
+
+rm -rf venv
+$pyexe -m venv ./venv
+source "${pybin}/activate"
+
+$pyexe -m ensurepip
+$pyexe -m pip install --upgrade pip
+$pyexe -m pip install --upgrade wheel
+$pyexe -m pip install --upgrade setuptools
+$pyexe -m pip install -r tools/requirements.txt
+
+# should be 3.10
+$pyexe --version
+$pyexe -m pip --version
+
+echo "Python path:  $(which python)"
+
+source tools/xplat_utils/set_common.sh
+export tag="do_install"
+cmn_setup_outdir
+cmn_setup_outfile
+cmn_pip_outofdate
+
+deactivate

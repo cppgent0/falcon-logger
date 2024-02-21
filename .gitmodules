@@ -1,0 +1,4 @@
+[submodule "tools/xplat_utils"]
+	path = tools/xplat_utils
+	url = git@bitbucket.org:arrizza-public/xplat-utils.git
+	branch = master

@@ -1,0 +1,3 @@
+macOS 14.2.1, Python 3.10
+Ubuntu 20.04 focal, Python 3.10
+win32 Windows 10, Python 3.10
