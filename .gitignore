@@ -28,6 +28,8 @@ __pycache__/
 /**/__pycache__/
 *$py.class
 .pytest_cache/
+cmake-build-debug
+cmake-build-release
 
 # UTs and other
 .coverage

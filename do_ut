@@ -27,13 +27,16 @@ function run_ut() {
 tag="do_ut"
 
 # run tests
-cmn_main_setup ut
+cmn_main_setup "$tag"
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
-# generate build_info.py file but no stdout
+
+# currently no UTs
 cmn_unimplemented
 
+# generate files but no stdout
 cmn_gen_files False
+
 run_ut "$@"
 cmn_run_coverage
 
