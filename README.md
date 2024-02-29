@@ -6,6 +6,9 @@ This is a python module that provides a way to run a fast logger.
 Peregrine Falcons are the fastest animals alive (according to Google).
 They go that fast by having as minimal drag as possible.
 
+* See [Quick Start](https://arrizza.com/user-guide-quick-start) for information on using scripts.
+* See [xplat-utils submodule](https://arrizza.com/xplat-utils) for information on the submodule.
+
 ## Sample code
 
 see sample.py for a full example

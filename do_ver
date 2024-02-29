@@ -8,7 +8,6 @@ source tools/xplat_utils/set_common.sh
 function run_verification() {
   cmn_log_start 'run verification tests'
 
-  COV_OPTS=$($pyexe -c 'from tools.xplat_utils import main; print(main.svc.utils.cov_opts())')
   ptargs="${COV_OPTS} ver/"
   if [ $# -eq 0 ]; then
     # shellcheck disable=SC2086
