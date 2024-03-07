@@ -3,4 +3,4 @@
 pyexe="unset"
 source tools/set_env.sh
 # do not activate
-$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_clean(verbose=True)'
+$pyexe -c "from tools.xplat_utils import main; main.svc.utils.do_clean(verbose='min', depth='$1')"

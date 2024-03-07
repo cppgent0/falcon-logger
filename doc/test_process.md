@@ -13,6 +13,7 @@ This step ensures the output directory has no stale data in it.
 It deletes the build_info.py file to ensure its content will be accurate.
 
 ```bash
+./do_clean full   # to clean out venv and pycaches
 ./do_clean
 ```
 

@@ -25,14 +25,12 @@ function run_ut() {
 # ---- Main
 tag="do_ut"
 
+cmn_unimplemented
+
 # run tests
 cmn_main_setup "$tag"
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
-
-# currently no UTs
-cmn_unimplemented
-
 # generate files but no stdout
 cmn_gen_files False
 
