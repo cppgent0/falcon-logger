@@ -19,6 +19,8 @@ function run_ut() {
     # need the rc from the pytest (2nd) pipe
     cmn_check_rc "${tag}" 1
   fi
+
+  cmn_coverage_run
 }
 
 # --------------------
@@ -29,13 +31,13 @@ cmn_unimplemented
 
 # run tests
 cmn_main_setup "$tag"
+
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
 # generate files but no stdout
 cmn_gen_files False
 
 run_ut "$@"
-cmn_run_coverage
 
 cmn_log_overall "$tag"
 exit "${OVERALLRC}"

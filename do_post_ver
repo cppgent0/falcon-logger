@@ -1,7 +1,4 @@
 #! /bin/bash
 
-pybin="unset"
-pyexe="unset"
-source tools/set_env.sh
-source "${pybin}/activate"
-$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_post_ver(verbose=True)'
+source tools/xplat_utils/set_common.sh
+cmn_do_post_ver "$@"

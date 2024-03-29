@@ -2,8 +2,7 @@
 
 * ensure pacman is installed
 
-    * open browser
-      to https://www.msys2.org/wiki/MSYS2-installation/
+    * open browser to https://www.msys2.org/wiki/MSYS2-installation/
     * follow instructions to install update MSYS2 and pacman
 
 ```bash

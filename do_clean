@@ -1,6 +1,4 @@
 #! /bin/bash
 
-pyexe="unset"
-source tools/set_env.sh
-# do not activate
-$pyexe -c "from tools.xplat_utils import main; main.svc.utils.do_clean(verbose='min', depth='$1')"
+source tools/xplat_utils/set_common.sh
+cmn_do_clean "$@"

@@ -44,7 +44,7 @@ cmn_clean_out ver
 cmn_gen_files False
 run_verification "$@"
 run_report
-cmn_run_coverage
+cmn_coverage_run
 
 cmn_version_info
 
