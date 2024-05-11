@@ -12,7 +12,7 @@ setup(
     # TODO update as needed
     keywords=['gui', 'test', 'verification'],
     install_requires=[
-        'pytest-ver',
+        'medver-pytest',
         'pytest',
         # TODO update as needed
         # 'socket-oneline',

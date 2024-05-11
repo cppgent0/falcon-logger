@@ -2,7 +2,7 @@ import os
 import time
 import unittest
 
-from pytest_ver import pth
+from medver_pytest import pth
 
 from tools import loader
 

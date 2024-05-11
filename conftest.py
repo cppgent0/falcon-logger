@@ -1,4 +1,4 @@
-from pytest_ver import pth
+from medver_pytest import pth
 
 
 # -------------------
