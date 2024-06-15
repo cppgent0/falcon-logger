@@ -36,7 +36,7 @@ function run_report() {
 tag="do_ver"
 
 # run tests
-cmn_main_setup ver
+cmn_main_setup "$tag"
 # clear out coverage
 cmn_run_setup
 cmn_clean_out ver
