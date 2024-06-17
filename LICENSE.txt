@@ -1,6 +1,8 @@
 MIT License
 
-Copyright (c) since 2023: Falcon Logger Module
+Copyright (c) since 2023: falcon-logger Python Module
+description: module for faster python logging
+author:      J. Arrizza   email: cppgent0@gmail.com
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

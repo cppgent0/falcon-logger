@@ -1,37 +1,32 @@
 #! /usr/bin/env bash
+export tag="do_install"
 
 if [ "$1" = "full" ]; then
-  echo "Full mode ..."
+  echo "---> ${tag}: Full mode ..."
   brew update
   tools/xplat_utils/install/do_install_libreoffice_macos
   tools/xplat_utils/install/do_install_python310_macos
   tools/xplat_utils/install/do_install_doxygen_macos
   tools/xplat_utils/install/do_install_tk_macos
 else
-  echo "Fast mode ..."
+  echo "---> ${tag}: Fast mode ..."
 fi
 
 pyexe=""
 pybin=""
 source tools/set_env.sh
 
+echo "---> ${tag}: deleting current venv ..."
 rm -rf venv
 $pyexe -m venv ./venv
 source "${pybin}/activate"
 
-$pyexe -m ensurepip
-$pyexe -m pip install --upgrade pip
-$pyexe -m pip install --upgrade wheel
-$pyexe -m pip install -r tools/requirements.txt
-
-# should be 3.10
-$pyexe --version
-$pyexe -m pip --version
+tools/xplat_utils/install/do_pip_install python_module || exit 1
 
 source tools/xplat_utils/set_common.sh
 export tag="do_install"
 cmn_setup_outdir
-cmn_setup_outfile
+echo "---> ${tag}: checking for out of date pip modules ..."
 cmn_pip_outofdate
 
 deactivate

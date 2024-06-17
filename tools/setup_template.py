@@ -8,7 +8,7 @@ print('     setup: module :  $$mod_dir_name$$')
 
 # @formatter:off
 setup(
-    description='Base Class for $module-name$',
+    description='module for faster python logging',
     # TODO update as needed
     keywords=['gui', 'test', 'verification'],
     install_requires=[
