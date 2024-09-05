@@ -1,0 +1,67 @@
+import os
+import unittest
+
+from medver_pytest import pth
+
+from tools import loader
+
+loader.loader_init()
+
+from falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+
+
+# -------------------
+class TestTp001(unittest.TestCase):
+    # --------------------
+    @classmethod
+    def setUpClass(cls):
+        pth.init()
+
+    # -------------------
+    def setUp(self):
+        print('')
+        self.log_path = os.path.join('out', 'ver', 'ver.log')
+
+    # -------------------
+    def tearDown(self):
+        pass
+
+    # --------------------
+    @classmethod
+    def tearDownClass(cls):
+        pth.term()
+
+    # --------------------
+    def test_tp_003_invalid_params(self):
+        pth.proto.protocol('tp-003', 'invalid params')
+
+        pth.proto.step('verify max_entries must be greater than 0')
+        self._cleanup()
+        excp_raised = False
+        try:
+            FalconLogger(self.log_path, max_entries=0)
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('max_entries must be greater than 0', str(excp), reqids=['SRS-005'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-005'])
+
+        pth.proto.step('verify loop_delay must be 0.100 or greater')
+        self._cleanup()
+        excp_raised = False
+        try:
+            FalconLogger(self.log_path, loop_delay=0.099)
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
+
+    # --------------------
+    def _cleanup(self):
+        if os.path.isfile(self.log_path):
+            os.remove(self.log_path)
+
+    # --------------------
+    def _readlog(self):
+        with open(self.log_path, 'r', encoding='utf-8') as fp:
+            lines = fp.readlines()
+        return lines

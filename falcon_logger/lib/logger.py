@@ -1,4 +1,5 @@
 import queue
+import sys
 import threading
 import time
 import traceback
@@ -11,10 +12,10 @@ class FalconLogger:
     # --------------------
     ## constructor
     #
-    # @param path        full path to the logger file
+    # @param path        None for stdout, or full path to the logger file
     # @param max_entries (optional) maximum number of entries before a flush is done; default 10
     # @param loop_delay  (optional) time between checking queue; default 0.250 seconds
-    def __init__(self, path, max_entries=10, loop_delay=0.250):
+    def __init__(self, path=None, max_entries=10, loop_delay=0.250):
         ## the full path to the log file
         self._path = path
 
@@ -35,7 +36,10 @@ class FalconLogger:
         ## the queue
         self._queue = queue.Queue()
         ## the file pointer
-        self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
+        if self._path is None:
+            self._fp = sys.stdout
+        else:
+            self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
 
         ## flag to the thread to end the loop
         self._finished = False
@@ -97,13 +101,20 @@ class FalconLogger:
 
     # --------------------
     ## terminate
-    # stop the thread, save any remaing line in the internal queue
+    # stop the thread, save any remaining line in the internal queue
     #
     # @return None
     def term(self):
         self._finished = True
         if self._thread.is_alive():  # pragma: no cover
             self._thread.join(5)
+
+    # --------------------
+    ## do a save at this point
+    #
+    # @return None
+    def save(self):
+        self._save()
 
     # --------------------
     ## the thread runner
@@ -124,17 +135,23 @@ class FalconLogger:
             self._save()
 
         self._save()
-        self._fp.close()
+        if self._path:
+            self._fp.close()
+            self._fp = None
 
     # --------------------
     ## save any entries in the queue to the file
     #
     # @return None
     def _save(self):
+        if self._fp is None:
+            self._finished = True
+            return
+
         count = self._queue.qsize()
         while count > 0:
             msg = self._queue.get_nowait()
-            print(msg)
+            # TODO print(msg)
             self._fp.write(msg)
             self._fp.write('\n')
             count -= 1

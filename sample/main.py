@@ -33,6 +33,8 @@ class App:
             self._log = StdoutLogger()
         elif self._system == 'falcon':
             self._log = FalconLogger(os.path.join('out', 'sample_falcon.log'))
+        elif self._system == 'falcon2':
+            self._log = FalconLogger(None)
         elif self._system == 'normal':
             self._log = NormalLogger()
         elif self._system == 'rsyslog':
