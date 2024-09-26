@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 pyexe="unset"
 cmn_mod_name="unset"

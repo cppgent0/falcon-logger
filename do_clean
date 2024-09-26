@@ -1,4 +1,9 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 source tools/xplat_utils/set_common.sh
-cmn_do_clean "$@"
+
+# param $1: subdir  (optional) subdirectory where gen_files places the files
+# param $2: depth  ''     => see 'lite'
+#                  'lite' => deletes all generated files e.g.
+#                  'full' :
+cmn_do_clean '' "$1"

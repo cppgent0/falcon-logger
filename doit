@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
@@ -17,8 +17,7 @@ tag="doit"
 cmn_main_setup "$tag"
 cmn_run_setup
 cmn_clean_out ver
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_constants' ''
 
 run_it "$@"
 

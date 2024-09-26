@@ -1,6 +1,5 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
-pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
@@ -26,7 +25,6 @@ function run_ut() {
 # --------------------
 # ---- Main
 tag="do_ut"
-
 cmn_unimplemented
 
 # run tests
@@ -34,8 +32,7 @@ cmn_main_setup "$tag"
 
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_constants' ''
 
 run_ut "$@"
 

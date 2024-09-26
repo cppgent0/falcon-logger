@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
@@ -25,9 +25,7 @@ cmn_main_setup
 cmn_run_setup
 cmn_clean_publish
 
-$pyexe -c 'from tools.xplat_utils import main; main.svc.utils.do_publish(verbose=True)'
-cmn_check_rc_nolog "$tag"
-
+cmn_do_publish 'gen_both' ''
 if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
   do_setup
 fi

@@ -1,4 +1,5 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 source tools/xplat_utils/set_common.sh
-cmn_do_doc "$@"
+# param $1: make_pdf: '' or True => generate pdf, False => no PDF
+cmn_do_doc "$1"

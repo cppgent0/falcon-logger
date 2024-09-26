@@ -8,7 +8,19 @@ function log_check {
   fi
 }
 
-# do once:
+# branch to use in xplat_utils; default: master
+branch=notset
+branch_file='zsubm_branch'
+if [ -f "${branch_file}" ]; then
+  # shellcheck disable=SC1090
+  source "${branch_file}"
+  printf "%-4s %s\n" "WARN" "using branch=${branch} (see file ${branch_file})"
+else
+  branch=master
+  printf "%-4s %s\n" "OK" "using branch=${branch}"
+fi
+
+# do "full" only once:
 # note: any changes in tools/xplat_utils will be lost
 if [ "$1" = "full" ]; then
   rm -rf tools/xplat_utils
@@ -28,8 +40,11 @@ log_check "${PIPESTATUS[0]}" "sync"
 git submodule update --recursive --remote --rebase | sed 's/^/  >> /'
 log_check "${PIPESTATUS[0]}" "update"
 
-git submodule foreach git checkout master | sed 's/^/  >> /'
+git submodule foreach git checkout ${branch} | sed 's/^/  >> /'
 log_check "${PIPESTATUS[0]}" "checkout"
+
+git submodule foreach git pull | sed 's/^/  >> /'
+log_check "${PIPESTATUS[0]}" "pull"
 
 git submodule foreach git status | sed 's/^/  >> /'
 log_check "${PIPESTATUS[0]}" "status"

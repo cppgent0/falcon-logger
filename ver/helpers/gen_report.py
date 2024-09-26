@@ -1,4 +1,4 @@
-from medver_pytest import *
+from medver_pytest import pth
 
 pth.init(report_mode=True)
 pth.report()

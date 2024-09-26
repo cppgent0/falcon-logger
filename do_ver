@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 pyexe="unset"
 source tools/xplat_utils/set_common.sh
@@ -40,8 +40,7 @@ cmn_main_setup "$tag"
 # clear out coverage
 cmn_run_setup
 cmn_clean_out ver
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_constants' ''
 run_verification "$@"
 run_report
 cmn_coverage_run
