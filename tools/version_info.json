@@ -7,7 +7,8 @@
         "win32 Windows 10, Python 3.10": 1
     },
     "macos": {
-        "macOS 14.2.1, Python 3.10": 1
+        "macOS 14.2.1, Python 3.10": 1,
+        "macOS 14.5, Python 3.10": 1
     },
     "rpi": {}
 }
