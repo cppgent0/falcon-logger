@@ -52,6 +52,7 @@ build
 # generated file
 Findcpip.cmake
 zsubm_branch
+/staging/
 
 # personal files
 pf*

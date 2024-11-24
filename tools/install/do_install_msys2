@@ -3,15 +3,57 @@ export tag="do_install"
 
 if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
+  OPTS="--needed --noconfirm"
   # -u : system upgrade
   # -y : refresh databases
-  pacman -Syu --needed --noconfirm
+  pacman -Syu $OPTS
 
   tools/xplat_utils/install/do_install_libreoffice_msys2
-  # tools/xplat_utils/install/do_install_python310_msys2
+  tools/xplat_utils/install/do_install_python3_msys2
   tools/xplat_utils/install/do_install_doxygen_msys2
-  # tools/xplat_utils/install/do_install_tk_msys2
-  # mingw-w64-x86_64-tk
+  tools/xplat_utils/install/do_install_tk_msys2
+
+  # repo ok:
+
+  echo "WARN use https://rubyinstaller.org/downloads/ to install rubyinstaller-devkit-3.3.6-2-x64.exe"
+  echo "     add line to .bashrc 'PATH=/c/Ruby33-x64/bin:\$PATH'"
+  # the rubyinstaller installs an msys2 under C:\Ruby33-x64\msys64
+
+  # used by ruby msys2
+  pacman -S $OPTS texinfo
+  pacman -S $OPTS texinfo-tex
+
+  # used by ruby msys2
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-crt-git
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-tools-git
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-headers-git
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-libmangle-git
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-libwinpthread-git
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-winpthreads-git
+
+  # used by ruby msys2
+  pacman -S $OPTS base
+  pacman -S $OPTS msys2-runtime
+  pacman -S $OPTS diffutils
+  pacman -S $OPTS filesystem
+  pacman -S $OPTS libtool
+  pacman -S $OPTS patch
+  pacman -S $OPTS pkgconf
+
+  # used by ruby msys2
+  pacman -S $OPTS autoconf-wrapper
+  pacman -S $OPTS autogen
+  pacman -S $OPTS automake-wrapper
+  pacman -S $OPTS m4
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-make
+  pacman -S $OPTS make
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-binutils
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-gcc
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-gcc-libs
+  pacman -S $OPTS mingw-w64-ucrt-x86_64-pkgconf
+
+  # swig required for this repo
+  pacman -S $OPTS mingw-w64-x86_64-swig
 
   # uncomment to show all installed pacman packages
   # pacman -Qe
