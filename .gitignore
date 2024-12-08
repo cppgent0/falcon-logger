@@ -13,6 +13,7 @@
 # publish
 *.egg-info/
 /setup.py
+/pyproject.toml
 /MANIFEST.in
 
 # doc

@@ -1,28 +1,28 @@
 {
-  // === basic related
-  "SRS-001": {
-    "tester": "auto",
-    "group": "basic",
-    "desc": "A log line shall be held in the queue at most for 1 second"
-  },
-  "SRS-002": {
-    "tester": "auto",
-    "group": "basic",
-    "desc": "The loop_delay shall be 0.100s or greater"
-  },
-  "SRS-004": {
-    "tester": "auto",
-    "group": "basic",
-    "desc": "if term() is called, every line remaining in the queue (if any) shall be printed to the file"
-  },
-  "SRS-005": {
-    "tester": "auto",
-    "group": "basic",
-    "desc": "The max_entries argument shall be greater than 0"
-  },
-  "SRS-006": {
-    "tester": "auto",
-    "group": "basic",
-    "desc": "The basic python logger functions shall be available"
-  }
+    // === basic related
+    "SRS-001": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "A log line shall be held in the queue at most for 1 second"
+    },
+    "SRS-002": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The loop_delay shall be 0.100s or greater"
+    },
+    "SRS-004": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "if term() is called, every line remaining in the queue (if any) shall be printed to the file"
+    },
+    "SRS-005": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The max_entries argument shall be greater than 0"
+    },
+    "SRS-006": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The basic python logger functions shall be available"
+    }
 }

@@ -3,9 +3,9 @@ import os
 import sys
 import time
 
-from falcon_logger.lib.logger import FalconLogger
 from normal_logger import NormalLogger
 from rsyslog_logger import RsyslogLogger
+from src.falcon_logger import FalconLogger
 from stdout_logger import StdoutLogger
 
 

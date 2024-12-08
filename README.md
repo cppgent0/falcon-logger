@@ -40,6 +40,7 @@ To run the others loggers:
 ## Comparing Times
 
 The overall time is very dependent on which OS you use and the speed of your computer
+
 ```text
 on MSYS2 for 100,000 lines:
 stdout: total time: 3170.0 ms

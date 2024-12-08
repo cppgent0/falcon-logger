@@ -5,7 +5,7 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 function do_setup() {
-  $pyexe setup.py -q sdist | cmn_tee
+  $pyexe tools/xplat_utils/do_publish_setup.py -q sdist | cmn_tee
   cmn_check_rc 'run setup'
 
   # check it
@@ -25,7 +25,7 @@ cmn_main_setup
 cmn_run_setup
 cmn_clean_publish
 
-cmn_do_publish 'gen_both' ''
+cmn_do_publish 'gen_both' ''   # don't use cmn_tee
 if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
   do_setup
 fi

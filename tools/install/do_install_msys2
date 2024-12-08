@@ -13,8 +13,6 @@ if [ "$1" = "full" ]; then
   tools/xplat_utils/install/do_install_doxygen_msys2
   tools/xplat_utils/install/do_install_tk_msys2
 
-  # repo ok:
-
   echo "WARN use https://rubyinstaller.org/downloads/ to install rubyinstaller-devkit-3.3.6-2-x64.exe"
   echo "     add line to .bashrc 'PATH=/c/Ruby33-x64/bin:\$PATH'"
   # the rubyinstaller installs an msys2 under C:\Ruby33-x64\msys64
