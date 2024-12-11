@@ -1,5 +1,5 @@
 [project]
-description = 'module for faster python logging'
+description = '$$desc$$'
 keywords = ['gui', 'test', 'verification']
 
 classifiers = [
