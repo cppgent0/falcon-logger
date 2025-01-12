@@ -2,7 +2,11 @@
     "ubuntu": {
         "Ubuntu 20.04 focal, Python 3.10": 1,
         "Ubuntu 22.04 jammy, Python 3.10": 1,
-        "Ubuntu 24.04 noble, Python 3.10": 1
+        "Ubuntu 24.04 noble, Python 3.10": {
+            "num_runs": 2,
+            "run_date": "2025-01-12",
+            "cov_pct": "88%"
+        }
     },
     "win": {
         "win32 Windows 10, Python 3.10": 1

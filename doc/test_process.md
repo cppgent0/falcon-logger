@@ -1,7 +1,5 @@
 # How to test falcon-logger
 
-See [Version Info](version_info.md) for OS and Python information
-
 ## Test process
 
 Run the following in order:

@@ -36,5 +36,7 @@ cmn_gen_files 'gen_constants' ''
 
 run_ut "$@"
 
+cmn_version_info
+
 cmn_log_overall "$tag"
 exit "${OVERALLRC}"
