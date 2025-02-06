@@ -1,5 +1,5 @@
-* website: <https://arrizza.com/python-falcon-logger>
-* installation: see <https://arrizza.com/setup-common>
+* website: <https://arrizza.com/python-falcon-logger.html>
+* installation: see <https://arrizza.com/setup-common.html>
 
 ## Summary
 

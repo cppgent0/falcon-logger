@@ -6,6 +6,7 @@ if [ "$1" = "full" ]; then
   sudo apt update
   sudo tools/xplat_utils/install/do_install_libreoffice_ubu
   sudo tools/xplat_utils/install/do_install_python310_ubu
+  # (future) sudo tools/xplat_utils/install/do_install_python312_ubu
   sudo tools/xplat_utils/install/do_install_doxygen_ubu
   sudo tools/xplat_utils/install/do_install_tk_ubu
   sudo apt upgrade -y

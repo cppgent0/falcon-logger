@@ -64,9 +64,9 @@ log_start "sync"
 git submodule sync --recursive | sed -e 's/^/  -- /'
 log_check
 
-log_start "update"
-git submodule update --recursive --remote --rebase | sed -e 's/^/  -- /'
-log_check
+#log_start "update"
+#git submodule update --recursive --remote --rebase | sed -e 's/^/  -- /'
+#log_check
 
 log_start "checkout"
 git submodule foreach "git checkout ${branch}" | sed -e 's/^/  -- /'
