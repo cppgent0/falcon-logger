@@ -55,5 +55,10 @@ Findcpip.cmake
 zsubm_branch
 /staging/
 
+# ruby
+/.yardopts
+/.rubocop.yml
+
 # personal files
 pf*
+/pf_*/

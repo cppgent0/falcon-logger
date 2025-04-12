@@ -3,7 +3,7 @@
 #  * branch     : the current branch to use
 #  * branch_file: used to override the value in branch
 # Note: assumes the named branch exists (not checked)
-branch="v1.0.1"
+branch="v1.0.2"
 branch_file='zsubm_branch'
 if [ -f "${branch_file}" ]; then
   # shellcheck disable=SC1090
@@ -37,7 +37,9 @@ function log_check {
 # typically do "full" only once:
 #   * any changes in tools/xplat_utils will be lost
 #   * any untracked files will be lost
-if [ "$1" = "full" ]; then
+if [ "$1" = "full" ] || [ ! -d "tools/xplat_utils" ]; then
+  printf "%-4s %s\n" "====" "'full' declared or missing xplat_utils directory"
+
   log_start "rm prev"
   # remove the directory if it exists
   rm -rf tools/xplat_utils
@@ -59,14 +61,11 @@ fi
 #   * to the latest remote URL and other info for that repo
 #   * to the latest commit in that branch
 # show the current status and the current remote URL
+printf "%-4s %s\n" "====" "updating the xplat_utils submodule"
 
 log_start "sync"
 git submodule sync --recursive | sed -e 's/^/  -- /'
 log_check
-
-#log_start "update"
-#git submodule update --recursive --remote --rebase | sed -e 's/^/  -- /'
-#log_check
 
 log_start "checkout"
 git submodule foreach "git checkout ${branch}" | sed -e 's/^/  -- /'
