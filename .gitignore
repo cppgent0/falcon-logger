@@ -58,6 +58,7 @@ zsubm_branch
 # ruby
 /.yardopts
 /.rubocop.yml
+/*.gem
 
 # personal files
 pf*
