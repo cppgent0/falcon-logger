@@ -12,7 +12,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp001(unittest.TestCase):
+class TestTp001Basic(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -33,7 +33,7 @@ class TestTp001(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp_001_basic(self):
+    def test_tp001_basic(self):
         pth.proto.protocol('tp-001', 'basic calls')
 
         pth.proto.step('verify empty file is created')
@@ -51,11 +51,12 @@ class TestTp001(unittest.TestCase):
         log = FalconLogger(self.log_path)
         log.debug('line1')
         log.term()
-        # the file exists and it has 1 line
+        # the file exists and it has 2 lines
         pth.ver.verify_true(os.path.isfile(self.log_path), reqids=['SRS-004'])
         lines = self._readlog()
-        pth.ver.verify_equal(1, len(lines), reqids=['SRS-004'])
-        pth.ver.verify_equal('line1\n', lines[0], reqids=['SRS-004'])
+        pth.ver.verify_equal(2, len(lines), reqids=['SRS-004'])
+        pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-004'])
+        pth.ver.verify_equal('line1\n', lines[1], reqids=['SRS-004'])
 
         pth.proto.step('verify line is held for max 1 second in queue')
         self._cleanup()
@@ -66,8 +67,9 @@ class TestTp001(unittest.TestCase):
         pth.ver.verify_equal(0, len(lines1), reqids=['SRS-001'])
         time.sleep(1.1)
         lines2 = self._readlog()
-        pth.ver.verify_equal(1, len(lines2), reqids=['SRS-001'])
-        pth.ver.verify_equal('line2\n', lines2[0], reqids=['SRS-001'])
+        pth.ver.verify_equal(2, len(lines2), reqids=['SRS-001'])
+        pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-001'])
+        pth.ver.verify_equal('line2\n', lines2[1], reqids=['SRS-001'])
         log.term()
 
         pth.proto.step('verify line is held for max 1 second in queue')

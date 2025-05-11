@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp001(unittest.TestCase):
+class TestTp010BadParams(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -33,7 +33,7 @@ class TestTp001(unittest.TestCase):
 
     # --------------------
     def test_tp_003_invalid_params(self):
-        pth.proto.protocol('tp-003', 'invalid params')
+        pth.proto.protocol('tp-010', 'invalid params')
 
         pth.proto.step('verify max_entries must be greater than 0')
         self._cleanup()
@@ -49,10 +49,10 @@ class TestTp001(unittest.TestCase):
         self._cleanup()
         excp_raised = False
         try:
-            FalconLogger(self.log_path, loop_delay=0.099)
+            FalconLogger(self.log_path, loop_delay=0.00099)
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
-            pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
+            pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
 
     # --------------------

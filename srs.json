@@ -8,7 +8,7 @@
     "SRS-002": {
         "tester": "auto",
         "group": "basic",
-        "desc": "The loop_delay shall be 0.100s or greater"
+        "desc": "The loop_delay shall be 0.001s or greater"
     },
     "SRS-004": {
         "tester": "auto",
@@ -24,5 +24,15 @@
         "tester": "auto",
         "group": "basic",
         "desc": "The basic python logger functions shall be available"
+    },
+    "SRS-007": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The logger functions shall be available"
+    },
+    "SRS-008": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The functions shall be able to have multiple arguments which are concatenated"
     }
 }

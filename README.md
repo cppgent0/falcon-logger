@@ -26,7 +26,9 @@ To run the FalconLogger:
 
 ```bash
 ./doit falcon
-./doit falcon --numlines=100000
+./doit falcon  --numlines=100000   # saves to a file
+./doit falcon2 --numlines=100000   # writes to stdout 
+./doit all     --numlines=1        # prints a sample of all log line types
 ```
 
 To run the others loggers:

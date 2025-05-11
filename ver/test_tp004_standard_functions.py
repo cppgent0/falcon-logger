@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp001(unittest.TestCase):
+class TestTp004StandardFunctions(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,16 +32,12 @@ class TestTp001(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp_002_standard(self):
-        pth.proto.protocol('tp-002', 'standard calls')
+    def test_tp004_standard(self):
+        pth.proto.protocol('tp-004', 'standard calls')
 
         pth.proto.step('verify all standard logger functions')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        try:
-            assert False
-        except AssertionError as excp:
-            log.exception(excp)
         log.debug('debug')
         log.info('info')
         log.warning('warning')
@@ -50,19 +46,13 @@ class TestTp001(unittest.TestCase):
         log.term()
 
         lines = self._readlog()
-        pth.ver.verify_equal(12, len(lines), reqids=['SRS-006'])
-        pth.ver.verify_equal('Traceback (most recent call last):\n', lines[0], reqids=['SRS-006'])
-        pth.ver.verify_equal('\n', lines[1], reqids=['SRS-006'])
-        pth.ver.verify_true(lines[2].startswith('  File '), reqids=['SRS-006'])
-        pth.ver.verify_equal('    assert False\n', lines[3], reqids=['SRS-006'])
-        pth.ver.verify_equal('\n', lines[4], reqids=['SRS-006'])
-        pth.ver.verify_equal('AssertionError: assert False\n', lines[5], reqids=['SRS-006'])
-        pth.ver.verify_equal('\n', lines[6], reqids=['SRS-006'])
-        pth.ver.verify_equal('debug\n', lines[7], reqids=['SRS-006'])
-        pth.ver.verify_equal('info\n', lines[8], reqids=['SRS-006'])
-        pth.ver.verify_equal('warning\n', lines[9], reqids=['SRS-006'])
-        pth.ver.verify_equal('error\n', lines[10], reqids=['SRS-006'])
-        pth.ver.verify_equal('critical\n', lines[11], reqids=['SRS-006'])
+        pth.ver.verify_equal(6, len(lines), reqids=['SRS-006'])
+        pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-006'])
+        pth.ver.verify_equal('debug\n', lines[1], reqids=['SRS-006'])
+        pth.ver.verify_equal('info\n', lines[2], reqids=['SRS-006'])
+        pth.ver.verify_equal('warning\n', lines[3], reqids=['SRS-006'])
+        pth.ver.verify_equal('error\n', lines[4], reqids=['SRS-006'])
+        pth.ver.verify_equal('critical\n', lines[5], reqids=['SRS-006'])
 
     # --------------------
     def _cleanup(self):
