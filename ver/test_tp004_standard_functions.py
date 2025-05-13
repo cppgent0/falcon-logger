@@ -38,6 +38,7 @@ class TestTp004StandardFunctions(unittest.TestCase):
         pth.proto.step('verify all standard logger functions')
         self._cleanup()
         log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
         log.debug('debug')
         log.info('info')
         log.warning('warning')
@@ -48,11 +49,11 @@ class TestTp004StandardFunctions(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(6, len(lines), reqids=['SRS-006'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-006'])
-        pth.ver.verify_equal('debug\n', lines[1], reqids=['SRS-006'])
-        pth.ver.verify_equal('info\n', lines[2], reqids=['SRS-006'])
-        pth.ver.verify_equal('warning\n', lines[3], reqids=['SRS-006'])
-        pth.ver.verify_equal('error\n', lines[4], reqids=['SRS-006'])
-        pth.ver.verify_equal('critical\n', lines[5], reqids=['SRS-006'])
+        pth.ver.verify_equal('00.000 DBG  debug\n', lines[1], reqids=['SRS-006'])
+        pth.ver.verify_equal('00.000      info\n', lines[2], reqids=['SRS-006'])
+        pth.ver.verify_equal('00.000 WARN warning\n', lines[3], reqids=['SRS-006'])
+        pth.ver.verify_equal('00.000 ERR  error\n', lines[4], reqids=['SRS-006'])
+        pth.ver.verify_equal('00.000 CRIT critical\n', lines[5], reqids=['SRS-006'])
 
     # --------------------
     def _cleanup(self):

@@ -1,9 +1,11 @@
+import copy
 import json
 import queue
 import sys
 import threading
 import time
 import traceback
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 
@@ -30,15 +32,21 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         ## the full path to the log file
         self._path = path
 
-        ## the maximum entries to hold in the queue before saving to the file
-        self._max_entries = 0
-        self.set_max_entries(max_entries)
+        ## these are used by runner() and need the ability to be saved/restored
+        @dataclass
+        class RunnerCfg:
+            ## the maximum entries to hold in the queue before saving to the file
+            max_entries: int
+            ## the maximum number of loops before the queue is emptied
+            max_count: int
+            ## the delay between checking the queue for entries to save
+            loop_delay: float
 
-        ## the delay between checking the queue for entries to save
-        self._loop_delay = 0
-        ## the maximum number of loops before the queue is emptied
-        self._max_count = 0
+        self._runner_cfg = RunnerCfg(0, 0, 0.0)
+        self.set_max_entries(max_entries)
         self.set_loop_delay(loop_delay)
+        ## backup of runner_cfg
+        self._backup_cfg = copy.deepcopy(self._runner_cfg)
 
         ## the queue
         self._queue = queue.Queue()
@@ -61,6 +69,11 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         ## holds the last time a full DTS was written to the log
         self._start_time = 0.0
 
+        ## current number of dots printed
+        self._dots = 0
+        ## max number of dots to display
+        self._max_dots = 3
+
     # --------------------
     ## set verbosity
     #
@@ -80,7 +93,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         elif mode == 'prefix':
             self._log_mode = self.log_mode_prefix
         else:
-            raise Exception(f'Unknown mode: {mode}, '  # pylint: disable=broad-exception-raised
+            raise Exception(f'Unknown mode: "{mode}", '  # pylint: disable=broad-exception-raised
                             'choose "elapsed" or "prefix"')
 
     # --------------------
@@ -89,8 +102,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param value  (int) number of entries; default: 10
     # @return None
     def set_max_entries(self, value):
-        self._max_entries = value
-        if self._max_entries <= 0:
+        self._runner_cfg.max_entries = value
+        if self._runner_cfg.max_entries <= 0:
             raise Exception('max_entries must be greater than 0')  # pylint: disable=broad-exception-raised
 
     # --------------------
@@ -99,12 +112,22 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param loop_delay (float) number of seconds; default: 0.250
     # @return None
     def set_loop_delay(self, loop_delay):
-        self._loop_delay = loop_delay
-        if self._loop_delay < 0.001:
+        self._runner_cfg.loop_delay = loop_delay
+        if self._runner_cfg.loop_delay < 0.001:
             raise Exception('loop_delay must be >= 0.001 seconds')  # pylint: disable=broad-exception-raised
 
-        # print every second even if less than max_entries are in the queue
-        self._max_count = int(round(1 / self._loop_delay, 1))
+        # print every loop_delay seconds even if less than max_entries are in the queue
+        self._runner_cfg.max_count = int(round(1 / self._runner_cfg.loop_delay, 1))
+
+    # --------------------
+    ## set how many dots to print on one line before printing a newline
+    #
+    # @param value  (int) number of dots
+    # @return None
+    def set_max_dots(self, value):
+        self._max_dots = value
+        if self._max_dots <= 0:
+            raise Exception('max_dots must be greater than 0')  # pylint: disable=broad-exception-raised
 
     # === cleanup functions
 
@@ -116,6 +139,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def term(self):
         self._finished = True
         if self._thread.is_alive():  # pragma: no cover
+            # coverage: always taken in tests
             self._thread.join(5)
 
     # --------------------
@@ -277,7 +301,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         now = time.time()
         self._queue.put((False, self._verbose, now, ' ', args))
         i = 0
-        line = f'{i:>3} 0x{i:02X}: '
+        line = f'{i:>3} 0x{i:02X}:'
         if isinstance(data, str):
             data = bytes(data, 'utf-8')
 
@@ -286,31 +310,24 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             if col >= 16:
                 self._queue.put((False, self._verbose, now, '', (' ', line)))
                 col = 0
-                line = f'{i:>3} 0x{i:02X}: '
+                line = f'{i:>3} 0x{i:02X}:'
 
-            line += f'{ch:02X}'
+            line += f' {ch:02X}'
             col += 1
             if col == 8:
-                line += '   '
-            else:
-                line += ' '
+                line += '  '
+            # else:
+            #     line += ' '
 
         # print if there's something left over
         self._queue.put((False, self._verbose, now, ' ', (' ', line)))
 
-    # TODO
-    #     # --------------------
-    #     ## write a dot to stdout
-    #     #
-    #     # @return None
-    #     @staticmethod
-    #     def dot():
-    #         if not UtilsLogger.verbose:
-    #             return
+    # --------------------
+    ## write a dot to stdout
     #
-    #         print('.', end='')  # print okay
-    #         sys.stdout.flush()
-    #         UtilsLogger._last_is_dot = True
+    # @return None
+    def dot(self):
+        self._queue.put((False, self._verbose, time.time(), '.', (None,)))
 
     # === (some) compatibility with python logger
 
@@ -320,7 +337,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param args the line to print; default empty
     # @return None
     def debug(self, *args):
-        self._queue.put((False, self._verbose, time.time(), None, args))
+        self._queue.put((False, self._verbose, time.time(), 'DBG', args))
 
     # --------------------
     ## log an info line
@@ -328,7 +345,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param args the line to print; default empty
     # @return None
     def info(self, *args):
-        self._queue.put((False, self._verbose, time.time(), None, args))
+        self._queue.put((False, self._verbose, time.time(), '', args))
 
     # --------------------
     ## log a warning line
@@ -336,7 +353,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param args the line to print; default empty
     # @return None
     def warning(self, *args):
-        self._queue.put((False, self._verbose, time.time(), None, args))
+        self._queue.put((False, self._verbose, time.time(), 'WARN', args))
 
     # --------------------
     ## log an error line
@@ -344,7 +361,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param args the line to print; default empty
     # @return None
     def error(self, *args):
-        self._queue.put((True, self._verbose, time.time(), None, args))
+        self._queue.put((True, self._verbose, time.time(), 'ERR', args))
 
     # --------------------
     ## log a critical line
@@ -352,7 +369,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param args the line to print; default empty
     # @return None
     def critical(self, *args):
-        self._queue.put((True, self._verbose, time.time(), None, args))
+        self._queue.put((True, self._verbose, time.time(), 'CRIT', args))
 
     # --------------------
     ## log an exception
@@ -372,13 +389,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def _save(self):
-        if self._fp is None:
+        if self._fp is None:  # pragma: no cover
+            # coverage: can not be replicated
             self._finished = True
             return
 
         count = self._queue.qsize()
         while count > 0:
-            # self._queue.put((time.time() - self._start_time, '====', self._verbose, *args))
             (always_print, verbose, dts, tag, args) = self._queue.get_nowait()
             count -= 1
 
@@ -389,8 +406,30 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             # uncomment to debug
             # print(f'{always_print} {verbose} "{tag}"  {dts}  "{line}"')
 
+            if args[0] is None and tag == '.':
+                if self._dots == 0:
+                    # save delay and count
+                    self._backup_cfg = copy.deepcopy(self._runner_cfg)
+                    self._runner_cfg.loop_delay = 0.100
+                    self._runner_cfg.max_entries = 1
+                    self._runner_cfg.max_count = 1
+
+                if self._dots >= self._max_dots:
+                    self._fp.write('\n')
+                    self._dots = 0
+
+                self._fp.write('.')
+                self._dots += 1
+                continue
+
+            # at this point, not a dot
+            if self._dots != 0:
+                self._dots = 0
+                self._fp.write('\n')
+                self._runner_cfg = copy.deepcopy(self._backup_cfg)
+
             # print the full DTS requested by the user
-            if args[0] is None:
+            if args[0] is None and tag is None:
                 # restart the timer; user wants the full DTS and elapsed is since that absolute time
                 self._start_time = dts
 
@@ -460,10 +499,12 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def _runner(self):
         count = 0
         while not self._finished:
-            # sleep until there are enough entries in the queue or the max delay is reached
-            if self._queue.qsize() < self._max_entries and count < self._max_count:
+            # sleep until:
+            #  - there are enough entries in the queue
+            #  - the max delay is reached
+            if self._queue.qsize() < self._runner_cfg.max_entries and count < self._runner_cfg.max_count:
                 count += 1
-                time.sleep(self._loop_delay)
+                time.sleep(self._runner_cfg.loop_delay)
                 continue
 
             # write out all the current entries
@@ -474,6 +515,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._save()
 
         # close the file if necessary
-        if self._path and self._fp is not None:
+        if self._path and self._fp is not None:  # pragma: no cover
+            # coverage: can't be replicated in UTs
             self._fp.close()
             self._fp = None

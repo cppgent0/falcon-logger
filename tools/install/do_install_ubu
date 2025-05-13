@@ -14,6 +14,10 @@ else
   echo "---> ${tag}: Fast mode ..."
 fi
 
+if [ ! -f tools/set_env.sh ]; then
+  cp tools/xplat_utils/set_env_template.sh tools/set_env.sh
+fi
+
 pyexe=""
 pybin=""
 source tools/set_env.sh

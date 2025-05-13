@@ -13,9 +13,9 @@ function do_setup() {
   cmn_check_rc 'twine check'
 
   # upload it
-  echo "WARN skipping upload"
-#  twine upload dist/* | cmn_tee
-#  cmn_check_rc 'twine upload'
+  # echo "WARN skipping upload"
+  twine upload dist/* | cmn_tee
+  cmn_check_rc 'twine upload'
 }
 
 # --------------------

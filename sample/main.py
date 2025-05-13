@@ -91,6 +91,8 @@ class App:
         if cycles == 0:
             cycles = 1
 
+        cycles = 0
+
         for i in range(cycles):
             self._log.start(f'{i}:', 'start')
             self._log.line(f'{i}:', 'line')
@@ -138,17 +140,37 @@ class App:
 
             self._log.full_dts()
 
-            # uncomment to check dts values
-            # self._log.start(f'{i}:', 'start')
-            # time.sleep(0.250)
-            # self._log.start(f'{i}:', 'start + 250ms')
-            # time.sleep(0.123)
-            # self._log.start(f'{i}:', 'start + 373ms')
+        # uncomment to check dts values
+        # self._log.start(f'{i}:', 'start')
+        # time.sleep(0.250)
+        # self._log.start(f'{i}:', 'start + 250ms')
+        # time.sleep(0.123)
+        # self._log.start(f'{i}:', 'start + 373ms')
 
-            # check if empty line works
-            # self._log.debug('before empty line')
-            # self._log.debug()
-            # self._log.debug('after  empty line')
+        # check if empty line works
+        # self._log.debug('before empty line')
+        # self._log.debug()
+        # self._log.debug('after  empty line')
+
+        # uncomment to test dots
+        self._log.set_max_dots(50)
+        self._log.line('before dots')
+        delay = 0.250
+        for _ in range(100):
+            self._log.dot()
+            time.sleep(delay)
+            self._log.dot()
+            time.sleep(delay)
+            self._log.dot()
+            self._log.dot()
+            time.sleep(delay)
+            self._log.dot()
+            self._log.dot()
+            time.sleep(delay)
+        self._log.dot()
+        self._log.line('after dots1')
+        time.sleep(delay)
+        self._log.line('after dots2')
 
 
 # -------------------

@@ -1,11 +1,11 @@
 [project]
 description = '$$desc$$'
-keywords = ['gui', 'test', 'verification']
+keywords = ['logger', 'fast', 'cross-platform']
 
 classifiers = [
     # "Private :: Do Not Upload",   # use to prevent upload
     # Choose either '3 - Alpha', '4 - Beta' or '5 - Production/Stable'
-    'Development Status :: 2 - Pre-Alpha',
+    'Development Status :: 4 - Beta',
     'Environment :: Console',
     'Topic :: Utilities',
     'Intended Audience :: Developers',

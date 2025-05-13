@@ -34,5 +34,15 @@
         "tester": "auto",
         "group": "basic",
         "desc": "The functions shall be able to have multiple arguments which are concatenated"
+    },
+    "SRS-009": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The logger shall be able to set verbosity"
+    },
+    "SRS-010": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The max_dots argument shall be greater than 0"
     }
 }

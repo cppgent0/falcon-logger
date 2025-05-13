@@ -55,6 +55,28 @@ class TestTp010BadParams(unittest.TestCase):
             pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
 
+        pth.proto.step('verify set_mode')
+        self._cleanup()
+        excp_raised = False
+        try:
+            log = FalconLogger()
+            log.set_mode('bad_mode')
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('Unknown mode: "bad_mode", choose "elapsed" or "prefix"', str(excp), reqids=['SRS-002'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
+
+        pth.proto.step('verify set_max_dots')
+        self._cleanup()
+        excp_raised = False
+        try:
+            log = FalconLogger()
+            log.set_max_dots(0)
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('max_dots must be greater than 0', str(excp), reqids=['SRS-010'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-010'])
+
     # --------------------
     def _cleanup(self):
         if os.path.isfile(self.log_path):

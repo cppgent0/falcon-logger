@@ -39,6 +39,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify empty file is created')
         self._cleanup()
         log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
         log.term()
 
         # the file exists and it is empty
@@ -49,6 +50,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify one line in file')
         self._cleanup()
         log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
         log.debug('line1')
         log.term()
         # the file exists and it has 2 lines
@@ -56,11 +58,12 @@ class TestTp001Basic(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(2, len(lines), reqids=['SRS-004'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-004'])
-        pth.ver.verify_equal('line1\n', lines[1], reqids=['SRS-004'])
+        pth.ver.verify_equal('00.000 DBG  line1\n', lines[1], reqids=['SRS-004'])
 
         pth.proto.step('verify line is held for max 1 second in queue')
         self._cleanup()
         log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
         log.debug('line2')
         pth.ver.verify_true(os.path.isfile(self.log_path), reqids=['SRS-001'])
         lines1 = self._readlog()
@@ -69,7 +72,7 @@ class TestTp001Basic(unittest.TestCase):
         lines2 = self._readlog()
         pth.ver.verify_equal(2, len(lines2), reqids=['SRS-001'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-001'])
-        pth.ver.verify_equal('line2\n', lines2[1], reqids=['SRS-001'])
+        pth.ver.verify_equal('00.000 DBG  line2\n', lines2[1], reqids=['SRS-001'])
         log.term()
 
         pth.proto.step('verify line is held for max 1 second in queue')
