@@ -91,7 +91,7 @@ class App:
         if cycles == 0:
             cycles = 1
 
-        cycles = 0
+        # cycles = 0
 
         for i in range(cycles):
             self._log.start(f'{i}:', 'start')
@@ -153,24 +153,24 @@ class App:
         # self._log.debug('after  empty line')
 
         # uncomment to test dots
-        self._log.set_max_dots(50)
-        self._log.line('before dots')
-        delay = 0.250
-        for _ in range(100):
-            self._log.dot()
-            time.sleep(delay)
-            self._log.dot()
-            time.sleep(delay)
-            self._log.dot()
-            self._log.dot()
-            time.sleep(delay)
-            self._log.dot()
-            self._log.dot()
-            time.sleep(delay)
-        self._log.dot()
-        self._log.line('after dots1')
-        time.sleep(delay)
-        self._log.line('after dots2')
+        # self._log.set_max_dots(50)
+        # self._log.line('before dots')
+        # delay = 0.250
+        # for _ in range(100):
+        #     self._log.dot()
+        #     time.sleep(delay)
+        #     self._log.dot()
+        #     time.sleep(delay)
+        #     self._log.dot()
+        #     self._log.dot()
+        #     time.sleep(delay)
+        #     self._log.dot()
+        #     self._log.dot()
+        #     time.sleep(delay)
+        # self._log.dot()
+        # self._log.line('after dots1')
+        # time.sleep(delay)
+        # self._log.line('after dots2')
 
 
 # -------------------

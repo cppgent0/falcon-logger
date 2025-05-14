@@ -1,3 +1,4 @@
+import atexit
 import copy
 import json
 import queue
@@ -58,6 +59,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
 
         ## flag to the thread to end the loop
         self._finished = False
+
+        atexit.register(self.term)
+
         ## the thread pointer
         self._thread = threading.Thread(target=self._runner)
         self._thread.daemon = True
@@ -137,6 +141,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def term(self):
+        # uncomment to debug
+        # print('in term()!!')
+        # try:
+        #     sys.stdout.flush()
+        # except BrokenPipeError:
+        #     pass
+
         self._finished = True
         if self._thread.is_alive():  # pragma: no cover
             # coverage: always taken in tests
@@ -389,8 +400,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def _save(self):
+        # if stdout or file is none/closed then nothing to do
         if self._fp is None:  # pragma: no cover
             # coverage: can not be replicated
+            # probably redundant to finish but do it anyway
             self._finished = True
             return
 
@@ -486,8 +499,12 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self._fp.write(msg)
             self._fp.write('\n')
 
-        # flush lines to stdout/file
-        self._fp.flush()
+        # flush lines to stdout/file; protect with except in case
+        try:
+            self._fp.flush()
+        except BrokenPipeError:  # pragma: no cover
+            # coverage: rare case: if stdout/file is closed this will throw an exception
+            pass
 
     # --------------------
     ## the thread runner
@@ -497,25 +514,28 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def _runner(self):
-        count = 0
-        while not self._finished:
-            # sleep until:
-            #  - there are enough entries in the queue
-            #  - the max delay is reached
-            if self._queue.qsize() < self._runner_cfg.max_entries and count < self._runner_cfg.max_count:
-                count += 1
-                time.sleep(self._runner_cfg.loop_delay)
-                continue
-
-            # write out all the current entries
+        # wrap with try/except for catching ctrl-c
+        # usually fails in sleep() so may not call finally clause
+        try:
             count = 0
+            while not self._finished:
+                # sleep until:
+                #  - there are enough entries in the queue
+                #  - the max delay is reached
+                if self._queue.qsize() < self._runner_cfg.max_entries and count < self._runner_cfg.max_count:
+                    count += 1
+                    time.sleep(self._runner_cfg.loop_delay)
+                    continue
+
+                # write out all the current entries
+                count = 0
+                self._save()
+        finally:
+            # save any remaining entries
             self._save()
 
-        # save any remaining entries
-        self._save()
-
-        # close the file if necessary
-        if self._path and self._fp is not None:  # pragma: no cover
-            # coverage: can't be replicated in UTs
-            self._fp.close()
-            self._fp = None
+            # close the file if necessary
+            if self._path and self._fp is not None:  # pragma: no cover
+                # coverage: can't be replicated in UTs
+                self._fp.close()
+                self._fp = None

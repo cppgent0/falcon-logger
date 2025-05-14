@@ -82,6 +82,27 @@ class TestTp001Basic(unittest.TestCase):
         except Exception as excp:  # pylint: disable=broad-exception-caught
             pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
 
+        pth.proto.step('verify multiple term() are okay')
+        self._cleanup()
+        log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
+        log.debug('line3')
+        log.term()
+        log.term()
+        lines3 = self._readlog()
+        pth.ver.verify_equal(2, len(lines3), reqids=['SRS-001'])
+        pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-001'])
+        pth.ver.verify_equal('00.000 DBG  line3\n', lines3[1], reqids=['SRS-001'])
+
+        pth.proto.step('verify no lines are okay')
+        self._cleanup()
+        log = FalconLogger(self.log_path)
+        log.set_mode('elapsed')
+        log.term()
+        log.term()
+        lines4 = self._readlog()
+        pth.ver.verify_equal(0, len(lines4), reqids=['SRS-001'])
+
     # --------------------
     def _cleanup(self):
         if os.path.isfile(self.log_path):
