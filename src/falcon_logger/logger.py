@@ -35,6 +35,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._path = path
         ## file pointer to destination file or stdout
         self._fp = None
+        ## holds the logging mode (None, normal, ut, etc.
+        self._logging_mode = mode
+        ## holds the function that handles the logging of the current mode and format
+        self._log_it = None
 
         # === log formatting related
 
@@ -69,7 +73,6 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.ut_lines = []
 
         # === log_mode related
-        self._logging_mode = mode
         if mode is None or mode == 'normal':
             self._logging_mode = 'normal'
             self._log_it = self._log_it_normal
@@ -91,9 +94,15 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
                             'choose "normal", "ut", "mock" or "null"')
 
         # try ensure at least one save() and thread cleanup is done
+        ## term(), see below
         atexit.register(self.term)
 
     # --------------------
+    ## initialize the configuration variables for the loop
+    #
+    # @param max_entries   the max number of entries in the queue
+    # @param loop_delay    how long to wait between checks of the queue
+    # @return None
     def _init_cfg(self, max_entries, loop_delay):
         @dataclass
         class RunnerCfg:
@@ -110,6 +119,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._backup_cfg = copy.deepcopy(self._runner_cfg)
 
     # --------------------
+    ## initialize and start the thread
+    #
+    # @return None
     def _init_thread(self):
         self._queue = queue.Queue()
         self._finished = False
@@ -149,6 +161,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self._set_log_it_fn()
 
     # --------------------
+    ## set the log_it function to call based on the current logging format
+    #
+    # @return None
     def _set_log_it_fn(self):
         if self._log_format == self.log_format_elapsed:
             self._log_it = self._log_it_ut_elapsed
@@ -200,14 +215,12 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def term(self):
-        # uncomment to debug
-        # print('in term()!!')
-        # try:
-        #     sys.stdout.flush()
-        # except BrokenPipeError:
-        #     pass
-
-        self._save()
+        try:
+            # since this will be called during atexit() handling,
+            # stdout and/or file can be closed. Protect against this case.
+            self._save()
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
         self._finished = True
         if self._thread is not None and self._thread.is_alive():  # pragma: no cover
             # coverage: always taken in tests
@@ -223,10 +236,18 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # === log modes
 
     # --------------------
+    ## since it's normal mode, put the logging info on the queue.
+    #
+    # @param info  the line info
+    # @return None
     def _log_it_normal(self, info):
         self._queue.put(info)
 
     # --------------------
+    ## since it's ut mode and no prefixes, add the line to ut_lines
+    #
+    # @param info  the line info
+    # @return None
     def _log_it_ut_none(self, info):
         if info[3] is None and info[4] == (None,):
             line = 'DTS'
@@ -237,6 +258,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.ut_lines.append(line)
 
     # --------------------
+    ## since it's ut mode and prefix mode add the line with prefix to ut_lines
+    #
+    # @param info  the line info
+    # @return None
     def _log_it_ut_prefix(self, info):
         prefix = info[3]
         if prefix is None and info[4] == (None,):
@@ -252,6 +277,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self.ut_lines.append(f'{prefix: <4} {line}')
 
     # --------------------
+    ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
+    #
+    # @param info  the line info
+    # @return None
     def _log_it_ut_elapsed(self, info):
         dts = info[2]
         elapsed = dts - self._start_time
@@ -274,6 +303,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self.ut_lines.append(f'{t_str} {prefix: <4} {line}')
 
     # --------------------
+    ## since it's null mode, ignore the line
+    #
+    # @param info  (ignored)
+    # @return None
     def _log_it_null(self, info):
         # logging ignored
         pass
@@ -529,6 +562,11 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
 
         count = self._queue.qsize()
         while count > 0:
+            # in some closing/race conditions, the file may be closed in the middle of a loop
+            # note this can be applied to stdout as well.
+            if self._fp.closed:
+                break
+
             (always_print, verbose, dts, prefix, args) = self._queue.get_nowait()
             count -= 1
 
@@ -595,12 +633,16 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
 
         # flush lines to stdout/file; protect with except in case
         try:
-            self._fp.flush()
+            if not self._fp.closed:
+                self._fp.flush()
         except BrokenPipeError:  # pragma: no cover
             # coverage: rare case: if stdout/file is closed this will throw an exception
             pass
 
     # --------------------
+    ## If past max_dots, print a newline. Then print a dot.
+    #
+    # @return none
     def _handle_dots(self):
         if self._dots == 0:
             # save delay and count
@@ -617,6 +659,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._dots += 1
 
     # --------------------
+    ## print full DTS stamp
+    #
+    # @param dts   the dts of the current log line
+    # @return None
     def _handle_full_dts(self, dts):
         # restart the timer; user wants the full DTS and elapsed is since that absolute time
         self._start_time = dts
@@ -630,6 +676,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._fp.write('\n')
 
     # --------------------
+    ## generate the string of the given elapsed time
+    #
+    # @param elapsed   the elapsed time to format
+    # @return the string ("MM.SS.nnn")
     def _get_elapsed_str(self, elapsed):
         t_str = timedelta(seconds=elapsed)
         # rare case: str(timedelta) makes the ".000000" optional if the number of microseconds is 0
