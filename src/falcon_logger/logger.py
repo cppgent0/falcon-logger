@@ -134,6 +134,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         time.sleep(0.1)
 
     # --------------------
+    ## backwards compatibility; clears ut_lines
+    #
+    # @return None
+    def ut_clear(self):
+        self.ut_lines = []
+
+    # --------------------
     ## set verbosity
     #
     # @param value  (bool) verbosity level
