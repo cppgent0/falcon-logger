@@ -38,7 +38,7 @@ class TestTp004StandardFunctions(unittest.TestCase):
         pth.proto.step('verify all standard logger functions')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.debug('debug')
         log.info('info')
         log.warning('warning')

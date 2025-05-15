@@ -32,14 +32,14 @@ class TestTp003PrefixOnly(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp003_prefix_only(self):
+    def test_tp003_prefix_only(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-003', 'prefix only in log lines')
 
         pth.proto.step('verify logger functions with prefix only')
         # this section should match those in tp002_elapsed_prefix
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('prefix')
+        log.set_format('prefix')
         i = 0
         log.start(f'{i}:', 'start')
         log.line(f'{i}:', 'line')
@@ -87,6 +87,7 @@ class TestTp003PrefixOnly(unittest.TestCase):
         log.hex(val, f'{i}:', 'str 4 chars')
 
         log.full_dts()
+
         log.save()  # redundant; only for coverage
         log.term()
 
@@ -106,11 +107,11 @@ class TestTp003PrefixOnly(unittest.TestCase):
 
         # output related
         grp = 9
-        pth.ver.verify_equal(' --     0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal(' -- 21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal(' -- 22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal(' --  1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal(' --  2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal(' --       0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal(' --   21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal(' --   22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal(' --    1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal(' --    2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
 
         # check related
         grp = 14

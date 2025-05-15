@@ -33,13 +33,13 @@ class TestTp001Basic(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp001_basic(self):
+    def test_tp001_basic(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-001', 'basic calls')
 
         pth.proto.step('verify empty file is created')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.term()
 
         # the file exists and it is empty
@@ -50,7 +50,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify one line in file')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.debug('line1')
         log.term()
         # the file exists and it has 2 lines
@@ -63,7 +63,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify line is held for max 1 second in queue')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.debug('line2')
         pth.ver.verify_true(os.path.isfile(self.log_path), reqids=['SRS-001'])
         lines1 = self._readlog()
@@ -85,7 +85,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify multiple term() are okay')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.debug('line3')
         log.term()
         log.term()
@@ -97,7 +97,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify no lines are okay')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.term()
         log.term()
         lines4 = self._readlog()

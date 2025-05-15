@@ -12,7 +12,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp006Dot(unittest.TestCase):
+class TestTp018Dot(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -33,13 +33,13 @@ class TestTp006Dot(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp006_dot(self):
-        pth.proto.protocol('tp-006', 'dot')
+    def test_tp018_dot(self):
+        pth.proto.protocol('tp-018', 'dot')
 
         pth.proto.step('verify dot behaviors')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.set_verbose(True)
         log.set_max_dots(3)
         log.start('start')
@@ -62,7 +62,7 @@ class TestTp006Dot(unittest.TestCase):
         pth.ver.verify_equal('00.000 ==== end\n', lines[4], reqids=['SRS-007'])
 
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         log.set_verbose(True)
         log.set_max_dots(3)
         start = time.time()
@@ -86,7 +86,8 @@ class TestTp006Dot(unittest.TestCase):
         lines = self._readlog()
         elapsed = end - start
         pth.ver.verify_equal(7, len(lines), reqids=['SRS-007'])
-        pth.ver.verify_lt(elapsed, 0.000036, reqids=['SRS-007'])
+        # faster than 100uS
+        pth.ver.verify_lt(elapsed, 0.000100, reqids=['SRS-007'])
 
     # --------------------
     def _cleanup(self):

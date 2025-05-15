@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp010BadParams(unittest.TestCase):
+class TestTp020BadParams(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class TestTp010BadParams(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp_003_invalid_params(self):
-        pth.proto.protocol('tp-010', 'invalid params')
+    def test_tp020_invalid_params(self):
+        pth.proto.protocol('tp-020', 'invalid params')
 
         pth.proto.step('verify max_entries must be greater than 0')
         self._cleanup()
@@ -55,16 +55,26 @@ class TestTp010BadParams(unittest.TestCase):
             pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
 
-        pth.proto.step('verify set_mode')
+        pth.proto.step('verify set_format')
         self._cleanup()
         excp_raised = False
         try:
             log = FalconLogger()
-            log.set_mode('bad_mode')
+            log.set_format('bad_format')
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
-            pth.ver.verify_equal('Unknown mode: "bad_mode", choose "elapsed" or "prefix"', str(excp), reqids=['SRS-002'])
+            pth.ver.verify_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', str(excp), reqids=['SRS-002'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
+
+        pth.proto.step('verify mode')
+        self._cleanup()
+        excp_raised = False
+        try:
+            log = FalconLogger(mode='bad_mode')
+        except Exception as excp:  # pylint: disable=broad-exception-caught
+            excp_raised = True
+            pth.ver.verify_equal('Unknown mode: "bad_mode", choose "normal", "ut", "mock" or "null"', str(excp), reqids=['SRS-011'])
+        pth.ver.verify_true(excp_raised, reqids=['SRS-011'])
 
         pth.proto.step('verify set_max_dots')
         self._cleanup()

@@ -81,7 +81,7 @@ class App:
         self._log.set_verbose(True)
         # prefix  for prefixes, no elapsed time
         # elapsed for prefix and elapsed time
-        self._log.set_mode('elapsed')
+        self._log.set_format('elapsed')
         # max entries in the queue when it is checked
         self._log.set_max_entries(1)
         # how often to check the queue

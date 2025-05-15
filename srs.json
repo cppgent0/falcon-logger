@@ -44,5 +44,30 @@
         "tester": "auto",
         "group": "basic",
         "desc": "The max_dots argument shall be greater than 0"
+    },
+    "SRS-011": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The mode argument shall allow a 'normal', 'ut', 'mock' or 'null' mode"
+    },
+    "SRS-012": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The mode argument shall allow a 'null' mode"
+    },
+    "SRS-013": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The ut mode with format 'prefix' shall display prefixes in ut lines"
+    },
+    "SRS-014": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The ut mode with format 'elapsed' shall display prefixes and elapsed time in ut lines"
+    },
+    "SRS-015": {
+        "tester": "auto",
+        "group": "basic",
+        "desc": "The ut mode with format 'none' shall not display prefixes or elapsed time in ut lines"
     }
 }

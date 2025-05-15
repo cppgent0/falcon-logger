@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp005Verbosity(unittest.TestCase):
+class Testtp019NullMode(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,14 +32,15 @@ class TestTp005Verbosity(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp005_verbosity(self):
-        pth.proto.protocol('tp-005', 'verbosity')
+    def test_tp019_basic(self):  # pylint: disable=too-many-statements
+        pth.proto.protocol('tp-019', 'null mode')
 
-        pth.proto.step('verify all functions with verbosity still work')
+        pth.proto.step('verify null mode generates no files or UT lines')
         self._cleanup()
-        log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
-        log.set_verbose(False)
+        log = FalconLogger(self.log_path, mode='null')
+        log.set_format('elapsed')
+        log.set_verbose(True)
+
         i = 0
         log.start(f'{i}:', 'start')
         log.line(f'{i}:', 'line')
@@ -85,39 +86,31 @@ class TestTp005Verbosity(unittest.TestCase):
         log.hex(val, f'{i}:', 'hex 18 bytes')
         val = 'abcd'
         log.hex(val, f'{i}:', 'str 4 chars')
+        integer_list = [72, 101, 108, 108, 111]  # ASCII values for "Hello"
+        val = bytes(integer_list)
+        log.hex(val, f'{i}:', 'bytes 5 ints')
 
+        # dts
         log.full_dts()
+        log.dot()
+
+        # standard
+        log.debug('debug')
+        log.info('info')
+        log.warning('warning')
+        log.error('error')
+        log.critical('critical')
+
+        # ensure does not fail
+        log.save()
+        # ensure does not fail
         log.term()
 
-        lines = self._readlog()
-        pth.ver.verify_equal(11, len(lines), reqids=['SRS-008'])
-        # no auto DTS line here
-        grp = 0
-        pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR  0: err\n', lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 BUG  0: bug\n', lines[grp + 2], reqids=['SRS-009'])
+        # ensure log is empty
+        pth.ver.verify_false(os.path.isfile(self.log_path))
 
-        # output related - none expected
-
-        # check related
-        grp = 3
-        pth.ver.verify_equal('00.000 ERR  0: check false\n', lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 ERR  check_all false title: False\n', lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 ERR     - 0: check_all (line 1)\n', lines[grp + 2], reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 ERR     - 0: check_all (line 2)\n', lines[grp + 3], reqids=['SRS-009'])
-
-        # json - none expected
-
-        # excp
-        grp = 7
-        pth.ver.verify_equal('00.000 EXCP Traceback (most recent call last):\n', lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_regex(lines[grp + 1], r'00.000 EXCP   File .*\n', reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 EXCP     val = val / 0\n', lines[grp + 2], reqids=['SRS-009'])
-        pth.ver.verify_equal('00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 3], reqids=['SRS-009'])
-
-        # hex - none expected
-
-        # full_dts  none expected
+        # ensure ut_lines contains log lines; no elapsed time or prefix
+        pth.ver.verify_equal(0, len(log.ut_lines), reqids=['SRS-012'])
 
     # --------------------
     def _cleanup(self):

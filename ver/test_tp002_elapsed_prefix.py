@@ -32,13 +32,13 @@ class TestTp002ElapsedPrefix(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp002_elapsed_prefix(self):
+    def test_tp002_elapsed_prefix(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-002', 'elapsed time and prefix in log lines')
 
         pth.proto.step('verify logger functions')
         self._cleanup()
         log = FalconLogger(self.log_path)
-        log.set_mode('elapsed')
+        log.set_format('elapsed')
         i = 0
         log.start(f'{i}:', 'start')
         log.line(f'{i}:', 'line')
@@ -110,11 +110,11 @@ class TestTp002ElapsedPrefix(unittest.TestCase):
 
         # output related
         grp = 10
-        pth.ver.verify_equal('00.000  --     0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  -- 21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  -- 22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --  1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --  2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00.000  --       0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00.000  --   21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00.000  --   22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00.000  --    1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00.000  --    2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
 
         # check related
         grp = 15
