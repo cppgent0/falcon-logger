@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class Testtp006UtMode(unittest.TestCase):
+class Testtp011UtMode(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class Testtp006UtMode(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp006_format_none(self):  # pylint: disable=too-many-statements
-        pth.proto.protocol('tp-006', 'ut mode with prefix format')
+    def test_tp011_format_none(self):  # pylint: disable=too-many-statements
+        pth.proto.protocol('tp-011', 'ut mode with prefix format')
 
         pth.proto.step('verify ut mode with prefix format generates appropriate UT lines')
         self._cleanup()

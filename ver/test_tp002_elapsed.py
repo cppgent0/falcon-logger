@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp002ElapsedPrefix(unittest.TestCase):
+class TestTp002Elapsed(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):

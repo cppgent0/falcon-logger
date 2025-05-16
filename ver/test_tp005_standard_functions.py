@@ -11,7 +11,7 @@ from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-posit
 
 
 # -------------------
-class TestTp004StandardFunctions(unittest.TestCase):
+class Testtp005StandardFunctions(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -32,8 +32,8 @@ class TestTp004StandardFunctions(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp004_standard(self):
-        pth.proto.protocol('tp-004', 'standard calls')
+    def test_tp005_standard(self):
+        pth.proto.protocol('tp-005', 'standard calls')
 
         pth.proto.step('verify all standard logger functions')
         self._cleanup()

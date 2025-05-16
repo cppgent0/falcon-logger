@@ -31,7 +31,7 @@ To run the FalconLogger:
 ./doit all     --numlines=1        # prints a sample of all log line types
 ```
 
-To run the others loggers:
+To run the other loggers:
 
 ```bash
 ./doit stdout  # no file, just stdout
@@ -51,9 +51,46 @@ normal: total time: 5722.8 ms
 rsyslog fails with an exception 
 ```
 
-## Example outputs
+## parameters and functions
+
+Use these on the logger creation: ```self._log = FalconLogger(path=etc, max_entries=etc, mode=etc.)```
+
+* ```path=None``` : (default) write to stdout
+* ```path='path/to/file'``` : write to the given file
+* ```max_entries=10```: flush the queue when this number of log entries is reached.
+* ```loop_delay=0.250```: check the queue this often. The longer the delay, the fast it runs.
+* Note: use 1 and loop_delay=0.001, to flush the queue as often as possible
+
+* ```set_verbose(True)``` - (default) print all log lines to stdout/file.
+* ```set_verbose(False)``` - only print err(), critical(), exception(), and bug() lines
+* ```self._log.set_max_dots()``` set the number of dots to print before a newline is printed
+* use ```self._log.save() to force the queue to be saved. Generally not recommended.```
+
+There are 3 modes: ```FalconLogger(mode='normal')```
+
+* None or "normal": (default) writes a line to stdout or the file. See below for outputs
+* 'ut' or 'mock': useful in UTs. These do not write to stdout or to a file.
+    * The lines are saved in an internal list accessible by: ```self._log.ut_lines```.
+    * Use ```self._log.ut_clear()``` or ```self._log.ut_lines = []``` to empty it.
+* 'null': are useful when you don't want any output. No stdout, no file, no ut_lines.
+
+There are 3 formats: elapsed (default), prefix, none
+
+* Use ```self._log.set_format('elapsed')``` to set the format.
+
+## "elapsed" format outputs
+
+These contain:
+
+* the number of MM:SS.nnn milliseconds since the last log line
+    * if this the first log line, the current date time stamp is automatically printed:
+      ```DTS  2025/05/11 16:21:43.170```
+    * if an hour goes by since the last DTS, then it is automatically printed
+* a prefix indicating the type of log line error, OK, Debug, etc.
 
 ```text
+self._log.set_format('elapsed')  # the default format
+
 # i = 2
 
 # === showing with elapsed time delays       
@@ -163,5 +200,32 @@ rsyslog fails with an exception
 
 self._log.full_dts()
        DTS  2025/05/11 16:21:43.170
-       
+```
+
+## "prefix" format outputs
+
+These are the same as elapsed format, except no elapsed times.
+
+```text
+self._log.set_format('prefix')
+
+# === self._log.ok(f'{i}:', 'ok')
+OK   2: ok
+# === self._log.err(f'{i}:', 'err')
+ERR  2: err
+<snip>
+```
+
+## "none" format outputs
+
+These are the same as elapsed/prefix format, except no elapsed times or prefixes
+
+```text
+self._log.set_format('none')
+
+# === self._log.ok(f'{i}:', 'ok')
+2: ok
+# === self._log.err(f'{i}:', 'err')
+2: err
+<snip>
 ```
