@@ -604,6 +604,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
                 continue
 
             # print with the prefix, but no elapsed time
+            if self._log_format == self.log_format_none:
+                line = ' '.join(map(str, args))
+                self._fp.write(line)
+                self._fp.write('\n')
+                continue
+
+            # print with the prefix, but no elapsed time
             if self._log_format == self.log_format_prefix:
                 line = ' '.join(map(str, args))
                 if prefix is None:
