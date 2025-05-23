@@ -9,7 +9,7 @@ classifiers = [
     'Environment :: Console',
     'Topic :: Utilities',
     'Intended Audience :: Developers',
-    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
 ]
 # additional packages to install
 dependencies = [
