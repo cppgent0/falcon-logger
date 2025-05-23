@@ -58,7 +58,7 @@ class TestTp001Basic(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(2, len(lines), reqids=['SRS-004'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-004'])
-        pth.ver.verify_equal('00.000 DBG  line1\n', lines[1], reqids=['SRS-004'])
+        pth.ver.verify_equal('00:00.000 DBG  line1\n', lines[1], reqids=['SRS-004'])
 
         pth.proto.step('verify line is held for max 1 second in queue')
         self._cleanup()
@@ -72,7 +72,7 @@ class TestTp001Basic(unittest.TestCase):
         lines2 = self._readlog()
         pth.ver.verify_equal(2, len(lines2), reqids=['SRS-001'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-001'])
-        pth.ver.verify_equal('00.000 DBG  line2\n', lines2[1], reqids=['SRS-001'])
+        pth.ver.verify_equal('00:00.000 DBG  line2\n', lines2[1], reqids=['SRS-001'])
         log.term()
 
         pth.proto.step('verify line is held for max 1 second in queue')
@@ -92,7 +92,7 @@ class TestTp001Basic(unittest.TestCase):
         lines3 = self._readlog()
         pth.ver.verify_equal(2, len(lines3), reqids=['SRS-001'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-001'])
-        pth.ver.verify_equal('00.000 DBG  line3\n', lines3[1], reqids=['SRS-001'])
+        pth.ver.verify_equal('00:00.000 DBG  line3\n', lines3[1], reqids=['SRS-001'])
 
         pth.proto.step('verify no lines are okay')
         self._cleanup()

@@ -49,11 +49,11 @@ class Testtp005StandardFunctions(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(6, len(lines), reqids=['SRS-006'])
         pth.ver.verify_regex(lines[0], r'\s+DTS ', reqids=['SRS-006'])
-        pth.ver.verify_equal('00.000 DBG  debug\n', lines[1], reqids=['SRS-006'])
-        pth.ver.verify_equal('00.000      info\n', lines[2], reqids=['SRS-006'])
-        pth.ver.verify_equal('00.000 WARN warning\n', lines[3], reqids=['SRS-006'])
-        pth.ver.verify_equal('00.000 ERR  error\n', lines[4], reqids=['SRS-006'])
-        pth.ver.verify_equal('00.000 CRIT critical\n', lines[5], reqids=['SRS-006'])
+        pth.ver.verify_equal('00:00.000 DBG  debug\n', lines[1], reqids=['SRS-006'])
+        pth.ver.verify_equal('00:00.000      info\n', lines[2], reqids=['SRS-006'])
+        pth.ver.verify_equal('00:00.000 WARN warning\n', lines[3], reqids=['SRS-006'])
+        pth.ver.verify_equal('00:00.000 ERR  error\n', lines[4], reqids=['SRS-006'])
+        pth.ver.verify_equal('00:00.000 CRIT critical\n', lines[5], reqids=['SRS-006'])
 
     # --------------------
     def _cleanup(self):

@@ -56,10 +56,10 @@ class TestTp018Dot(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(5, len(lines), reqids=['SRS-007'])
         pth.ver.verify_regex(lines[0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ==== start\n', lines[1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ==== start\n', lines[1], reqids=['SRS-007'])
         pth.ver.verify_equal('...\n', lines[2], reqids=['SRS-007'])
         pth.ver.verify_equal('..\n', lines[3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ==== end\n', lines[4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ==== end\n', lines[4], reqids=['SRS-007'])
 
         log = FalconLogger(self.log_path)
         log.set_format('elapsed')

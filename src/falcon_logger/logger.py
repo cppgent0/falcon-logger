@@ -73,6 +73,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.ut_lines = []
 
         # === log_mode related
+        self._init_cfg(max_entries, loop_delay)
         if mode is None or mode == 'normal':
             self._logging_mode = 'normal'
             self._log_it = self._log_it_normal
@@ -83,7 +84,6 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             else:
                 self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
 
-            self._init_cfg(max_entries, loop_delay)
             self._init_thread()
         elif mode in ['ut', 'mock']:
             self._set_log_it_fn()
@@ -141,6 +141,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.ut_lines = []
 
     # --------------------
+    ## for UT only; set the start_time to the given value
+    #
+    # @param new_time  the time to set start_time to
+    # @return None
+    def ut_start_time(self, new_time):
+        self._start_time = new_time
+
     ## set verbosity
     #
     # @param value  (bool) verbosity level
@@ -256,6 +263,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param info  the line info
     # @return None
     def _log_it_ut_none(self, info):
+        if not info[0] and not info[1]:  # !always_print and !verbose
+            return
+
         if info[3] is None and info[4] == (None,):
             line = 'DTS'
         elif info[3] == '.' and info[4] == (None,):
@@ -270,6 +280,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param info  the line info
     # @return None
     def _log_it_ut_prefix(self, info):
+        if not info[0] and not info[1]:  # !always_print and !verbose
+            return
+
         prefix = info[3]
         if prefix is None and info[4] == (None,):
             line = 'DTS'
@@ -289,6 +302,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param info  the line info
     # @return None
     def _log_it_ut_elapsed(self, info):
+        if not info[0] and not info[1]:  # !always_print and !verbose
+            return
+
         dts = info[2]
         elapsed = dts - self._start_time
         if elapsed >= 3600.0:
@@ -459,6 +475,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def json(self, j, *args):
         now = time.time()
         self._log_it((False, self._verbose, now, ' ', args))
+
+        if isinstance(j, str):
+            j = json.loads(j)
+
         for line in json.dumps(j, indent=2).splitlines():
             self._log_it((False, self._verbose, now, ' >', (line,)))
 
@@ -545,13 +565,24 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log an exception
     #
-    # @param excp the exception to print
+    # @param excp       the exception to print
+    # @param max_lines  (optional) max lines to print
     # @return None
-    def exception(self, excp):
+    def exception(self, excp, max_lines=None):
         now = time.time()
+        self._log_it((True, self._verbose, now, 'EXCP', (str(excp),)))
+        lineno = 1
+        done = False
         for line in traceback.format_exception(excp):
             for line2 in line.splitlines():
+                if max_lines is not None and lineno >= max_lines:
+                    done = True
+                    break
+
                 self._log_it((True, self._verbose, now, 'EXCP', (line2,)))
+                lineno += 1
+            if done:
+                break
 
     # === logging functions
 
@@ -559,7 +590,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     ## save any entries in the queue to the file
     #
     # @return None
-    def _save(self):
+    def _save(self):  # pylint: disable=too-many-branches, too-many-statements
         # if stdout or file is none/closed then nothing to do
         if self._fp is None:  # pragma: no cover
             # coverage: can not be replicated
@@ -630,6 +661,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             # approximately once an hour, restart the time period
             if elapsed >= 3600.0:
                 # rare, so okay to call fn
+                # display the time at the moment the log line was saved
                 self._handle_full_dts(dts)
 
                 # recalc the elapsed time, should be 0
@@ -700,7 +732,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         if t_str.microseconds == 0:  # pragma: no cover
             # bump the number of microseconds by 1 to make sure the full string is formatted
             t_str = timedelta(seconds=elapsed + 0.000001)
-        return str(t_str)[5:11]
+        return str(t_str)[2:11]
 
     # --------------------
     ## the thread runner

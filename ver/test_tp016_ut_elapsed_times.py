@@ -44,29 +44,29 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
 
         lineno = 0
         log.ok('ok')
-        pth.ver.verify_equal('00.000 OK   ok', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.000 OK   ok', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.025)
         log.err('err')
         lineno += 1
-        pth.ver.verify_equal('00.025 ERR  err', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.025 ERR  err', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.010)
         log.line('line')
         lineno += 1
         # these can be a millisecond or so off
-        pth.ver.verify_equal('00.036      line', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.036      line', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.100)
         log.warn('warn')
         lineno += 1
-        pth.ver.verify_equal('00.136 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.136 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
 
         # simulate an hour going by
         log._start_time = log._start_time - 3600.0  # pylint: disable=protected-access
         log.dbg('dbg')
         lineno += 1
-        pth.ver.verify_equal('00.000 DBG  dbg', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.000 DBG  dbg', log.ut_lines[lineno], reqids=['SRS-014'])
 
     # --------------------
     def test_tp016_1normal(self):  # pylint: disable=too-many-statements
@@ -101,12 +101,12 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         #     print(f'{posn: >3}] "{line.strip()}"')
 
         pth.ver.verify_regex(lines[0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 OK   ok\n', lines[1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.025 ERR  err\n', lines[2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.035      line\n', lines[3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.135 WARN warn\n', lines[4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK   ok\n', lines[1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.025 ERR  err\n', lines[2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.035      line\n', lines[3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.135 WARN warn\n', lines[4], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[5], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 DBG  dbg\n', lines[6], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 DBG  dbg\n', lines[6], reqids=['SRS-007'])
 
     # --------------------
     def _cleanup(self):

@@ -3,9 +3,9 @@
         "Ubuntu 20.04 focal, Python 3.10": 1,
         "Ubuntu 22.04 jammy, Python 3.10": 1,
         "Ubuntu 24.04 noble, Python 3.10": {
-            "num_runs": 647,
-            "run_date": "2025-05-16",
-            "cov_pct": "98%"
+            "num_runs": 728,
+            "run_date": "2025-05-23",
+            "cov_pct": "97%"
         }
     },
     "win": {

@@ -70,6 +70,9 @@ class TestTp002Elapsed(unittest.TestCase):
         }
         log.json(info, f'{i}:', 'json', 'list')
 
+        info = '{ "key2": ["val2"] }'
+        log.json(info, f'{i}:', 'json', 'string')
+
         # excp
         try:
             val = 5
@@ -93,71 +96,79 @@ class TestTp002Elapsed(unittest.TestCase):
         log.term()
 
         lines = self._readlog()
-        pth.ver.verify_equal(43, len(lines), reqids=['SRS-007'])
+        pth.ver.verify_equal(50, len(lines), reqids=['SRS-007'])
         # no auto DTS line here
         grp = 0
         # e.g.                              DTS  2025/05/11 13:25:47.965
         pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ==== 0: start\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000      0: line\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ---> 0: highlight\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 OK   0: ok\n', lines[grp + 4], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR  0: err\n', lines[grp + 5], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 WARN 0: warn\n', lines[grp + 6], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 BUG  0: bug\n', lines[grp + 7], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 DBG  0: dbg\n', lines[grp + 8], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ==== 0: start\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000      0: line\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ---> 0: highlight\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK   0: ok\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ERR  0: err\n', lines[grp + 5], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 WARN 0: warn\n', lines[grp + 6], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 BUG  0: bug\n', lines[grp + 7], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 DBG  0: dbg\n', lines[grp + 8], reqids=['SRS-007'])
         pth.ver.verify_equal('0: raw line\n', lines[grp + 9], reqids=['SRS-007', 'SRS-008'])
 
         # output related
         grp = 10
-        pth.ver.verify_equal('00.000  --       0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --   21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --   22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --    1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  --    2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  --       0: output (line none)\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  --   21] 0: output (line 21)\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  --   22] 0: output (line 22)\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  --    1] 0: num_output (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  --    2] 0: num_output (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
 
         # check related
         grp = 15
-        pth.ver.verify_equal('00.000 OK   0: check true\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR  0: check false\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 OK   check_all true title: True\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 OK      - 0: check_all (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 OK      - 0: check_all (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR  check_all false title: False\n', lines[grp + 5], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR     - 0: check_all (line 1)\n', lines[grp + 6], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 ERR     - 0: check_all (line 2)\n', lines[grp + 7], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK   0: check true\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ERR  0: check false\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK   check_all true title: True\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK      - 0: check_all (line 1)\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 OK      - 0: check_all (line 2)\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ERR  check_all false title: False\n', lines[grp + 5], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ERR     - 0: check_all (line 1)\n', lines[grp + 6], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 ERR     - 0: check_all (line 2)\n', lines[grp + 7], reqids=['SRS-007'])
 
         # json
         grp = 23
-        pth.ver.verify_equal('00.000      0: json list\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  >   {\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  >     "key1": [\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  >       "val1"\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  >     ]\n', lines[grp + 4], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000  >   }\n', lines[grp + 5], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000      0: json list\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >   {\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >     "key1": [\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >       "val1"\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >     ]\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >   }\n', lines[grp + 5], reqids=['SRS-007'])
+
+        pth.ver.verify_equal('00:00.000      0: json string\n', lines[grp + 6], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >   {\n', lines[grp + 7], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >     "key2": [\n', lines[grp + 8], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >       "val2"\n', lines[grp + 9], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >     ]\n', lines[grp + 10], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000  >   }\n', lines[grp + 11], reqids=['SRS-007'])
 
         # excp
-        grp = 29
-        pth.ver.verify_equal('00.000 EXCP Traceback (most recent call last):\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_regex(lines[grp + 1], r'00.000 EXCP   File .*\n', reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 EXCP     val = val / 0\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 3], reqids=['SRS-007'])
+        grp = 35
+        pth.ver.verify_equal('00:00.000 EXCP division by zero\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_regex(lines[grp + 2], r'00:00.000 EXCP   File .*\n', reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 EXCP     val = val / 0\n', lines[grp + 3], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 4], reqids=['SRS-007'])
 
         # hex
-        grp = 33
-        pth.ver.verify_equal('00.000      0: hex 3 bytes\n', lines[grp + 0], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000          0 0x00: 12 13 14\n', lines[grp + 1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000      0: hex 18 bytes\n', lines[grp + 2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000          0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n',
+        grp = 40
+        pth.ver.verify_equal('00:00.000      0: hex 3 bytes\n', lines[grp + 0], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000          0 0x00: 12 13 14\n', lines[grp + 1], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000      0: hex 18 bytes\n', lines[grp + 2], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000          0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n',
                              lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000         16 0x10: 11 12\n', lines[grp + 4], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000      0: str 4 chars\n', lines[grp + 5], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000          0 0x00: 61 62 63 64\n', lines[grp + 6], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000      0: bytes 5 ints\n', lines[grp + 7], reqids=['SRS-007'])
-        pth.ver.verify_equal('00.000          0 0x00: 48 65 6C 6C 6F\n', lines[grp + 8], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000         16 0x10: 11 12\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000      0: str 4 chars\n', lines[grp + 5], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000          0 0x00: 61 62 63 64\n', lines[grp + 6], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000      0: bytes 5 ints\n', lines[grp + 7], reqids=['SRS-007'])
+        pth.ver.verify_equal('00:00.000          0 0x00: 48 65 6C 6C 6F\n', lines[grp + 8], reqids=['SRS-007'])
 
         # full_dts   DTS  2025/05/11 13:25:47.965
-        grp = 42
+        grp = 49
         pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
 
     # --------------------
