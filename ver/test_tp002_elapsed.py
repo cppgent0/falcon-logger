@@ -99,8 +99,9 @@ class TestTp002Elapsed(unittest.TestCase):
         pth.ver.verify_equal(50, len(lines), reqids=['SRS-007'])
         # no auto DTS line here
         grp = 0
-        # e.g.                              DTS  2025/05/11 13:25:47.965
-        pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
+        # e.g.                                           DTS  2025/05/11 13:25:47.965
+        pth.ver.verify_regex(lines[grp + 0], r'          DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d',
+                             reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 ==== 0: start\n', lines[grp + 1], reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000      0: line\n', lines[grp + 2], reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 ---> 0: highlight\n', lines[grp + 3], reqids=['SRS-007'])

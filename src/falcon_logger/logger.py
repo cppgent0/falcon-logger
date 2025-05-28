@@ -605,8 +605,12 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             if self._fp.closed:
                 break
 
-            (always_print, verbose, dts, prefix, args) = self._queue.get_nowait()
-            count -= 1
+            try:
+                (always_print, verbose, dts, prefix, args) = self._queue.get_nowait()
+                count -= 1
+            except queue.Empty:
+                # queue is empty, exit the loop
+                break
 
             if not verbose and not always_print:
                 # not verbose and ok not to print
@@ -717,7 +721,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         dts_str = time.strftime("%Y/%m/%d", time.localtime(self._start_time))
         full_dts = f'{"DTS": <4} {dts_str} {t_str}'
         if self._log_format == self.log_format_elapsed:
-            full_dts = f'{"": <6} {full_dts}'
+            full_dts = f'{"": <9} {full_dts}'
         self._fp.write(full_dts)
         self._fp.write('\n')
 
