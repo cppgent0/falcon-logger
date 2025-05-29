@@ -109,7 +109,7 @@ class Testtp010UtMode(unittest.TestCase):
         pth.ver.verify_false(os.path.isfile(self.log_path))
 
         # ensure ut_lines is empty
-        pth.ver.verify_equal(49, len(log.ut_lines), reqids=['SRS-014'])
+        pth.ver.verify_equal(50, len(log.ut_lines), reqids=['SRS-014'])
         # uncomment to debug
         # for posn, line in enumerate(log.ut_lines):
         #     print(f'{posn: >3}] "{line}"')
@@ -155,9 +155,10 @@ class Testtp010UtMode(unittest.TestCase):
         pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):', log.ut_lines[grp + 1], reqids=['SRS-014'])
         pth.ver.verify_regex(log.ut_lines[grp + 2], r'00:00.000 EXCP   File .*', reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000 EXCP     val = val / 0', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 4], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~', log.ut_lines[grp + 4], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5], reqids=['SRS-014'])
 
-        grp = 33
+        grp = 34
         pth.ver.verify_equal('00:00.000      hex 3 bytes', log.ut_lines[grp + 0], reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000          0 0x00: 12 13 14', log.ut_lines[grp + 1], reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000      hex 18 bytes', log.ut_lines[grp + 2], reqids=['SRS-014'])
@@ -169,12 +170,12 @@ class Testtp010UtMode(unittest.TestCase):
         pth.ver.verify_equal('00:00.000      bytes 5 ints', log.ut_lines[grp + 7], reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000          0 0x00: 48 65 6C 6C 6F', log.ut_lines[grp + 8], reqids=['SRS-014'])
 
-        grp = 42
+        grp = 43
         # UT doesn't do DTS, but does indicate it is a DTS line
         pth.ver.verify_equal('     DTS', log.ut_lines[grp + 0], reqids=['SRS-014'])
         pth.ver.verify_equal('.', log.ut_lines[grp + 1], reqids=['SRS-014'])
 
-        grp = 44
+        grp = 45
         pth.ver.verify_equal('00:00.000 DBG  debug', log.ut_lines[grp + 0], reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000      info', log.ut_lines[grp + 1], reqids=['SRS-014'])
         pth.ver.verify_equal('00:00.000 WARN warning', log.ut_lines[grp + 2], reqids=['SRS-014'])

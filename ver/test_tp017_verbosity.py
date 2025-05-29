@@ -91,7 +91,7 @@ class TestTp017Verbosity(unittest.TestCase):
         log.term()
 
         lines = self._readlog()
-        pth.ver.verify_equal(13, len(lines), reqids=['SRS-008'])
+        pth.ver.verify_equal(14, len(lines), reqids=['SRS-008'])
         # no auto DTS line here
         grp = 0
         pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
@@ -115,9 +115,10 @@ class TestTp017Verbosity(unittest.TestCase):
         pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):\n', lines[grp + 1], reqids=['SRS-009'])
         pth.ver.verify_regex(lines[grp + 2], r'00:00.000 EXCP   File .*\n', reqids=['SRS-009'])
         pth.ver.verify_equal('00:00.000 EXCP     val = val / 0\n', lines[grp + 3], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 4], reqids=['SRS-009'])
+        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~\n', lines[grp + 4], reqids=['SRS-009'])
+        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 5], reqids=['SRS-009'])
 
-        pth.ver.verify_equal('00:00.000 EXCP division by zero\n', lines[grp + 5], reqids=['SRS-009'])
+        pth.ver.verify_equal('00:00.000 EXCP division by zero\n', lines[grp + 6], reqids=['SRS-009'])
 
         # hex - none expected
 
@@ -180,7 +181,7 @@ class TestTp017Verbosity(unittest.TestCase):
         log.full_dts()
         log.term()
 
-        pth.ver.verify_equal(11, len(log.ut_lines), reqids=['SRS-008'])
+        pth.ver.verify_equal(12, len(log.ut_lines), reqids=['SRS-008'])
         # no auto DTS line here
         grp = 0
         pth.ver.verify_equal('00:00.000 ERR  err', log.ut_lines[grp + 0], reqids=['SRS-009'])
@@ -204,7 +205,8 @@ class TestTp017Verbosity(unittest.TestCase):
                              reqids=['SRS-009'])
         pth.ver.verify_regex(log.ut_lines[grp + 2], r'00:00.000 EXCP   File .*', reqids=['SRS-009'])
         pth.ver.verify_equal('00:00.000 EXCP     val = val / 0', log.ut_lines[grp + 3], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 4],
+        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~', log.ut_lines[grp + 4], reqids=['SRS-009'])
+        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5],
                              reqids=['SRS-009'])
 
         # hex - none expected

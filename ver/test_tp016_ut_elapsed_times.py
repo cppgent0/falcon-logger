@@ -60,7 +60,7 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         time.sleep(0.100)
         log.warn('warn')
         lineno += 1
-        pth.ver.verify_equal('00:00.136 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_equal('00:00.137 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
 
         # simulate an hour going by
         log._start_time = log._start_time - 3600.0  # pylint: disable=protected-access

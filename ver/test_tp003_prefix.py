@@ -92,7 +92,7 @@ class TestTp003Prefix(unittest.TestCase):
         log.term()
 
         lines = self._readlog()
-        pth.ver.verify_equal(41, len(lines), reqids=['SRS-007'])
+        pth.ver.verify_equal(42, len(lines), reqids=['SRS-007'])
         grp = 0
         # no initial DTS
         pth.ver.verify_equal('==== 0: start\n', lines[grp + 0], reqids=['SRS-007'])
@@ -139,10 +139,11 @@ class TestTp003Prefix(unittest.TestCase):
         pth.ver.verify_equal('EXCP Traceback (most recent call last):\n', lines[grp + 1], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[grp + 2], r'EXCP   File .*\n', reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP     val = val / 0\n', lines[grp + 3], reqids=['SRS-007'])
-        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('EXCP           ~~~~^~~\n', lines[grp + 4], reqids=['SRS-007'])
+        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero\n', lines[grp + 5], reqids=['SRS-007'])
 
         # hex
-        grp = 33
+        grp = 34
         pth.ver.verify_equal('     0: hex 3 bytes\n', lines[grp + 0], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 12 13 14\n', lines[grp + 1], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 18 bytes\n', lines[grp + 2], reqids=['SRS-007'])
@@ -152,7 +153,7 @@ class TestTp003Prefix(unittest.TestCase):
         pth.ver.verify_equal('     0: str 4 chars\n', lines[grp + 5], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 61 62 63 64\n', lines[grp + 6], reqids=['SRS-007'])
 
-        grp = 40
+        grp = 41
         # full_dts  e.g.  DTS  2025/05/11 13:25:47.965
         pth.ver.verify_regex(lines[grp + 0], r'DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
 

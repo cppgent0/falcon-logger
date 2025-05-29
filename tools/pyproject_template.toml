@@ -10,6 +10,7 @@ classifiers = [
     'Topic :: Utilities',
     'Intended Audience :: Developers',
     'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.12',
 ]
 # additional packages to install
 dependencies = [

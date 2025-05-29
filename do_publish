@@ -25,7 +25,7 @@ cmn_main_setup
 cmn_run_setup
 cmn_clean_publish
 
-cmn_do_publish 'gen_both' ''   # don't use cmn_tee
+cmn_do_publish 'gen_constants' ''   # don't use cmn_tee
 if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
   do_setup
 fi

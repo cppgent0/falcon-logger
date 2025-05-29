@@ -6,6 +6,11 @@
             "num_runs": 742,
             "run_date": "2025-05-27",
             "cov_pct": "96%"
+        },
+        "Ubuntu 24.04 noble, Python 3.12": {
+            "num_runs": 39,
+            "run_date": "2025-05-29",
+            "cov_pct": "96%"
         }
     },
     "win": {
