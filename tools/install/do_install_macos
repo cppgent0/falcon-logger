@@ -2,12 +2,8 @@
 export tag="do_install"
 
 if [ "$1" = "full" ]; then
-  echo "---> ${tag}: Full mode ..."
-  brew update
-  tools/xplat_utils/install/do_install_libreoffice_macos
-  tools/xplat_utils/install/do_install_python310_macos
-  tools/xplat_utils/install/do_install_doxygen_macos
-  tools/xplat_utils/install/do_install_tk_macos
+  tools/xplat_utils/install/do_install_full_macos_py
+  # no additional components needed
 else
   echo "---> ${tag}: Fast mode ..."
 fi

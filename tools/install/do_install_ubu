@@ -2,15 +2,8 @@
 export tag="do_install"
 
 if [ "$1" = "full" ]; then
-  echo "---> ${tag}: Full mode ..."
-  sudo apt update
-  sudo tools/xplat_utils/install/do_install_libreoffice_ubu
-  # (deprecate) sudo tools/xplat_utils/install/do_install_python310_ubu
-  sudo tools/xplat_utils/install/do_install_python312_ubu
-  sudo tools/xplat_utils/install/do_install_doxygen_ubu
-  # (deprecate) sudo tools/xplat_utils/install/do_install_tk_ubu
-  sudo tools/xplat_utils/install/do_install_tk312_ubu
-  sudo apt upgrade -y
+  tools/xplat_utils/install/do_install_full_ubu_py
+  # no additional components needed
 else
   echo "---> ${tag}: Fast mode ..."
 fi
