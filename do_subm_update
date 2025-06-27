@@ -37,8 +37,23 @@ function log_check {
 # typically do "full" only once:
 #   * any changes in tools/xplat_utils will be lost
 #   * any untracked files will be lost
-if [ "$1" = "full" ] || [ ! -d "tools/xplat_utils" ]; then
-  printf "%-4s %s\n" "====" "'full' declared or missing xplat_utils directory"
+full_mode=""
+if [ ! -d "tools/xplat_utils" ]; then
+  printf "%-4s %-8s\n" "OK" "missing xplat dir, using 'full'"
+  full_mode="full"
+elif [ ! -f "tools/xplat_utils/.gitignore" ]; then
+  printf "%-4s %-8s\n" "OK" "xplat dir is empty, using 'full'"
+  full_mode="full"
+elif [ "$1" = "full" ]; then
+  printf "%-4s %-8s\n" "OK" "'full' specified on CLI"
+  full_mode="full"
+elif [ -n "$1" ]; then
+  printf "%-4s %-8s\n" "ERR" "unknown CLI arg: $1"
+  exit 1
+fi
+
+if [ "${full_mode}" = "full" ]; then
+  printf "%-4s %s\n" "====" "doing a 'full' install"
 
   log_start "rm prev"
   # remove the directory if it exists
