@@ -12,6 +12,7 @@
 
 # publish
 *.egg-info/
+/setup.cfg
 /setup.py
 /pyproject.toml
 /MANIFEST.in

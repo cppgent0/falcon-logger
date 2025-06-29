@@ -33,6 +33,7 @@ cmn_main_setup "$tag"
 # don't run cmn_run_setup, it clears out coverage
 cmn_set_pythonpath
 cmn_gen_files 'gen_constants' ''
+cmn_gen_setup_cfg
 
 run_ut "$@"
 

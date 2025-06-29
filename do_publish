@@ -23,6 +23,7 @@ tag="do_publish"
 
 cmn_main_setup
 cmn_run_setup
+cmn_gen_setup_cfg
 cmn_clean_publish
 
 cmn_do_publish 'gen_constants' '' # don't use cmn_tee

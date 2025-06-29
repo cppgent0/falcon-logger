@@ -41,6 +41,7 @@ cmn_main_setup "$tag"
 cmn_run_setup
 cmn_clean_out ver
 cmn_gen_files 'gen_constants' ''
+cmn_gen_setup_cfg
 run_verification "$@"
 run_report
 cmn_coverage_run
