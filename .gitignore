@@ -32,6 +32,9 @@ __pycache__/
 .pytest_cache/
 cmake-build-debug
 cmake-build-release
+/compile_commands.json
+/cppcheck_suppressions.txt
+/.clang-tidy
 debug
 release
 .ruff_cache
