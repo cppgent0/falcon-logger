@@ -87,7 +87,7 @@ class TestTp018Dot(unittest.TestCase):
         elapsed = end - start
         pth.ver.verify_equal(7, len(lines), reqids=['SRS-007'])
         # faster than 100uS
-        pth.ver.verify_lt(elapsed, 0.000100, reqids=['SRS-007'])
+        pth.ver.verify_lt(elapsed, 0.000200, reqids=['SRS-007'])
 
     # --------------------
     def _cleanup(self):

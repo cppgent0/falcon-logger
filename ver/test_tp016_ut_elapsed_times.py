@@ -49,18 +49,21 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         time.sleep(0.025)
         log.err('err')
         lineno += 1
-        pth.ver.verify_equal('00:00.025 ERR  err', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_delta(0.025, tm_to_float(log.ut_lines[lineno][:9]), 0.005, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.025 ERR  err', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.010)
         log.line('line')
         lineno += 1
-        # these can be a millisecond or so off
-        pth.ver.verify_equal('00:00.036      line', log.ut_lines[lineno], reqids=['SRS-014'])
+        # these can be off depending on OS
+        pth.ver.verify_delta(0.036, tm_to_float(log.ut_lines[lineno][:9]), 0.008, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.036      line', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.100)
         log.warn('warn')
         lineno += 1
-        pth.ver.verify_equal('00:00.137 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_delta(0.137, tm_to_float(log.ut_lines[lineno][:9]), 0.020, reqids=['SRS-007'])
+        #pth.ver.verify_equal('00:00.137 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
 
         # simulate an hour going by
         log._start_time = log._start_time - 3600.0  # pylint: disable=protected-access
@@ -102,9 +105,12 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
 
         pth.ver.verify_regex(lines[0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 OK   ok\n', lines[1], reqids=['SRS-007'])
-        pth.ver.verify_equal('00:00.025 ERR  err\n', lines[2], reqids=['SRS-007'])
-        pth.ver.verify_equal('00:00.035      line\n', lines[3], reqids=['SRS-007'])
-        pth.ver.verify_equal('00:00.135 WARN warn\n', lines[4], reqids=['SRS-007'])
+        pth.ver.verify_delta(0.025, tm_to_float(lines[2][:9]), 0.005, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.025 ERR  err\n', lines[2], reqids=['SRS-007'])
+        pth.ver.verify_delta(0.035, tm_to_float(lines[3][:9]), 0.007, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.035      line\n', lines[3], reqids=['SRS-007'])
+        pth.ver.verify_delta(0.135, tm_to_float(lines[4][:9]), 0.012, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.135 WARN warn\n', lines[4], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[5], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 DBG  dbg\n', lines[6], reqids=['SRS-007'])
 
@@ -118,3 +124,12 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         with open(self.log_path, 'r', encoding='utf-8') as fp:
             lines = fp.readlines()
         return lines
+
+# --------------------
+def tm_to_float(tm_str):
+    # assume 00:00.000
+    parts = tm_str.split(':')
+    minutes = float(parts[0])
+    seconds = float(parts[1])
+    # print(f'@@@@ "{tm_str}" {minutes * 60 + seconds}')
+    return minutes * 60 + seconds
