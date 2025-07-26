@@ -3,7 +3,7 @@
 tag="do_install"
 echo "==== ${tag} starting..."
 
-if [ "$OSTYPE" = 'msys' ]; then
+if [ "$OSTYPE" = 'cygwin' ]; then
   tools/install/do_install_msys2 "$@"
 elif [ "$(uname)" = 'Darwin' ]; then
   tools/install/do_install_macos "$@"
@@ -11,7 +11,7 @@ elif [ "$OSTYPE" = 'linux-gnu' ]; then
   tools/install/do_install_ubu "$@"
 else
   echo "OS/terminal must be one of MSYS2, MacOS or Ubuntu"
-  echo "unknown: $OSTYPE $(uname)"
+  echo "unknown OSTYPE:$OSTYPE uname:$(uname)"
   exit 1
 fi
 

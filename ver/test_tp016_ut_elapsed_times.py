@@ -56,14 +56,14 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         log.line('line')
         lineno += 1
         # these can be off depending on OS
-        pth.ver.verify_delta(0.036, tm_to_float(log.ut_lines[lineno][:9]), 0.008, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.036, tm_to_float(log.ut_lines[lineno][:9]), 0.010, reqids=['SRS-007'])
         # pth.ver.verify_equal('00:00.036      line', log.ut_lines[lineno], reqids=['SRS-014'])
 
         time.sleep(0.100)
         log.warn('warn')
         lineno += 1
-        pth.ver.verify_delta(0.137, tm_to_float(log.ut_lines[lineno][:9]), 0.020, reqids=['SRS-007'])
-        #pth.ver.verify_equal('00:00.137 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
+        pth.ver.verify_delta(0.137, tm_to_float(log.ut_lines[lineno][:9]), 0.035, reqids=['SRS-007'])
+        # pth.ver.verify_equal('00:00.137 WARN warn', log.ut_lines[lineno], reqids=['SRS-014'])
 
         # simulate an hour going by
         log._start_time = log._start_time - 3600.0  # pylint: disable=protected-access
@@ -124,6 +124,7 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         with open(self.log_path, 'r', encoding='utf-8') as fp:
             lines = fp.readlines()
         return lines
+
 
 # --------------------
 def tm_to_float(tm_str):

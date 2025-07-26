@@ -39,7 +39,8 @@ class TestTp020BadParams(unittest.TestCase):
         self._cleanup()
         excp_raised = False
         try:
-            FalconLogger(self.log_path, max_entries=0)
+            log = FalconLogger(self.log_path, max_entries=0)
+            log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
             pth.ver.verify_equal('max_entries must be greater than 0', str(excp), reqids=['SRS-005'])
@@ -49,7 +50,8 @@ class TestTp020BadParams(unittest.TestCase):
         self._cleanup()
         excp_raised = False
         try:
-            FalconLogger(self.log_path, loop_delay=0.00099)
+            log = FalconLogger(self.log_path, loop_delay=0.00099)
+            log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
             pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
@@ -61,6 +63,7 @@ class TestTp020BadParams(unittest.TestCase):
         try:
             log = FalconLogger()
             log.set_format('bad_format')
+            log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
             pth.ver.verify_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', str(excp), reqids=['SRS-002'])
@@ -71,6 +74,7 @@ class TestTp020BadParams(unittest.TestCase):
         excp_raised = False
         try:
             log = FalconLogger(mode='bad_mode')
+            log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
             pth.ver.verify_equal('Unknown mode: "bad_mode", choose "normal", "ut", "mock" or "null"', str(excp), reqids=['SRS-011'])
@@ -82,6 +86,7 @@ class TestTp020BadParams(unittest.TestCase):
         try:
             log = FalconLogger()
             log.set_max_dots(0)
+            log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
             pth.ver.verify_equal('max_dots must be greater than 0', str(excp), reqids=['SRS-010'])

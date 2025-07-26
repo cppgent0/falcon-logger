@@ -14,7 +14,12 @@
         }
     },
     "win": {
-        "win32 Windows 10, Python 3.10": 1
+        "win32 Windows 10, Python 3.10": 1,
+        "win32 Windows 11, Python 3.12": {
+            "num_runs": 73,
+            "run_date": "2025-07-26",
+            "cov_pct": "96%"
+        }
     },
     "macos": {
         "macOS 14.2.1, Python 3.10": 1,

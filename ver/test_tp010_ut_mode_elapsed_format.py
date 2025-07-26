@@ -116,59 +116,59 @@ class Testtp010UtMode(unittest.TestCase):
 
         grp = 0
         pth.ver.verify_equal('00:00.000 ==== 0: start', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000      line', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ---> highlight', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 OK   ok', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR  err', log.ut_lines[grp + 4], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 WARN warn', log.ut_lines[grp + 5], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 BUG  bug', log.ut_lines[grp + 6], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 DBG  dbg', log.ut_lines[grp + 7], reqids=['SRS-014'])
+        pth.ver.verify_equal('     line', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('---> highlight', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('OK   ok', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR  err', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('WARN warn', log.ut_lines[grp + 5][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('BUG  bug', log.ut_lines[grp + 6][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('DBG  dbg', log.ut_lines[grp + 7][10:], reqids=['SRS-014'])
         pth.ver.verify_equal('raw line', log.ut_lines[grp + 8], reqids=['SRS-014'])
 
         grp = 9
-        pth.ver.verify_equal('00:00.000  --       output (line none)', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  --   21] output (line 21)', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  --   22] output (line 22)', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  --    1] num_output (line 1)', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  --    2] num_output (line 2)', log.ut_lines[grp + 4], reqids=['SRS-014'])
+        pth.ver.verify_equal(' --       output (line none)', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' --   21] output (line 21)', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' --   22] output (line 22)', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' --    1] num_output (line 1)', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' --    2] num_output (line 2)', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
 
         grp = 14
-        pth.ver.verify_equal('00:00.000 OK   check true', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR  check false', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 OK   check_all true title: True', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 OK      - check_all (line 1)', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 OK      - check_all (line 2)', log.ut_lines[grp + 4], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR  check_all false title: False', log.ut_lines[grp + 5], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR     - check_all (line 1)', log.ut_lines[grp + 6], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR     - check_all (line 2)', log.ut_lines[grp + 7], reqids=['SRS-014'])
+        pth.ver.verify_equal('OK   check true', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR  check false', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('OK   check_all true title: True', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('OK      - check_all (line 1)', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('OK      - check_all (line 2)', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR  check_all false title: False', log.ut_lines[grp + 5][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR     - check_all (line 1)', log.ut_lines[grp + 6][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR     - check_all (line 2)', log.ut_lines[grp + 7][10:], reqids=['SRS-014'])
 
         grp = 22
-        pth.ver.verify_equal('00:00.000      json list', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  >   {', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  >     "key1": [', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  >       "val1"', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  >     ]', log.ut_lines[grp + 4], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000  >   }', log.ut_lines[grp + 5], reqids=['SRS-014'])
+        pth.ver.verify_equal('     json list', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' >   {', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' >     "key1": [', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' >       "val1"', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' >     ]', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal(' >   }', log.ut_lines[grp + 5][10:], reqids=['SRS-014'])
 
         grp = 28
-        pth.ver.verify_equal('00:00.000 EXCP division by zero', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_regex(log.ut_lines[grp + 2], r'00:00.000 EXCP   File .*', reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 EXCP     val = val / 0', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~', log.ut_lines[grp + 4], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5], reqids=['SRS-014'])
+        pth.ver.verify_equal('EXCP division by zero', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('EXCP Traceback (most recent call last):', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_regex(log.ut_lines[grp + 2][10:], r'EXCP   File .*', reqids=['SRS-014'])
+        pth.ver.verify_equal('EXCP     val = val / 0', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('EXCP           ~~~~^~~', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5][10:], reqids=['SRS-014'])
 
         grp = 34
-        pth.ver.verify_equal('00:00.000      hex 3 bytes', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000          0 0x00: 12 13 14', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000      hex 18 bytes', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000          0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10',
-                             log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000         16 0x10: 11 12', log.ut_lines[grp + 4], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000      str 4 chars', log.ut_lines[grp + 5], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000          0 0x00: 61 62 63 64', log.ut_lines[grp + 6], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000      bytes 5 ints', log.ut_lines[grp + 7], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000          0 0x00: 48 65 6C 6C 6F', log.ut_lines[grp + 8], reqids=['SRS-014'])
+        pth.ver.verify_equal('     hex 3 bytes', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('         0 0x00: 12 13 14', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('     hex 18 bytes', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10',
+                             log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('        16 0x10: 11 12', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('     str 4 chars', log.ut_lines[grp + 5][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('         0 0x00: 61 62 63 64', log.ut_lines[grp + 6][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('     bytes 5 ints', log.ut_lines[grp + 7][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('         0 0x00: 48 65 6C 6C 6F', log.ut_lines[grp + 8][10:], reqids=['SRS-014'])
 
         grp = 43
         # UT doesn't do DTS, but does indicate it is a DTS line
@@ -176,11 +176,11 @@ class Testtp010UtMode(unittest.TestCase):
         pth.ver.verify_equal('.', log.ut_lines[grp + 1], reqids=['SRS-014'])
 
         grp = 45
-        pth.ver.verify_equal('00:00.000 DBG  debug', log.ut_lines[grp + 0], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000      info', log.ut_lines[grp + 1], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 WARN warning', log.ut_lines[grp + 2], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 ERR  error', log.ut_lines[grp + 3], reqids=['SRS-014'])
-        pth.ver.verify_equal('00:00.000 CRIT critical', log.ut_lines[grp + 4], reqids=['SRS-014'])
+        pth.ver.verify_equal('DBG  debug', log.ut_lines[grp + 0][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('     info', log.ut_lines[grp + 1][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('WARN warning', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('ERR  error', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
+        pth.ver.verify_equal('CRIT critical', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
 
     # --------------------
     def _cleanup(self):

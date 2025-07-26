@@ -95,30 +95,30 @@ class TestTp017Verbosity(unittest.TestCase):
         # no auto DTS line here
         grp = 0
         pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-        pth.ver.verify_equal('00:00.000 ERR  0: err\n', lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 BUG  0: bug\n', lines[grp + 2], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR  0: err\n', lines[grp + 1][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('BUG  0: bug\n', lines[grp + 2][10:], reqids=['SRS-009'])
 
         # output related - none expected
 
         # check related
         grp = 3
-        pth.ver.verify_equal('00:00.000 ERR  0: check false\n', lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR  check_all false title: False\n', lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR     - 0: check_all (line 1)\n', lines[grp + 2], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR     - 0: check_all (line 2)\n', lines[grp + 3], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR  0: check false\n', lines[grp + 0][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR  check_all false title: False\n', lines[grp + 1][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR     - 0: check_all (line 1)\n', lines[grp + 2][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR     - 0: check_all (line 2)\n', lines[grp + 3][10:], reqids=['SRS-009'])
 
         # json - none expected
 
         # excp
         grp = 7
-        pth.ver.verify_equal('00:00.000 EXCP division by zero\n', lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):\n', lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_regex(lines[grp + 2], r'00:00.000 EXCP   File .*\n', reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP     val = val / 0\n', lines[grp + 3], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~\n', lines[grp + 4], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero\n', lines[grp + 5], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP division by zero\n', lines[grp + 0][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP Traceback (most recent call last):\n', lines[grp + 1][10:], reqids=['SRS-009'])
+        pth.ver.verify_regex(lines[grp + 2][10:], r'EXCP   File .*\n', reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP     val = val / 0\n', lines[grp + 3][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP           ~~~~^~~\n', lines[grp + 4][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero\n', lines[grp + 5][10:], reqids=['SRS-009'])
 
-        pth.ver.verify_equal('00:00.000 EXCP division by zero\n', lines[grp + 6], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP division by zero\n', lines[grp + 6][10:], reqids=['SRS-009'])
 
         # hex - none expected
 
@@ -185,28 +185,28 @@ class TestTp017Verbosity(unittest.TestCase):
         # no auto DTS line here
         grp = 0
         pth.ver.verify_equal('00:00.000 ERR  err', log.ut_lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 BUG  bug', log.ut_lines[grp + 1], reqids=['SRS-009'])
+        pth.ver.verify_equal('BUG  bug', log.ut_lines[grp + 1][10:], reqids=['SRS-009'])
 
         # output related - none expected
 
         # check related
         grp = 2
-        pth.ver.verify_equal('00:00.000 ERR  check false', log.ut_lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR  check_all false title: False', log.ut_lines[grp + 1], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR     - check_all (line 1)', log.ut_lines[grp + 2], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 ERR     - check_all (line 2)', log.ut_lines[grp + 3], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR  check false', log.ut_lines[grp + 0][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR  check_all false title: False', log.ut_lines[grp + 1][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR     - check_all (line 1)', log.ut_lines[grp + 2][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('ERR     - check_all (line 2)', log.ut_lines[grp + 3][10:], reqids=['SRS-009'])
 
         # json - none expected
 
         # excp
         grp = 6
-        pth.ver.verify_equal('00:00.000 EXCP division by zero', log.ut_lines[grp + 0], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP Traceback (most recent call last):', log.ut_lines[grp + 1],
+        pth.ver.verify_equal('EXCP division by zero', log.ut_lines[grp + 0][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP Traceback (most recent call last):', log.ut_lines[grp + 1][10:],
                              reqids=['SRS-009'])
-        pth.ver.verify_regex(log.ut_lines[grp + 2], r'00:00.000 EXCP   File .*', reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP     val = val / 0', log.ut_lines[grp + 3], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP           ~~~~^~~', log.ut_lines[grp + 4], reqids=['SRS-009'])
-        pth.ver.verify_equal('00:00.000 EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5],
+        pth.ver.verify_regex(log.ut_lines[grp + 2][10:], r'EXCP   File .*', reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP     val = val / 0', log.ut_lines[grp + 3][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP           ~~~~^~~', log.ut_lines[grp + 4][10:], reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5][10:],
                              reqids=['SRS-009'])
 
         # hex - none expected

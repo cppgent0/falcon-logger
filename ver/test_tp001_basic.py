@@ -78,9 +78,11 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify line is held for max 1 second in queue')
         self._cleanup()
         try:
-            FalconLogger(self.log_path, loop_delay=0.099)
+            log = FalconLogger(self.log_path, loop_delay=0.00099)
+            pth.ver.verify_equal('failed to raise excp', '', reqids=['SRS-002'])
+            log.term()
         except Exception as excp:  # pylint: disable=broad-exception-caught
-            pth.ver.verify_equal('loop_delay must be >= 0.100 seconds', str(excp), reqids=['SRS-002'])
+            pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
 
         pth.proto.step('verify multiple term() are okay')
         self._cleanup()
