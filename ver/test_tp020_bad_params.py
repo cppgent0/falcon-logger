@@ -32,7 +32,7 @@ class TestTp020BadParams(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp020_invalid_params(self):
+    def test_tp020_invalid_params(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-020', 'invalid params')
 
         pth.proto.step('verify max_entries must be greater than 0')
