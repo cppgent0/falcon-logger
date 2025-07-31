@@ -2,10 +2,15 @@
 export tag="do_install"
 
 if [ "$1" = "full" ]; then
+  echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_macos_py
   # no additional components needed
 else
   echo "---> ${tag}: Fast mode ..."
+fi
+
+if [ ! -f tools/set_env.sh ]; then
+  cp tools/xplat_utils/set_env_template.sh tools/set_env.sh
 fi
 
 pyexe=""

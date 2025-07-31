@@ -2,6 +2,7 @@
 export tag="do_install"
 
 if [ "$1" = "full" ]; then
+  echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_ubu_py
   # no additional components needed
 else
