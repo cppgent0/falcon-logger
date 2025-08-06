@@ -16,8 +16,8 @@
     "win": {
         "win32 Windows 10, Python 3.10": 1,
         "win32 Windows 11, Python 3.12": {
-            "num_runs": 79,
-            "run_date": "2025-07-31",
+            "num_runs": 81,
+            "run_date": "2025-08-05",
             "cov_pct": "96%"
         }
     },
