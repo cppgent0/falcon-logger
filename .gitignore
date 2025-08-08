@@ -60,6 +60,7 @@ zsubm_branch
 /staging/
 
 # ruby
+/Gemfile.lock
 /.yardopts
 /.rubocop.yml
 /*.gem
