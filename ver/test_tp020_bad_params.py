@@ -66,7 +66,8 @@ class TestTp020BadParams(unittest.TestCase):
             log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
-            pth.ver.verify_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', str(excp), reqids=['SRS-002'])
+            pth.ver.verify_equal('Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', str(excp),
+                                 reqids=['SRS-002'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-002'])
 
         pth.proto.step('verify mode')
@@ -77,7 +78,8 @@ class TestTp020BadParams(unittest.TestCase):
             log.term()  # cleanup if fails to raise excp
         except Exception as excp:  # pylint: disable=broad-exception-caught
             excp_raised = True
-            pth.ver.verify_equal('Unknown mode: "bad_mode", choose "normal", "ut", "mock" or "null"', str(excp), reqids=['SRS-011'])
+            pth.ver.verify_equal('Unknown mode: "bad_mode", choose "normal", "immediate", "ut", "mock" or "null"',
+                                 str(excp), reqids=['SRS-011'])
         pth.ver.verify_true(excp_raised, reqids=['SRS-011'])
 
         pth.proto.step('verify set_max_dots')

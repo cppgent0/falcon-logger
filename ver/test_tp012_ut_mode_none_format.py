@@ -171,8 +171,7 @@ class Testtp012UtMode(unittest.TestCase):
         pth.ver.verify_equal('    0 0x00: 48 65 6C 6C 6F', log.ut_lines[grp + 8], reqids=['SRS-013'])
 
         grp = 43
-        # UT doesn't do DTS, but does indicate it is a DTS line
-        pth.ver.verify_equal('DTS', log.ut_lines[grp + 0], reqids=['SRS-013'])
+        pth.ver.verify_equal('DTS  ', log.ut_lines[grp + 0][:5], reqids=['SRS-013'])
         pth.ver.verify_equal('.', log.ut_lines[grp + 1], reqids=['SRS-013'])
 
         grp = 45

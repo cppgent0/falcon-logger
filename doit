@@ -6,7 +6,11 @@ source tools/xplat_utils/set_common.sh
 # --------------------
 # run it
 function run_it() {
-  $pyexe sample/main.py "$@" | cmn_tee
+  if [ $1 == 'immediate' ]; then
+    $pyexe sample/immediate_mode.py | cmn_tee
+  else
+    $pyexe sample/main.py "$@" | cmn_tee
+  fi
   cmn_check_rc 'run_it'
 }
 
