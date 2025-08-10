@@ -101,6 +101,10 @@ class Testtp011UtMode(unittest.TestCase):
         log.error('error')
         log.critical('critical')
 
+        log.set_verbose(False)
+        log.dbg('should not show')
+        log.set_verbose(True)
+
         # ensure does not fail, if these are called
         log.save()
         log.term()

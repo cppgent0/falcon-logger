@@ -40,6 +40,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._logging_mode = mode
         ## holds the function that handles the logging of the current mode and format
         self._log_it = None
+        ## holds the function that handles the building of the text for the current mode and format
+        self._build_line = None
 
         # === log formatting related
 
@@ -77,21 +79,14 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._init_cfg(max_entries, loop_delay)
         if mode is None or mode == 'normal':
             self._logging_mode = 'normal'
-            self._log_it = self._log_it_normal
-
-            # initialize destination file pointer
-            if self._path is None:
-                self._fp = sys.stdout
-            else:
-                self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
-
-            self._init_thread()
+            self._set_log_it_normal_fn()
+            self._init_normal()
         elif mode == 'immediate':
             self._logging_mode = mode
             self._set_log_it_immediate_fn()
         elif mode in ['ut', 'mock']:
             self._logging_mode = mode
-            self._set_log_it_fn()
+            self._set_log_it_ut_fn()
         elif mode == 'null':
             self._logging_mode = mode
             self._log_it = self._log_it_null
@@ -102,6 +97,18 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         # try ensure at least one save() and thread cleanup is done
         ## term(), see below
         atexit.register(self.term)
+
+    # --------------------
+    def _init_normal(self):
+        # TODO set build_line function
+
+        # initialize destination file pointer
+        if self._path is None:
+            self._fp = sys.stdout
+        else:
+            self._fp = open(self._path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
+
+        self._init_thread()
 
     # --------------------
     ## initialize the configuration variables for the loop
@@ -167,6 +174,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param form  (str) either "elapsed" or "prefix" or throws excp
     # @return None
     def set_format(self, form):
+        # flush all queue entries with the current format
+        self._save()
+
+        # set the new format for future lines
         if form == 'elapsed':
             self._log_format = self.log_format_elapsed
         elif form == 'prefix':
@@ -177,22 +188,41 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             raise Exception(f'Unknown format: "{form}", '  # pylint: disable=broad-exception-raised
                             'choose "elapsed", "prefix" or "none"')
 
+        if self._logging_mode == 'normal':
+            self._set_log_it_normal_fn()
         if self._logging_mode in ['ut', 'mock']:
-            self._set_log_it_fn()
+            self._set_log_it_ut_fn()
         elif self._logging_mode in ['immediate']:
             self._set_log_it_immediate_fn()
+        elif self._logging_mode == 'null':
+            self._log_it = self._log_it_null
+
+    # --------------------
+    def _set_log_it_normal_fn(self):
+        self._log_it = self._log_it_normal
+        # TODO temp
+        if self._log_format == self.log_format_elapsed:
+            self._build_line = self._build_line_elapsed
+        elif self._log_format == self.log_format_prefix:
+            self._build_line = self._build_line_prefix
+        elif self._log_format == self.log_format_none:
+            self._build_line = self._build_line_none
+        else:  # pragma: no cover
+            print(f'BUG in _set_log_it_normal_fn: unhandled log format {self._log_format}')
 
     # --------------------
     ## set the log_it function to call based on the current logging format
     #
     # @return None
-    def _set_log_it_fn(self):
+    def _set_log_it_ut_fn(self):
+        # TODO convert these to function maps
+        self._log_it = self._log_it_ut
         if self._log_format == self.log_format_elapsed:
-            self._log_it = self._log_it_ut_elapsed
+            self._build_line = self._build_line_elapsed
         elif self._log_format == self.log_format_prefix:
-            self._log_it = self._log_it_ut_prefix
+            self._build_line = self._build_line_prefix
         elif self._log_format == self.log_format_none:
-            self._log_it = self._log_it_ut_none
+            self._build_line = self._build_line_none
         else:  # pragma: no cover
             print(f'BUG in _set_log_it_fn: unhandled log format {self._log_format}')
 
@@ -201,14 +231,25 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @return None
     def _set_log_it_immediate_fn(self):
+        # TODO convert these to function maps
+        self._log_it = self._log_it_immediate
         if self._log_format == self.log_format_elapsed:
-            self._log_it = self._log_it_immediate_elapsed
+            self._build_line = self._build_line_elapsed
         elif self._log_format == self.log_format_prefix:
-            self._log_it = self._log_it_immediate_prefix
+            self._build_line = self._build_line_prefix
         elif self._log_format == self.log_format_none:
-            self._log_it = self._log_it_immediate_none
+            self._build_line = self._build_line_none
         else:  # pragma: no cover
             print(f'BUG in _set_log_it_immediate_fn: unhandled log format {self._log_format}')
+
+    # --------------------
+    ## since it's null mode, ignore the line
+    #
+    # @param info  (ignored)
+    # @return None
+    def _log_it_null(self, info):
+        # logging ignored
+        pass
 
     # --------------------
     ## set max entries to allow in the queue before printing them
@@ -255,7 +296,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             # since this will be called during atexit() handling,
             # stdout and/or file can be closed. Protect against this case.
             self._save()
-        except Exception:  # pylint: disable=broad-exception-caught
+        except Exception:  # pylint: disable=broad-exception-caught # pragma: no cover
             pass
         self._finished = True
         if self._thread is not None and self._thread.is_alive():  # pragma: no cover
@@ -269,7 +310,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def save(self):
         self._save()
 
-    # === log modes
+    # === log_it functions
 
     # --------------------
     ## since it's normal mode, put the logging info on the queue.
@@ -280,38 +321,39 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._queue.put(info)
 
     # --------------------
-    def _log_it_immediate_none(self, info):
-        if not info[0] and not info[1]:  # !always_print and !verbose
-            return
-
-        full_line = self._build_line_none(info)
-        self._print_immediate_line(info, full_line)
-
-    # --------------------
-    ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
+    ## since it's ut mode and no prefixes, add the line to ut_lines
     #
     # @param info  the line info
     # @return None
-    def _log_it_immediate_prefix(self, info):
+    def _log_it_ut(self, info):
         if not info[0] and not info[1]:  # !always_print and !verbose
             return
 
-        full_line = self._build_line_prefix(info)
-        self._print_immediate_line(info, full_line)
+        full_line = self._build_line(info)
+        # no colors or prefix in UT lines
+        self.ut_lines.append(full_line)
 
     # --------------------
-    ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
+    ## callback function to log a line in immediate mode
     #
-    # @param info  the line info
+    # @param info   the line info
     # @return None
-    def _log_it_immediate_elapsed(self, info):
+    def _log_it_immediate(self, info):
         if not info[0] and not info[1]:  # !always_print and !verbose
             return
 
-        full_line = self._build_line_elapsed(info)
+        full_line = self._build_line(info)
         self._print_immediate_line(info, full_line)
 
+    # === print functions
+
     # --------------------
+    ## print a line in immediate mode with the given colors and user_prefixes.
+    # it is printed to stdout, which is then flushed
+    #
+    # @param info        the line info
+    # @param full_line   the text of the line
+    # @return None
     def _print_immediate_line(self, info, full_line):
         # add colors and user prefix if any
         color_pfx, color_sfx = self._get_color(info[6])
@@ -331,6 +373,12 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         sys.stdout.flush()
 
     # --------------------
+    ## get color code required for the given color.
+    # if it is not a recognized color, the value given is used for the code.
+    # if the color code is empty, then no color code is returned ('').
+    #
+    # @param color   the color to use or the color code to use
+    # @return the color code prefix, the color code suffix
     def _get_color(self, color):
         clr_sfx = '\033[0m'
         if color == 'green':
@@ -350,14 +398,19 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         return clr_pfx, clr_sfx
 
     # --------------------
+    ## reset the dots count and print a newline as needed
+    #
+    # @return None
     def _reset_dots(self):
         if self._dots != 0:
-            self._dots = 0
             print('')
+            sys.stdout.flush()
+            self._dots = 0
 
     # --------------------
-    ## If past max_dots, print a newline. Then print a dot.
+    ## If past max_dots, print a newline. Then print a dot (may have color codes).
     #
+    # @param line   dot with or without color codes
     # @return none
     def _handle_immediate_dots(self, line):
         if self._dots >= self._max_dots:
@@ -369,7 +422,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         sys.stdout.flush()
         self._dots += 1
 
+    # === build_line functions
+
     # --------------------
+    ## build a line text based on the given info. Use "none" format.
+    #
+    # @param info   the line info
+    # @return the full text of the line
     def _build_line_none(self, info):
         prefix = info[3]
         if prefix is None and info[4] == (None,):
@@ -381,6 +440,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         return full_line
 
     # --------------------
+    ## build a line text based on the given info. Use "prefix" format.
+    #
+    # @param info   the line info
+    # @return the full text of the line
     def _build_line_prefix(self, info):
         prefix = info[3]
         if prefix is None and info[4] == (None,):
@@ -395,6 +458,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         return full_line
 
     # --------------------
+    ## build a line text based on the given info. Use "elapsed" format.
+    #
+    # @param info   the line info
+    # @return the full text of the line
     def _build_line_elapsed(self, info):
         dts = info[2]
         elapsed = dts - self._start_time
@@ -407,7 +474,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         if prefix is None and info[4] == (None,):
             full_line = self._get_full_dts(info[2])
         elif info[3] == '.' and info[4] == (None,):
-            full_line = f'.'
+            full_line = '.'
         elif prefix is None:  # raw line
             full_line = ' '.join(map(str, info[4]))
         else:
@@ -415,61 +482,13 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             full_line = f'{t_str} {prefix: <4} {line}'
         return full_line
 
-    # --------------------
-    ## since it's ut mode and no prefixes, add the line to ut_lines
-    #
-    # @param info  the line info
-    # @return None
-    def _log_it_ut_none(self, info):
-        if not info[0] and not info[1]:  # !always_print and !verbose
-            return
-
-        if info[3] is None and info[4] == (None,):
-            line = self._get_full_dts(info[2])
-        elif info[3] == '.' and info[4] == (None,):
-            line = '.'
-        else:
-            line = ' '.join(map(str, info[4]))
-        self.ut_lines.append(line)
-
-    # --------------------
-    ## since it's ut mode and prefix mode add the line with prefix to ut_lines
-    #
-    # @param info  the line info
-    # @return None
-    def _log_it_ut_prefix(self, info):
-        if not info[0] and not info[1]:  # !always_print and !verbose
-            return
-
-        full_line = self._build_line_prefix(info)
-        self.ut_lines.append(full_line)
-
-    # --------------------
-    ## since it's ut mode and elapsed mode add the line with elapsed and prefix to ut_lines
-    #
-    # @param info  the line info
-    # @return None
-    def _log_it_ut_elapsed(self, info):
-        if not info[0] and not info[1]:  # !always_print and !verbose
-            return
-
-        full_line = self._build_line_elapsed(info)
-        self.ut_lines.append(full_line)
-
-    # --------------------
-    ## since it's null mode, ignore the line
-    #
-    # @param info  (ignored)
-    # @return None
-    def _log_it_null(self, info):
-        # logging ignored
-        pass
-
-    # === log lines with prefixes and elapsed times
+    # === log functions
 
     # --------------------
     ## add an item to write the full date-time-stamp to the log
     #
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def full_dts(self, pfx=None, color=None):
         # the None msgs/line causes the full dts to display
@@ -478,7 +497,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## indicate some activity is starting
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def start(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), '====', msgs, pfx, color))
@@ -486,7 +507,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write line with no prefix
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def line(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), '', msgs, pfx, color))
@@ -494,7 +517,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write a highlight line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def highlight(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), '--->', msgs, pfx, color))
@@ -502,7 +527,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write an ok line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def ok(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), 'OK', msgs, pfx, color))
@@ -510,7 +537,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write an error line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def err(self, /, *msgs, pfx=None, color=None):
         self._log_it((True, self._verbose, time.time(), 'ERR', msgs, pfx, color))
@@ -518,7 +547,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write an warn line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def warn(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), 'WARN', msgs, pfx, color))
@@ -526,7 +557,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write a debug line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def bug(self, /, *msgs, pfx=None, color=None):
         self._log_it((True, self._verbose, time.time(), 'BUG', msgs, pfx, color))
@@ -534,7 +567,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write a debug line
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def dbg(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), 'DBG', msgs, pfx, color))
@@ -542,7 +577,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write a raw line (no prefix)
     #
-    # @param msgs  the message to log
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def raw(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), None, msgs, pfx, color))
@@ -552,6 +589,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @param lineno  (optional) the current line number for each line printed
     # @param msgs    the message to write
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def output(self, /, lineno, *msgs, pfx=None, color=None):
         if lineno is None:
@@ -564,6 +603,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     ## write a list of lines using output()
     #
     # @param lines   the lines to write
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def num_output(self, lines, pfx=None, color=None):
         lineno = 0
@@ -574,8 +615,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## if ok is True, write an OK line, otherwise an ERR line.
     #
-    # @param ok   condition indicating ok or err
-    # @param msgs  the message to log
+    # @param ok      condition indicating ok or err
+    # @param msgs    the message to log
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def check(self, ok, /, *msgs, pfx=None, color=None):
         if ok:
@@ -589,6 +632,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param ok      the check state
     # @param title   the line indicating what the check is about
     # @param lines   individual list of lines to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def check_all(self, ok, title, lines, pfx=None, color=None):
         self.check(ok, f'{title}: {ok}', pfx=pfx, color=color)
@@ -600,6 +645,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @param j       the json object to write
     # @param msgs    the message to write
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def json(self, j, /, *msgs, pfx=None, color=None):
         now = time.time()
@@ -616,6 +663,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #
     # @param data    the data buffer to write; can be a string or a bytes array
     # @param msgs    the messages to write
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def hex(self, data, *msgs, pfx=None, color=None):
         now = time.time()
@@ -643,6 +692,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## write a dot to stdout
     #
+    # @param color   the color to use
     # @return None
     def dot(self, /, color=None):
         self._log_it((False, self._verbose, time.time(), '.', (None,), None, color))
@@ -652,7 +702,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log a debug line
     #
-    # @param msgs the line to print; default empty
+    # @param msgs    the line to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def debug(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), 'DBG', msgs, pfx, color))
@@ -660,7 +712,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log an info line
     #
-    # @param msgs the line to print; default empty
+    # @param msgs    the line to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def info(self, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), '', msgs, pfx, color))
@@ -668,7 +722,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log a warning line
     #
-    # @param msgs the line to print; default empty
+    # @param msgs    the line to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def warning(self, /, *msgs, pfx=None, color=None):
         self._log_it((False, self._verbose, time.time(), 'WARN', msgs, pfx, color))
@@ -676,7 +732,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log an error line
     #
-    # @param msgs the line to print; default empty
+    # @param msgs    the line to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def error(self, /, *msgs, pfx=None, color=None):
         self._log_it((True, self._verbose, time.time(), 'ERR', msgs, pfx, color))
@@ -684,7 +742,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # --------------------
     ## log a critical line
     #
-    # @param msgs the line to print; default empty
+    # @param msgs    the line to print
+    # @param pfx     the user-requested prefix
+    # @param color   the color to use
     # @return None
     def critical(self, /, *msgs, pfx=None, color=None):
         self._log_it((True, self._verbose, time.time(), 'CRIT', msgs, pfx, color))
@@ -693,7 +753,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     ## log an exception
     #
     # @param excp       the exception to print
-    # @param max_lines  (optional) max lines to print
+    # @param max_lines  (optional) max lines of the excp to print
+    # @param pfx        the user-requested prefix
+    # @param color      the color to use
     # @return None
     def exception(self, excp, /, max_lines=None, pfx=None, color=None):
         now = time.time()
@@ -711,7 +773,32 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             if done:
                 break
 
-    # === logging functions
+    # === bg thread functions
+
+    def find_first_difference(self, str1, str2):
+        """
+        Finds the first character where two strings differ.
+
+        Args:
+            str1 (str): The first string.
+            str2 (str): The second string.
+
+        Returns:
+            tuple: (index, char1, char2) of the first difference.
+                   Returns None if the strings are identical.
+        """
+        for i, (char1, char2) in enumerate(zip(str1, str2)):
+            if char1 != char2:
+                return i, char1, char2
+
+        # If the loop completes, one string is a prefix of the other.
+        # The first difference is at the end of the shorter string.
+        if len(str1) != len(str2):
+            min_len = min(len(str1), len(str2))
+            return min_len, str1[min_len] if len(str1) > min_len else None, str2[min_len] if len(
+                str2) > min_len else None
+
+        return None
 
     # --------------------
     ## save any entries in the queue to the file
@@ -725,17 +812,19 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self._finished = True
             return
 
+        sys.stdout.flush()
         count = self._queue.qsize()
         while count > 0:
             # in some closing/race conditions, the file may be closed in the middle of a loop
             # note this can be applied to stdout as well.
-            if self._fp.closed:
+            if self._fp.closed:  # pragma: no cover
                 break
 
             try:
                 (always_print, verbose, dts, prefix, msgs, user_pfx, color) = self._queue.get_nowait()
                 count -= 1
-            except queue.Empty:
+            except queue.Empty:  # pragma: no cover
+                # coverage: since count is qsize, this will not normally occur
                 # queue is empty, exit the loop
                 break
 
@@ -761,51 +850,42 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
 
             # print the full DTS requested by the user
             if msgs[0] is None and prefix is None:
-                # rare request, so okay to call fn
                 self._handle_full_dts(dts)
                 continue
 
+            # info = (always_print, verbose, dts, prefix, msgs, user_pfx, color)
+            # full_line = self._build_line(info)
+            # self._fp.write(full_line)
+            # self._fp.write('\n')
+            # continue
+
             # print with the prefix, but no elapsed time
             if self._log_format == self.log_format_none:
-                line = ' '.join(map(str, msgs))
-                self._fp.write(line)
+                info = (always_print, verbose, dts, prefix, msgs, user_pfx, color)
+                full_line = self._build_line(info)
+                self._fp.write(full_line)
                 self._fp.write('\n')
                 continue
 
             # print with the prefix, but no elapsed time
             if self._log_format == self.log_format_prefix:
-                line = ' '.join(map(str, msgs))
-                if prefix is None:
-                    msg = line
-                else:
-                    msg = f'{prefix:<4} {line}'
-                self._fp.write(msg)
+                info = (always_print, verbose, dts, prefix, msgs, user_pfx, color)
+                full_line = self._build_line(info)
+                self._fp.write(full_line)
                 self._fp.write('\n')
                 continue
 
-            # at this point, mode is self.LOG_MODE_ELAPSED
+            # at this point, mode is self.log_format_elapsed
 
-            # print prefix and elapsed time
-            line = ' '.join(map(str, msgs))
             elapsed = dts - self._start_time
-
             # approximately once an hour, restart the time period
             if elapsed >= 3600.0:
-                # rare, so okay to call fn
                 # display the time at the moment the log line was saved
                 self._handle_full_dts(dts)
 
-                # recalc the elapsed time, should be 0
-                elapsed = dts - self._start_time
-
-            # log the line
-            if prefix is None:
-                msg = line
-            else:
-                t_str = self._get_elapsed_str(elapsed)
-                msg = f'{t_str} {prefix:<4} {line}'
-
-            self._fp.write(msg)
+            info = (always_print, verbose, dts, prefix, msgs, user_pfx, color)
+            full_line = self._build_line(info)
+            self._fp.write(full_line)
             self._fp.write('\n')
 
         # flush lines to stdout/file; protect with except in case
@@ -846,6 +926,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._fp.write('\n')
 
     # --------------------
+    ## get the text for a full DTS line.
+    #
+    # @param dts     the current datetime value
+    # @return the dts text
     def _get_full_dts(self, dts):
         # restart the timer; user wants the full DTS and elapsed is since that absolute time
         self._start_time = dts

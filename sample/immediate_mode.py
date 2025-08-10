@@ -82,11 +82,71 @@ log.full_dts(color='green', pfx='@@@@')
 
 log.set_format('prefix')
 log.raw()
-log.raw('prefix with other colors ------------')
+log.raw('format: "prefix" with other colors ------------')
 log.start('black-bg    magenta-txt', color='\033[35m')
 log.start('magenta-bg  white-txt  ', color='\033[45m')
 log.start('magenta-bg  red-txt    ', color='\033[45m\033[31m')
 log.start('magenta-bg  black-txt  ', color='\033[45;30m')
+
+# uncomment for colors
+# for code in range(0, 255):
+#     log.line(f'all colors: {code} ', color=f'\033[{code}m')
+#  0m : normal
+#  1m : bright white
+#  2m : grey
+#  3m : italic
+#  4m : underline
+#  5m : flashing white
+#  6m : flashing italic?
+#  7m : black on white bg
+#  8m : ?? black on black?
+#  9m : struck-out white
+# 10m : normal
+# 21m : underline - double lines
+#    skip
+# 30m : black on black (barely visible)
+# 31m : red
+# 32m : green
+# 33m : dark yellow
+# 34m : dark blue
+# 35m : purple/magenta
+# 36m : blue
+# 37m : light grey
+# 38m : white/normal
+# 39m : white/normal
+# 40m : white on black bg
+# 41m : white on red bg
+# 42m : white on green bg
+# 43m : white on yellow bg
+# 44m : white on blue bg
+# 45m : white on purple bg
+# 46m : white on light blue bg
+# 47m : white on light gray bg
+#   skip
+# 52m : normal underlined
+#   skip
+# 90m : dark grey
+# 91m : orange
+# 92m : green
+# 93m : dark yellow
+# 94m : dark blue
+# 95m : magenta
+# 96m : blue
+#   skip
+# 100m : white on dark grey
+# 101m : white on orange
+# 102m : white on light green
+# 103m : white on dark yellow
+# 104m : white on dark blue
+# 105m : white on magenta
+# 106m : white on light blue
+# 107m : white on white?
+# skip to 255
+
+# uncomment for colors
+# for code in range(0, 255):
+#     log.line(f'all colors: {code} ', color=f'\033[1;{code}m')
+# these are mostly bright white (bold?) on black; few colors; few bgs
 
 log.save()  # should be stdout.flush
 log.term()  # should be no-op

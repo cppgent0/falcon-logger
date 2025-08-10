@@ -8,6 +8,8 @@ source tools/xplat_utils/set_common.sh
 function run_it() {
   if [ $1 == 'immediate' ]; then
     $pyexe sample/immediate_mode.py | cmn_tee
+  elif [ $1 == 'normal' ]; then
+    $pyexe sample/normal_mode.py | cmn_tee
   else
     $pyexe sample/main.py "$@" | cmn_tee
   fi

@@ -69,5 +69,15 @@
         "tester": "auto",
         "group": "basic",
         "desc": "The ut mode with format 'none' shall not display prefixes or elapsed time in ut lines"
+    },
+    "SRS-016": {
+        "tester": "auto",
+        "group": "immediate",
+        "desc": "The immediate mode shall have the ability to display text in various colors"
+    },
+    "SRS-017": {
+        "tester": "auto",
+        "group": "immediate",
+        "desc": "The immediate mode shall have the ability to display a user defined prefix"
     }
 }
