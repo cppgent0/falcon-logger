@@ -6,10 +6,12 @@ source tools/xplat_utils/set_common.sh
 # --------------------
 # run it
 function run_it() {
-  if [ $1 == 'immediate' ]; then
+  if [ "$1" == "immediate" ]; then
     $pyexe sample/immediate_mode.py | cmn_tee
-  elif [ $1 == 'normal' ]; then
+  elif [ "$1" == "normal" ]; then
     $pyexe sample/normal_mode.py | cmn_tee
+  elif [ "$1" == "dev" ]; then
+    $pyexe sample/dev.py | cmn_tee
   else
     $pyexe sample/main.py "$@" | cmn_tee
   fi
