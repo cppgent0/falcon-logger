@@ -98,7 +98,7 @@ class ModeNormalFacet(ModeBaseFacet):
 
             #    msgs                 prefix
             if info[4][0] is None and info[3] == '.':
-                self._handle_dots()
+                self._handle_dots(info)
                 continue
 
             # at this point, not a dot
@@ -186,7 +186,7 @@ class ModeNormalFacet(ModeBaseFacet):
     ## If past max_dots, print a newline. Then print a dot.
     #
     # @return none
-    def _handle_dots(self):
+    def _handle_dots(self, info):
         if cfg.dots == 0:
             # save delay and count
             cfg.save_config()
@@ -199,7 +199,9 @@ class ModeNormalFacet(ModeBaseFacet):
             self._fp.write('\n')
             cfg.dots = 0
 
-        self._fp.write('.')
+        line1 = '.'
+        full_line = self.format.add_color_user_pfx(info, line1)
+        self._fp.write(full_line)
         cfg.dots += 1
 
     # --------------------

@@ -39,25 +39,31 @@ class TestTp033UtPrefix(unittest.TestCase):
         pth.proto.step('verify user prefixes are placed correctly in none format')
         log = FalconLogger(mode='ut')
         log.set_format('none')
-        log.line('line1', pfx='@')
-        log.ok('line2', pfx='@@')
-        log.err('line3', pfx='@@@')
-        log.highlight('line4', pfx='@@@@')
-        log.bug('line5', pfx='@@@@@')  # longer than 4
+        log.info('line1', pfx='@')
+        log.warning('line2', pfx='@@')
+        log.error('line3', pfx='@@@')
+        log.critical('line4', pfx='@@@@')
+        # excp
+        try:
+            val = 5
+            val = val / 0
+        except ZeroDivisionError as excp:
+            log.exception(excp, pfx='@@@@@', max_lines=2)  # longer than 4
         log.set_verbose(False)
         log.dbg('line6', pfx='@@@@@#')
         log.set_verbose(True)
         log.full_dts(pfx='>')
 
         lines = log.ut_lines
-        pth.ver.verify_equal(6, len(lines), reqids=['SRS-017'])
+        pth.ver.verify_equal(7, len(lines), reqids=['SRS-017'])
         pth.ver.verify_equal('@    line1', lines[0], reqids=['SRS-017'])
         pth.ver.verify_equal('@@   line2', lines[1], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@  line3', lines[2], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@@ line4', lines[3], reqids=['SRS-017'])
-        pth.ver.verify_equal('@@@@@ line5', lines[4], reqids=['SRS-017'])
+        pth.ver.verify_equal('@@@@@ division by zero', lines[4], reqids=['SRS-017'])
+        pth.ver.verify_equal('@@@@@ Traceback (most recent call last):', lines[5], reqids=['SRS-017'])
         # no line for verbosity is off
-        pth.ver.verify_equal('>    DTS  ', lines[5][:10], reqids=['SRS-017'])
+        pth.ver.verify_equal('>    DTS  ', lines[6][:10], reqids=['SRS-017'])
 
     # --------------------
     def _check_prefix_format(self):
