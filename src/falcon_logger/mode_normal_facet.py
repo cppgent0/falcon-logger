@@ -185,6 +185,7 @@ class ModeNormalFacet(ModeBaseFacet):
     # --------------------
     ## If past max_dots, print a newline. Then print a dot.
     #
+    # @param info  logging info (e.g. color)
     # @return none
     def _handle_dots(self, info):
         if cfg.dots == 0:
