@@ -8,8 +8,10 @@ from .mode_base_facet import ModeBaseFacet
 
 
 # --------------------
+## holds functions for mode "normal"
 class ModeNormalFacet(ModeBaseFacet):
     # --------------------
+    ## constructor
     def __init__(self):
         super().__init__()
 
@@ -34,6 +36,9 @@ class ModeNormalFacet(ModeBaseFacet):
         self._queue.put(info)
 
     # --------------------
+    ## initialize the file pointer and start the bg thread
+    #
+    # @return None
     def _init(self):
         # initialize destination file pointer
         if cfg.path is None:
@@ -44,6 +49,10 @@ class ModeNormalFacet(ModeBaseFacet):
         self._init_thread()
 
     # --------------------
+    ## step2 of the terminate sequence.
+    # closes the bg thread
+    #
+    # @return None
     def term_step2(self):
         self._finished = True
         if self._thread is not None and self._thread.is_alive():  # pragma: no cover

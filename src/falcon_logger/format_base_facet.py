@@ -5,13 +5,14 @@ from .cfg import cfg
 
 
 # --------------------
+## holds common functions for format facets
 class FormatBaseFacet:
     # --------------------
-    def __init__(self, mode):
-        ## logging mode
-        self._mode = mode
-
-    # --------------------
+    ## add color and user prefix if any to the given line
+    #
+    # @param info   the logging info
+    # @param line1  the current line text
+    # @return the full line text, should be ready to print
     def add_color_user_pfx(self, info, line1):
         # add colors and user prefix if any
         color_pfx, color_sfx = self._get_color(info[6])

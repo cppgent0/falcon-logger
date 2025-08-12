@@ -55,7 +55,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         else:
             cfg.abort(f'Unknown mode: "{cfg.mode}", '
                       'choose "normal", "immediate", "ut", "mock" or "null"')
+
         self._mode_facet.set_log_it_fn()
+        ## holds the function to call to log the given content
         self._log_it = self._mode_facet.log_it
 
         # try ensure at least one save() and thread cleanup is done
@@ -74,10 +76,14 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.set_loop_delay(loop_delay)
         cfg.save_config()
 
+    # --------------------
+    ## return the current version
+    # @return the current version
     @property
     def version(self):
         return ConstantsVersion.version
 
+    # --------------------
     ## set verbosity
     #
     # @param value  (bool) verbosity level

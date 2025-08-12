@@ -5,6 +5,7 @@ from .mode_base_facet import ModeBaseFacet
 
 
 # --------------------
+## holds functions for mode "immediate"
 class ModeImmediateFacet(ModeBaseFacet):
     # no term_step2() needed
 

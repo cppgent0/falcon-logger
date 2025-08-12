@@ -2,6 +2,7 @@ from .format_base_facet import FormatBaseFacet
 
 
 # --------------------
+## functions for format "elapsed"
 class FormatPrefixFacet(FormatBaseFacet):
     # --------------------
     ## build a line text based on the given info. Use "prefix" format.

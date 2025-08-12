@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 
 # --------------------
+## configuration values from CLI, and others needed
 class Cfg:
     ## logging format with elapsed time and prefixes
     log_format_elapsed = 1
@@ -33,6 +34,9 @@ class Cfg:
     backup_cfg = None
 
     # --------------------
+    ## initialize config dataclass used for writing dots in normal mode
+    #
+    # @return None
     def init_config(self):
         ## used in normal mode only to save/restore some values in cfg
         @dataclass
@@ -47,14 +51,24 @@ class Cfg:
         self.runner_cfg = RunnerCfg(0, 0, 0.0)
 
     # --------------------
+    ## save a copy of the current runner cfg to a backup
+    #
+    # @return None
     def save_config(self):
         self.backup_cfg = copy.deepcopy(self.runner_cfg)
 
     # --------------------
+    ## restore current runner cfg from backup
+    #
+    # @return None
     def restore_config(self):
         self.runner_cfg = copy.deepcopy(self.backup_cfg)
 
     # --------------------
+    ## abort the session with a non-zero rc (1)
+    #
+    # @param msg   the message to print to stdout
+    # @return does not return, exits the script
     def abort(self, msg):
         print(f'BUG abort {msg}')
         import sys

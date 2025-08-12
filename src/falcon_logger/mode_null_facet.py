@@ -2,9 +2,10 @@ from .mode_base_facet import ModeBaseFacet
 
 
 # --------------------
+## holds functions for mode "null"
 class ModeNullFacet(ModeBaseFacet):
     # no save() needed
-    # no term_step2(0 needed
+    # no term_step2() needed
 
     # --------------------
     ## callback function to log a line in immediate mode

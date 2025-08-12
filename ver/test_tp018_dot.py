@@ -36,7 +36,14 @@ class TestTp018Dot(unittest.TestCase):
     def test_tp018_dot(self):
         pth.proto.protocol('tp-018', 'dot')
 
-        pth.proto.step('verify dot behaviors')
+        self._check_dot_elapsed()
+        self._check_multiple_lines()
+        self._check_dots_none_format()
+
+    # --------------------
+    def _check_dot_elapsed(self):
+        pth.proto.step('verify basic dot behaviors')
+
         self._cleanup()
         log = FalconLogger(self.log_path)
         log.set_format('elapsed')
@@ -60,6 +67,10 @@ class TestTp018Dot(unittest.TestCase):
         pth.ver.verify_equal('...\n', lines[2], reqids=['SRS-007'])
         pth.ver.verify_equal('..\n', lines[3], reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 ==== end\n', lines[4], reqids=['SRS-007'])
+
+    # --------------------
+    def _check_multiple_lines(self):
+        pth.proto.step('verify dots on multiple lines')
 
         log = FalconLogger(self.log_path)
         log.set_format('elapsed')
@@ -88,6 +99,10 @@ class TestTp018Dot(unittest.TestCase):
         pth.ver.verify_equal(7, len(lines), reqids=['SRS-007'])
         # faster than 100uS
         pth.ver.verify_lt(elapsed, 0.000200, reqids=['SRS-007'])
+
+    # --------------------
+    def _check_dots_none_format(self):
+        pth.proto.step('verify dots in format "none"')
 
         log = FalconLogger(mode='ut')
         log.set_format('none')

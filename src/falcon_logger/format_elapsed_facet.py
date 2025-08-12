@@ -5,6 +5,7 @@ from .format_base_facet import FormatBaseFacet
 
 
 # --------------------
+## functions for format "elapsed"
 class FormatElapsedFacet(FormatBaseFacet):
     # --------------------
     ## build a line text based on the given info. Use "elapsed" format.

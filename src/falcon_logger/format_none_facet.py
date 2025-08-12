@@ -2,6 +2,7 @@ from .format_base_facet import FormatBaseFacet
 
 
 # --------------------
+## functions for format "elapsed"
 class FormatNoneFacet(FormatBaseFacet):
     # --------------------
     ## build a line text based on the given info. Use "none" format.

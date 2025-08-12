@@ -3,17 +3,20 @@ from .mode_base_facet import ModeBaseFacet
 
 
 # --------------------
+## holds functions for mode "ut" or "mock"
 class ModeUtFacet(ModeBaseFacet):
     # --------------------
+    ## constructor
     def __init__(self):
         super().__init__()
 
         ## holds lines during UTs; must be a public attribute
         self._ut_lines = []
+        ## holds the current dots in the line
         self._dot_line = ''
 
     # no save() needed
-    # no term_step2(0 needed
+    # no term_step2() needed
 
     # --------------------
     ## return current set of UT lines
