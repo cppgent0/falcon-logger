@@ -94,6 +94,14 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def ut_start_time(self, new_time):
         cfg.start_time = new_time
 
+    # --------------------
+    ## for UT only; move the start_time by the given delta
+    #
+    # @param delta  the time to adjust the start_time to
+    # @return None
+    def ut_adjust_time(self, delta):
+        cfg.start_time += delta
+
     ## set verbosity
     #
     # @param value  (bool) verbosity level
@@ -118,8 +126,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         elif form == 'none':
             cfg.log_format = cfg.log_format_none
         else:
-            raise Exception(f'Unknown format: "{form}", '  # pylint: disable=broad-exception-raised
-                            'choose "elapsed", "prefix" or "none"')
+            cfg.abort(f'Unknown format: "{form}", choose "elapsed", "prefix" or "none"')
 
         self._mode_facet.set_log_it_fn()
 
@@ -131,7 +138,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def set_max_entries(self, value):
         cfg.runner_cfg.max_entries = value
         if cfg.runner_cfg.max_entries <= 0:
-            raise Exception('max_entries must be greater than 0')  # pylint: disable=broad-exception-raised
+            cfg.abort('max_entries must be greater than 0')
 
     # --------------------
     ## set loop delay to check the queue
@@ -141,7 +148,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def set_loop_delay(self, loop_delay):
         cfg.runner_cfg.loop_delay = loop_delay
         if cfg.runner_cfg.loop_delay < 0.001:
-            raise Exception('loop_delay must be >= 0.001 seconds')  # pylint: disable=broad-exception-raised
+            cfg.abort('loop_delay must be >= 0.001 seconds')
 
         # print every loop_delay seconds even if less than max_entries are in the queue
         cfg.runner_cfg.max_count = int(round(1 / cfg.runner_cfg.loop_delay, 1))
@@ -154,7 +161,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     def set_max_dots(self, value):
         cfg.max_dots = value
         if cfg.max_dots <= 0:
-            raise Exception('max_dots must be greater than 0')  # pylint: disable=broad-exception-raised
+            cfg.abort('max_dots must be greater than 0')
 
     # === cleanup functions
 

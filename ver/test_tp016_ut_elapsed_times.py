@@ -63,7 +63,7 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         pth.ver.verify_delta(0.137, tm_to_float(log.ut_lines[lineno][:9]), 0.035, reqids=['SRS-007'])
 
         # simulate an hour going by
-        log.ut_start_time(log._start_time - 3600.0)  # pylint: disable=protected-access
+        log.ut_adjust_time(-3600.0)
         log.dbg('dbg')
         lineno += 1
         pth.ver.verify_equal('00:00.000 DBG  dbg', log.ut_lines[lineno], reqids=['SRS-014'])
@@ -88,7 +88,7 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
 
         time.sleep(0.100)  # make sure thread catches up
         # simulate an hour going by
-        log.ut_start_time(log._start_time - 3600.0)  # pylint: disable=protected-access
+        log.ut_adjust_time(-3600.0)
         log.dbg('dbg')
 
         log.save()
