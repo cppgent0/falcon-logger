@@ -11,9 +11,6 @@ class FormatBaseFacet:
         ## logging mode
         self._mode = mode
 
-        ## current logging format; needed for base function in this class
-        cfg.log_format = None
-
     # --------------------
     def add_color_user_pfx(self, info, line1):
         # add colors and user prefix if any

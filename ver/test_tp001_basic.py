@@ -47,7 +47,7 @@ class TestTp001Basic(unittest.TestCase):
         lines = self._readlog()
         pth.ver.verify_equal(0, len(lines), reqids=['SRS-004'])
 
-        pth.proto.step('verify one line in file')
+        pth.proto.step('verify DTS and one line in file')
         self._cleanup()
         log = FalconLogger(self.log_path)
         log.set_format('elapsed')

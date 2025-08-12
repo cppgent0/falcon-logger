@@ -5,14 +5,6 @@ from .cfg import cfg
 class ModeBaseFacet:
     # --------------------
     def __init__(self):
-        ## current number of dots printed
-        self._dots = 0
-        ## max number of dots to display
-        cfg.max_dots = 25
-
-        ## default log format
-        # TODO change to elapsed
-        cfg.log_format = cfg.log_format_none
         ## holds reference to the format facet
         self.format = None
 
@@ -35,8 +27,7 @@ class ModeBaseFacet:
     ## set the format facet based on the current format selected
     #
     # @return None
-    def set_log_it_fn(self, form):
-        cfg.log_format = form
+    def set_log_it_fn(self):
         if cfg.log_format == cfg.log_format_elapsed:
             from .format_elapsed_facet import FormatElapsedFacet
             self.format = FormatElapsedFacet(self)
@@ -47,7 +38,7 @@ class ModeBaseFacet:
             from .format_none_facet import FormatNoneFacet
             self.format = FormatNoneFacet(self)
         else:  # pragma: no cover
-            print(f'BUG in ModeFacetUt.set_log_it_fn: unhandled log format {form}')
+            cfg.abort(f'in ModeFacetUt.set_log_it_fn: unhandled log format {cfg.log_format}')
 
     # --------------------
     ## prevents lint/IDE warnings; ignored in all modes except UT

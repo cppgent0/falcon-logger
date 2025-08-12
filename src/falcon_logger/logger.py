@@ -9,13 +9,6 @@ from .cfg import cfg
 # --------------------
 ## holds logging functions that replace common python logger functions
 class FalconLogger:  # pylint: disable=too-many-public-methods
-    # ## logging format with elapsed time and prefixes
-    # log_format_elapsed = 1
-    # ## logging format with prefixes only
-    # log_format_prefix = 2
-    # ## logging format with no prefixes or elapsed time
-    # log_format_none = 3
-
     # --------------------
     ## constructor
     #
@@ -32,6 +25,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self._mode_facet = None
 
         # initialize cfg from CLI
+        cfg.mode = mode
         cfg.path = path
         cfg.max_entries = max_entries
         cfg.loop_delay = loop_delay
@@ -43,27 +37,24 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         cfg.dots = 0
         cfg.max_dots = 25
         self._cfg_init(max_entries, loop_delay)
-
-        # === log_mode related
-        if mode is None or mode == 'normal':
+        # set log mode; done once, cannot be changed
+        if cfg.mode is None or cfg.mode == 'normal':
             from .mode_normal_facet import ModeNormalFacet
             self._mode_facet = ModeNormalFacet()
-        elif mode == 'immediate':
+        elif cfg.mode == 'immediate':
             from .mode_immediate_facet import ModeImmediateFacet
             self._mode_facet = ModeImmediateFacet()
-        elif mode in ['ut', 'mock']:
-            mode = 'ut'  # reset mock; there may be differences in the future
+        elif cfg.mode in ['ut', 'mock']:
+            cfg.mode = 'ut'  # reset mock; there may be differences in the future
             from .mode_ut_facet import ModeUtFacet
             self._mode_facet = ModeUtFacet()
-        elif mode == 'null':
+        elif cfg.mode == 'null':
             from .mode_null_facet import ModeNullFacet
             self._mode_facet = ModeNullFacet()
         else:
-            raise Exception(f'Unknown mode: "{mode}", '  # pylint: disable=broad-exception-raised
-                            'choose "normal", "immediate", "ut", "mock" or "null"')
-
-        cfg.logging_mode = mode
-        self._mode_facet.set_log_it_fn(cfg.log_format)
+            cfg.abort(f'Unknown mode: "{cfg.mode}", '
+                      'choose "normal", "immediate", "ut", "mock" or "null"')
+        self._mode_facet.set_log_it_fn()
         self._log_it = self._mode_facet.log_it
 
         # try ensure at least one save() and thread cleanup is done
@@ -119,7 +110,6 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         # flush all queue entries with the current format
         self.save()
 
-        # TODO convert to a map?
         # set the new format for future lines
         if form == 'elapsed':
             cfg.log_format = cfg.log_format_elapsed
@@ -131,14 +121,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             raise Exception(f'Unknown format: "{form}", '  # pylint: disable=broad-exception-raised
                             'choose "elapsed", "prefix" or "none"')
 
-        if cfg.logging_mode == 'normal':
-            self._mode_facet.set_log_it_fn(cfg.log_format)
-        if cfg.logging_mode in ['ut', 'mock']:
-            self._mode_facet.set_log_it_fn(cfg.log_format)
-        elif cfg.logging_mode in ['immediate']:
-            self._mode_facet.set_log_it_fn(cfg.log_format)
-        elif cfg.logging_mode == 'null':
-            self._mode_facet.set_log_it_fn(cfg.log_format)
+        self._mode_facet.set_log_it_fn()
 
     # --------------------
     ## set max entries to allow in the queue before printing them

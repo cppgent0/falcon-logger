@@ -50,21 +50,21 @@ class ModeImmediateFacet(ModeBaseFacet):
     # @param line   dot with or without color codes
     # @return none
     def _handle_dots(self, line):
-        if self._dots >= cfg.max_dots:
+        if cfg.dots >= cfg.max_dots:
             print('')
             sys.stdout.flush()
-            self._dots = 0
+            cfg.dots = 0
 
         print(line, end='')
         sys.stdout.flush()
-        self._dots += 1
+        cfg.dots += 1
 
     # --------------------
     ## reset the dots count and print a newline as needed
     #
     # @return None
     def _reset_dots(self):
-        if self._dots != 0:
+        if cfg.dots != 0:
             print('')
             sys.stdout.flush()
-            self._dots = 0
+            cfg.dots = 0

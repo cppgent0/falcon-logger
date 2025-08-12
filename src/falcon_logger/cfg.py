@@ -14,7 +14,7 @@ class Cfg:
     ## the full path to the log file (if any)
     path = None
     ## holds the logging mode (None, normal, ut, etc.
-    logging_mode = None
+    mode = None
     ## verbosity; if True print all lines, if not print only errors, excp ad bug lines
     verbose = True
     ## holds the last time a full DTS was written to the log; printed at the beginning and once per hour
@@ -53,6 +53,13 @@ class Cfg:
     # --------------------
     def restore_config(self):
         self.runner_cfg = copy.deepcopy(self.backup_cfg)
+
+    # --------------------
+    def abort(self, msg):
+        print(f'BUG abort {msg}')
+        import sys
+        sys.stdout.flush()
+        sys.exit(1)
 
 
 cfg = Cfg()

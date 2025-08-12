@@ -12,6 +12,7 @@ class ModeUtFacet(ModeBaseFacet):
 
         ## holds lines during UTs; must be a public attribute
         self._ut_lines = []
+        self._dot_line = ''
 
     # no save() needed
     # no term_step2(0 needed
@@ -51,7 +52,7 @@ class ModeUtFacet(ModeBaseFacet):
     # @return None
     def _print_line(self, info, full_line):
         if info[3] == '.' and info[4] == (None,):
-            self._handle_immediate_dots(full_line)
+            self._handle_dots(full_line)
         else:
             # last call was a dot, so reset and print a newline ready for the new log line
             self._reset_dots()
@@ -62,24 +63,21 @@ class ModeUtFacet(ModeBaseFacet):
     #
     # @param line   dot with or without color codes
     # @return none
-    def _handle_immediate_dots(self, line):
-        if self._dots >= cfg.max_dots:
-            # TODO fix this
-            self._ut_lines.append('')
-            self._dots = 0
+    def _handle_dots(self, line):
+        if cfg.dots >= cfg.max_dots:
+            self._ut_lines.append(self._dot_line)
+            self._dot_line = ''
+            cfg.dots = 0
 
-        # TODO handle this
-        print(line, end='')
-        sys.stdout.flush()
-        self._dots += 1
+        self._dot_line += line
+        cfg.dots += 1
 
     # --------------------
     ## reset the dots count and print a newline as needed
     #
     # @return None
     def _reset_dots(self):
-        if self._dots != 0:
-            # TODO fix this
-            self._ut_lines.append('')
-            sys.stdout.flush()
-            self._dots = 0
+        if cfg.dots != 0:
+            self._ut_lines.append(self._dot_line)
+            self._dot_line = ''
+            cfg.dots = 0

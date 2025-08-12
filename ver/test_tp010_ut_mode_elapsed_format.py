@@ -32,7 +32,7 @@ class Testtp010UtMode(unittest.TestCase):
         pth.term()
 
     # --------------------
-    def test_tp010_format_none(self):  # pylint: disable=too-many-statements
+    def test_tp010_format_elapsed(self):  # pylint: disable=too-many-statements
         pth.proto.protocol('tp-010', 'ut mode with elapsed')
 
         pth.proto.step('verify ut mode with elapsed format generates appropriate UT lines')

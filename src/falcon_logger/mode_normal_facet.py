@@ -71,47 +71,46 @@ class ModeNormalFacet(ModeBaseFacet):
                 break
 
             try:
-                (always_print, verbose, dts, prefix, msgs, user_pfx, color) = self._queue.get_nowait()
+                #     0             1      2     3      4       5       6
+                # (always_print, verbose, dts, prefix, msgs, user_pfx, color)
+                info = self._queue.get_nowait()
                 count -= 1
             except queue.Empty:  # pragma: no cover
                 # coverage: since count is qsize, this will not normally occur
                 # queue is empty, exit the loop
                 break
 
-            if not verbose and not always_print:
-                # not verbose and ok not to print
+            # not verbose and ok not to print
+            if not info[1] and not info[0]:
                 continue
 
             # uncomment to debug
             # print(f'{always_print} {verbose} "{prefix}"  {dts}  "{line}"')
 
-            if msgs[0] is None and prefix == '.':
-                # dots just log a wait, so okay to call fn
+            #    msgs                 prefix
+            if info[4][0] is None and info[3] == '.':
                 self._handle_dots()
                 continue
 
             # at this point, not a dot
 
             # last call was a dot, so reset and print a newline ready for the new log line
-            if self._dots != 0:
-                self._dots = 0
+            if cfg.dots != 0:
+                cfg.dots = 0
                 self._fp.write('\n')
                 cfg.restore_config()
 
-            # print the full DTS requested by the user
-            if msgs[0] is None and prefix is None:
-                self._handle_full_dts(dts)
-                continue
+            if cfg.start_time == 0.0 and cfg.log_format not in [cfg.log_format_elapsed]:
+                cfg.start_time = time.time()
+            else:
+                # cfg.start_time != 0.0 or cfg.log_format == elapsed
+                #          dts
+                elapsed = info[2] - cfg.start_time
+                # approximately once an hour, restart the time period
+                if elapsed >= 3600.0:
+                    # display the time at the moment the log line was saved
+                    self._handle_full_dts(info[2])
 
-            # at this point, mode is self.log_format_elapsed
-
-            elapsed = dts - cfg.start_time
-            # approximately once an hour, restart the time period
-            if elapsed >= 3600.0:
-                # display the time at the moment the log line was saved
-                self._handle_full_dts(dts)
-
-            info = (always_print, verbose, dts, prefix, msgs, user_pfx, color)
             line1 = self.format.build_line(info)
             full_line = self.format.add_color_user_pfx(info, line1)
             self._fp.write(full_line)
@@ -179,7 +178,7 @@ class ModeNormalFacet(ModeBaseFacet):
     #
     # @return none
     def _handle_dots(self):
-        if self._dots == 0:
+        if cfg.dots == 0:
             # save delay and count
             cfg.save_config()
             # print faster
@@ -187,12 +186,12 @@ class ModeNormalFacet(ModeBaseFacet):
             cfg.runner_cfg.max_entries = 1
             cfg.runner_cfg.max_count = 1
 
-        if self._dots >= cfg.max_dots:
+        if cfg.dots >= cfg.max_dots:
             self._fp.write('\n')
-            self._dots = 0
+            cfg.dots = 0
 
         self._fp.write('.')
-        self._dots += 1
+        cfg.dots += 1
 
     # --------------------
     ## print full DTS stamp
