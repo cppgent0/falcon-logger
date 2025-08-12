@@ -3,11 +3,8 @@ import unittest
 
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -20,7 +17,6 @@ class Testtp019NullMode(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -36,8 +32,8 @@ class Testtp019NullMode(unittest.TestCase):
         pth.proto.protocol('tp-019', 'null mode')
 
         pth.proto.step('verify null mode generates no files or UT lines')
-        self._cleanup()
-        log = FalconLogger(self.log_path, mode='null')
+        helper.cleanup()
+        log = FalconLogger(helper.log_path, mode='null')
         log.set_format('elapsed')
         log.set_verbose(True)
 
@@ -107,18 +103,7 @@ class Testtp019NullMode(unittest.TestCase):
         log.term()
 
         # ensure log is empty
-        pth.ver.verify_false(os.path.isfile(self.log_path))
+        pth.ver.verify_false(os.path.isfile(helper.log_path))
 
         # ensure ut_lines contains log lines; no elapsed time or prefix
         pth.ver.verify_equal(0, len(log.ut_lines), reqids=['SRS-012'])
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines

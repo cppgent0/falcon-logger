@@ -1,13 +1,9 @@
-import os
 import unittest
 
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -20,7 +16,6 @@ class TestTp017Verbosity(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -36,8 +31,8 @@ class TestTp017Verbosity(unittest.TestCase):
         pth.proto.protocol('tp-017', 'verbosity')
 
         pth.proto.step('verify all functions with verbosity still work')
-        self._cleanup()
-        log = FalconLogger(self.log_path)
+        helper.cleanup()
+        log = FalconLogger(helper.log_path)
         log.set_format('elapsed')
         log.set_verbose(False)
         i = 0
@@ -90,7 +85,7 @@ class TestTp017Verbosity(unittest.TestCase):
         log.full_dts()
         log.term()
 
-        lines = self._readlog()
+        lines = helper.read_log()
         pth.ver.verify_equal(14, len(lines), reqids=['SRS-008'])
         # no auto DTS line here
         grp = 0
@@ -127,8 +122,8 @@ class TestTp017Verbosity(unittest.TestCase):
     # --------------------
     def test_tp017_1verbosity_ut(self):  # pylint: disable=too-many-statements
         pth.proto.step('verify all functions with verbosity still work in ut mode')
-        self._cleanup()
-        log = FalconLogger(self.log_path, mode='ut')
+        helper.cleanup()
+        log = FalconLogger(helper.log_path, mode='ut')
         log.ut_clear()
         log.set_format('elapsed')
         log.set_verbose(False)
@@ -212,14 +207,3 @@ class TestTp017Verbosity(unittest.TestCase):
         # hex - none expected
 
         # full_dts  none expected
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines

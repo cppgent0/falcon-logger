@@ -1,13 +1,9 @@
-import os
 import unittest
 
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -20,7 +16,6 @@ class TestTp003Prefix(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -37,8 +32,8 @@ class TestTp003Prefix(unittest.TestCase):
 
         pth.proto.step('verify logger functions with prefix only')
         # this section should match those in tp002_elapsed_prefix
-        self._cleanup()
-        log = FalconLogger(self.log_path)
+        helper.cleanup()
+        log = FalconLogger(helper.log_path)
         log.set_format('prefix')
         i = 0
         log.start(f'{i}:', 'start')
@@ -91,7 +86,7 @@ class TestTp003Prefix(unittest.TestCase):
         log.save()  # redundant; only for coverage
         log.term()
 
-        lines = self._readlog()
+        lines = helper.read_log()
         pth.ver.verify_equal(42, len(lines), reqids=['SRS-007'])
         grp = 0
         # no initial DTS
@@ -156,14 +151,3 @@ class TestTp003Prefix(unittest.TestCase):
         grp = 41
         # full_dts  e.g.  DTS  2025/05/11 13:25:47.965
         pth.ver.verify_regex(lines[grp + 0], r'DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines

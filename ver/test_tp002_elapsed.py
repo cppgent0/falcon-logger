@@ -1,13 +1,9 @@
-import os
 import unittest
 
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -20,7 +16,6 @@ class TestTp002Elapsed(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -36,8 +31,8 @@ class TestTp002Elapsed(unittest.TestCase):
         pth.proto.protocol('tp-002', 'elapsed time and prefix in log lines')
 
         pth.proto.step('verify logger functions')
-        self._cleanup()
-        log = FalconLogger(self.log_path)
+        helper.cleanup()
+        log = FalconLogger(helper.log_path)
         log.set_format('elapsed')
         i = 0
         log.start(f'{i}:', 'start')
@@ -95,7 +90,7 @@ class TestTp002Elapsed(unittest.TestCase):
         log.save()  # redundant; only for coverage
         log.term()
 
-        lines = self._readlog()
+        lines = helper.read_log()
         pth.ver.verify_equal(51, len(lines), reqids=['SRS-007'])
         # no auto DTS line here
         grp = 0
@@ -149,18 +144,18 @@ class TestTp002Elapsed(unittest.TestCase):
 
         # excp
         grp = 35
-        pth.ver.verify_delta(0.0, tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP division by zero\n', lines[grp + 0][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP Traceback (most recent call last):\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[grp + 2][10:], r'EXCP   File .*\n', reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP     val = val / 0\n', lines[grp + 3][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP           ~~~~^~~\n', lines[grp + 4][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero\n', lines[grp + 5][10:], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.0, tm_to_float(lines[grp + 5][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 5][:9]), 0.005, reqids=['SRS-007'])
 
         # hex
         grp = 41
-        pth.ver.verify_delta(0.0, tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 3 bytes\n', lines[grp + 0][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 12 13 14\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 18 bytes\n', lines[grp + 2][10:], reqids=['SRS-007'])
@@ -171,29 +166,8 @@ class TestTp002Elapsed(unittest.TestCase):
         pth.ver.verify_equal('         0 0x00: 61 62 63 64\n', lines[grp + 6][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: bytes 5 ints\n', lines[grp + 7][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 48 65 6C 6C 6F\n', lines[grp + 8][10:], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.0, tm_to_float(lines[grp + 8][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 8][:9]), 0.005, reqids=['SRS-007'])
 
         # full_dts   DTS  2025/05/11 13:25:47.965
         grp = 50
         pth.ver.verify_regex(lines[grp + 0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines
-
-
-# --------------------
-def tm_to_float(tm_str):
-    # assume 00:00.000
-    parts = tm_str.split(':')
-    minutes = float(parts[0])
-    seconds = float(parts[1])
-    # print(f'@@@@ "{tm_str}" {minutes * 60 + seconds}')
-    return minutes * 60 + seconds

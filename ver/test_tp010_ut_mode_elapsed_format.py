@@ -3,11 +3,8 @@ import unittest
 
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -20,7 +17,6 @@ class Testtp010UtMode(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -36,8 +32,8 @@ class Testtp010UtMode(unittest.TestCase):
         pth.proto.protocol('tp-010', 'ut mode with elapsed')
 
         pth.proto.step('verify ut mode with elapsed format generates appropriate UT lines')
-        self._cleanup()
-        log = FalconLogger(self.log_path, mode='ut')
+        helper.cleanup()
+        log = FalconLogger(helper.log_path, mode='ut')
         log.set_format('elapsed')
         log.set_verbose(True)
 
@@ -110,7 +106,7 @@ class Testtp010UtMode(unittest.TestCase):
         log.term()
 
         # ensure log is empty
-        pth.ver.verify_false(os.path.isfile(self.log_path))
+        pth.ver.verify_false(os.path.isfile(helper.log_path))
 
         # ensure ut_lines is empty
         pth.ver.verify_equal(50, len(log.ut_lines), reqids=['SRS-014'])
@@ -184,14 +180,3 @@ class Testtp010UtMode(unittest.TestCase):
         pth.ver.verify_equal('WARN warning', log.ut_lines[grp + 2][10:], reqids=['SRS-014'])
         pth.ver.verify_equal('ERR  error', log.ut_lines[grp + 3][10:], reqids=['SRS-014'])
         pth.ver.verify_equal('CRIT critical', log.ut_lines[grp + 4][10:], reqids=['SRS-014'])
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines

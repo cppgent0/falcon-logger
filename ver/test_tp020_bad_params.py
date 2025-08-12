@@ -1,16 +1,12 @@
 import io
-import os
 import unittest
 from unittest import mock
 
 import pytest
 from medver_pytest import pth
 
-from tools import loader
-
-loader.loader_init()
-
-from src.falcon_logger import FalconLogger  # pylint: disable=wrong-import-position # noqa: E402
+from src.falcon_logger import FalconLogger
+from ver.helpers.helper import helper
 
 
 # -------------------
@@ -23,7 +19,6 @@ class TestTp020BadParams(unittest.TestCase):
     # -------------------
     def setUp(self):
         print('')
-        self.log_path = os.path.join('out', 'ver', 'ver.log')
 
     # -------------------
     def tearDown(self):
@@ -48,10 +43,10 @@ class TestTp020BadParams(unittest.TestCase):
     @mock.patch('sys.stdout', new_callable=io.StringIO)
     def _check_max_entries(self, mock_stdout):
         pth.proto.step('verify max_entries must be greater than 0')
-        self._cleanup()
+        helper.cleanup()
 
         with pytest.raises(SystemExit) as excp:
-            log = FalconLogger(self.log_path, max_entries=0)
+            log = FalconLogger(helper.log_path, max_entries=0)
             log.term()  # cleanup if fails to raise excp
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['SRS-005'])
         pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-005'])
@@ -62,10 +57,10 @@ class TestTp020BadParams(unittest.TestCase):
     @mock.patch('sys.stdout', new_callable=io.StringIO)
     def _check_loop_delay(self, mock_stdout):
         pth.proto.step('verify loop_delay must be 0.100 or greater')
-        self._cleanup()
+        helper.cleanup()
 
         with pytest.raises(SystemExit) as excp:
-            log = FalconLogger(self.log_path, loop_delay=0.00099)
+            log = FalconLogger(helper.log_path, loop_delay=0.00099)
             log.term()  # cleanup if fails to raise excp
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['SRS-002'])
         pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-002'])
@@ -76,7 +71,7 @@ class TestTp020BadParams(unittest.TestCase):
     @mock.patch('sys.stdout', new_callable=io.StringIO)
     def _check_set_format(self, mock_stdout):
         pth.proto.step('verify loop_delay must be 0.100 or greater')
-        self._cleanup()
+        helper.cleanup()
 
         with pytest.raises(SystemExit) as excp:
             log = FalconLogger()
@@ -92,7 +87,7 @@ class TestTp020BadParams(unittest.TestCase):
     @mock.patch('sys.stdout', new_callable=io.StringIO)
     def _check_mode(self, mock_stdout):
         pth.proto.step('verify mode')
-        self._cleanup()
+        helper.cleanup()
 
         with pytest.raises(SystemExit) as excp:
             log = FalconLogger(mode='bad_mode')
@@ -108,7 +103,7 @@ class TestTp020BadParams(unittest.TestCase):
     @mock.patch('sys.stdout', new_callable=io.StringIO)
     def _check_max_dots(self, mock_stdout):
         pth.proto.step('verify set_max_dots')
-        self._cleanup()
+        helper.cleanup()
 
         with pytest.raises(SystemExit) as excp:
             log = FalconLogger()
@@ -119,14 +114,3 @@ class TestTp020BadParams(unittest.TestCase):
         pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-010'])
         lines = mock_stdout.getvalue().splitlines()
         pth.ver.verify_equal('BUG abort max_dots must be greater than 0', lines[0], reqids=['SRS-010'])
-
-    # --------------------
-    def _cleanup(self):
-        if os.path.isfile(self.log_path):
-            os.remove(self.log_path)
-
-    # --------------------
-    def _readlog(self):
-        with open(self.log_path, 'r', encoding='utf-8') as fp:
-            lines = fp.readlines()
-        return lines
