@@ -1,7 +1,10 @@
+import io
 import os
 import time
 import unittest
+from unittest import mock
 
+import pytest
 from medver_pytest import pth
 
 from tools import loader
@@ -39,6 +42,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.proto.step('verify empty file is created')
         self._cleanup()
         log = FalconLogger(self.log_path)
+        print(f'FalconLogger version: {log.version}')
         log.set_format('elapsed')
         log.term()
 
@@ -75,14 +79,7 @@ class TestTp001Basic(unittest.TestCase):
         pth.ver.verify_equal('00:00.000 DBG  line2\n', lines2[1], reqids=['SRS-001'])
         log.term()
 
-        pth.proto.step('verify line is held for max 1 second in queue')
-        self._cleanup()
-        try:
-            log = FalconLogger(self.log_path, loop_delay=0.00099)
-            pth.ver.verify_equal('failed to raise excp', '', reqids=['SRS-002'])
-            log.term()
-        except Exception as excp:  # pylint: disable=broad-exception-caught
-            pth.ver.verify_equal('loop_delay must be >= 0.001 seconds', str(excp), reqids=['SRS-002'])
+        self._check_loop_delay()  # pylint: disable=no-value-for-parameter
 
         pth.proto.step('verify multiple term() are okay')
         self._cleanup()
@@ -104,6 +101,21 @@ class TestTp001Basic(unittest.TestCase):
         log.term()
         lines4 = self._readlog()
         pth.ver.verify_equal(0, len(lines4), reqids=['SRS-001'])
+
+    # --------------------
+    @mock.patch('sys.stdout', new_callable=io.StringIO)
+    def _check_loop_delay(self, mock_stdout):
+        pth.proto.step('verify line is held for max 1 second in queue')
+        self._cleanup()
+
+        with pytest.raises(SystemExit) as excp:
+            log = FalconLogger(self.log_path, loop_delay=0.00099)
+            log.term()  # cleanup if fails to raise excp
+
+        pth.ver.verify_equal(SystemExit, excp.type, reqids=['SRS-002'])
+        pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-002'])
+        lines = mock_stdout.getvalue().splitlines()
+        pth.ver.verify_equal('BUG abort loop_delay must be >= 0.001 seconds', lines[0], reqids=['SRS-002'])
 
     # --------------------
     def _cleanup(self):

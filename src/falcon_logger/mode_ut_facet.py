@@ -1,5 +1,3 @@
-import sys
-
 from .cfg import cfg
 from .mode_base_facet import ModeBaseFacet
 

@@ -89,6 +89,21 @@ class TestTp018Dot(unittest.TestCase):
         # faster than 100uS
         pth.ver.verify_lt(elapsed, 0.000200, reqids=['SRS-007'])
 
+        log = FalconLogger(mode='ut')
+        log.set_format('none')
+        log.set_max_dots(3)
+        log.start('start')
+        log.dot()
+        log.dot()
+        log.dot()
+        log.dot()
+        log.start('end')
+
+        log.save()  # redundant; only for coverage
+        log.term()
+
+        pth.ver.verify_equal(4, len(log.ut_lines), reqids=['SRS-007'])
+
     # --------------------
     def _cleanup(self):
         if os.path.isfile(self.log_path):

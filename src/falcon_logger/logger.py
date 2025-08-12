@@ -4,6 +4,7 @@ import time
 import traceback
 
 from .cfg import cfg
+from .constants_version import ConstantsVersion
 
 
 # --------------------
@@ -73,34 +74,9 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         self.set_loop_delay(loop_delay)
         cfg.save_config()
 
-    # --------------------
-    ## get access to ut_lines
     @property
-    def ut_lines(self):
-        return self._mode_facet.ut_lines
-
-    # --------------------
-    ## backwards compatibility; clears ut_lines
-    #
-    # @return None
-    def ut_clear(self):
-        self._mode_facet.ut_clear()
-
-    # --------------------
-    ## for UT only; set the start_time to the given value
-    #
-    # @param new_time  the time to set start_time to
-    # @return None
-    def ut_start_time(self, new_time):
-        cfg.start_time = new_time
-
-    # --------------------
-    ## for UT only; move the start_time by the given delta
-    #
-    # @param delta  the time to adjust the start_time to
-    # @return None
-    def ut_adjust_time(self, delta):
-        cfg.start_time += delta
+    def version(self):
+        return ConstantsVersion.version
 
     ## set verbosity
     #
@@ -476,3 +452,26 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
                 lineno += 1
             if done:
                 break
+
+    # === ut related
+
+    # --------------------
+    ## get access to ut_lines
+    @property
+    def ut_lines(self):
+        return self._mode_facet.ut_lines
+
+    # --------------------
+    ## backwards compatibility; clears ut_lines
+    #
+    # @return None
+    def ut_clear(self):
+        self._mode_facet.ut_clear()
+
+    # --------------------
+    ## for UT only; move the start_time by the given delta
+    #
+    # @param delta  the time to adjust the start_time to
+    # @return None
+    def ut_adjust_time(self, delta):
+        cfg.start_time += delta

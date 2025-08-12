@@ -50,5 +50,5 @@ class ModeBaseFacet:
     # --------------------
     ## prevents lint/IDE warnings; ignored in all modes except UT
     # @return none
-    def ut_clear(self):
+    def ut_clear(self):  # pragma: no cover
         pass

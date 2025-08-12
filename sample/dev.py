@@ -32,7 +32,7 @@ def run(log):
     log.dbg('ja', 'red, has user_pfx', pfx='@@@@', color='green')
     log.save()
 
-    print(f'== verbose tests: ====')
+    print('== verbose tests: ====')
     sys.stdout.flush()
     log.set_verbose(False)
     log.dbg('ja', '>>>>>SHOULD NOT PRINT<<<<<', pfx='@@@@', color='green')
