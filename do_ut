@@ -37,7 +37,5 @@ cmn_gen_setup_cfg
 
 run_ut "$@"
 
-cmn_version_info
-
 cmn_log_overall "$tag"
 exit "${OVERALLRC}"

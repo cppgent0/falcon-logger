@@ -53,6 +53,7 @@ build
 
 # local environment
 /venv/
+/tools/version_info.json
 /tools/set_cfg.sh
 # generated file
 Findcpip.cmake

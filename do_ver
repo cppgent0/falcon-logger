@@ -46,7 +46,5 @@ run_verification "$@"
 run_report
 cmn_coverage_run
 
-cmn_version_info
-
 cmn_log_overall "$tag"
 exit "${OVERALLRC}"

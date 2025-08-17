@@ -3,7 +3,7 @@
 #  * branch     : the current branch to use
 #  * branch_file: used to override the value in branch
 # Note: assumes the named branch exists (not checked)
-branch="v1.0.6"
+branch="v1.0.7"
 branch_file='zsubm_branch'
 if [ -f "${branch_file}" ]; then
   # shellcheck disable=SC1090
