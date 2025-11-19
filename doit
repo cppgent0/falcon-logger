@@ -6,6 +6,7 @@ source tools/xplat_utils/set_common.sh
 # --------------------
 # run it
 function run_it() {
+  # repo ok:
   if [ "$1" == "immediate" ]; then
     $pyexe sample/immediate_mode.py | cmn_tee
   elif [ "$1" == "normal" ]; then

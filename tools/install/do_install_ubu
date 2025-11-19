@@ -5,25 +5,27 @@ if [ "$1" = "full" ]; then
   echo "---> ${tag}: Full mode ..."
   tools/xplat_utils/install/do_install_full_ubu_py
   # no additional components needed
+elif [ "$1" = "full2" ]; then
+  echo "---> ${tag}: Full2 mode ..."
 else
   echo "---> ${tag}: Fast mode ..."
 fi
 
-if [ ! -f tools/set_env.sh ]; then
-  cp tools/xplat_utils/set_env_template.sh tools/set_env.sh
-fi
-
+# set up python
 pyexe=""
 pybin=""
+tools/xplat_utils/install/do_init_set_env "$tag"
 source tools/set_env.sh
 
-echo "---> ${tag}: deleting current venv ..."
-rm -rf venv
+# set up virtualenv
+tools/xplat_utils/install/do_venv_clean "$tag" "$1"
 $pyexe -m venv ./venv
 source "${pybin}/activate"
 
+# update pips
 tools/xplat_utils/install/do_pip_install python_module || exit 1
 
+# check for anything out of date
 source tools/xplat_utils/set_common.sh
 export tag="do_install"
 cmn_setup_outdir

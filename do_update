@@ -9,7 +9,6 @@ cmn_activate_env
 
 # update the local modules
 # $pyexe -m pip install --config-settings editable_mode=compat ~/projects/web/medver/medver-pytest
-# repo ok:
 # $pyexe -m pip install --config-settings editable_mode=compat ~/projects/web/py-mods/falcon-logger
 # TODO add here as necessary
 
