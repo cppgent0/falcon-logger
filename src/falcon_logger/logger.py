@@ -22,6 +22,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     #                      "ut" or "mock": for UT purposes, saves lines in ut_lines array
     #                      "null": do no logging; see verbosity for an alternative
     def __init__(self, path=None, max_entries=10, loop_delay=0.250, mode=None):
+        self._init_win()
+
         ## holds reference to the current mode
         self._mode_facet = None
 
@@ -63,6 +65,17 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         # try ensure at least one save() and thread cleanup is done
         ## term(), see below
         atexit.register(self.term)
+
+    # --------------------
+    ## windows/msys2 uses cp1252 encoding, convert to utf-8
+    # @return None
+    def _init_win(self):
+        import sys
+        if sys.platform != 'win32':  # pragma: no cover
+            return
+        import io
+        # Force stdout to use utf-8 and handle unencodable characters by replacing them with '?'
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
     # --------------------
     ## initialize the configuration variables for the loop in elapsed mode
