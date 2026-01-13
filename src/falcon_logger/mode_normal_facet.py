@@ -72,6 +72,7 @@ class ModeNormalFacet(ModeBaseFacet):
             return
 
         sys.stdout.flush()
+        sys.stdout.buffer.flush()
         count = self._queue.qsize()
         while count > 0:
             # in some closing/race conditions, the file may be closed in the middle of a loop

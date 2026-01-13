@@ -15,6 +15,7 @@ class ModeImmediateFacet(ModeBaseFacet):
     # @return None
     def save(self):
         sys.stdout.flush()
+        sys.stdout.buffer.flush()
 
     # --------------------
     ## callback function to log a line in immediate mode
@@ -44,6 +45,7 @@ class ModeImmediateFacet(ModeBaseFacet):
             self._reset_dots()
             print(full_line)
         sys.stdout.flush()
+        sys.stdout.buffer.flush()
 
     # --------------------
     ## If past max_dots, print a newline. Then print a dot (may have color codes).
@@ -54,10 +56,12 @@ class ModeImmediateFacet(ModeBaseFacet):
         if cfg.dots >= cfg.max_dots:
             print('')
             sys.stdout.flush()
+            sys.stdout.buffer.flush()
             cfg.dots = 0
 
         print(line, end='')
         sys.stdout.flush()
+        sys.stdout.buffer.flush()
         cfg.dots += 1
 
     # --------------------
@@ -68,4 +72,5 @@ class ModeImmediateFacet(ModeBaseFacet):
         if cfg.dots != 0:
             print('')
             sys.stdout.flush()
+            sys.stdout.buffer.flush()
             cfg.dots = 0

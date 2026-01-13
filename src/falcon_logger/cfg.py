@@ -73,6 +73,7 @@ class Cfg:
         print(f'BUG abort {msg}')
         import sys
         sys.stdout.flush()
+        sys.stdout.buffer.flush()
         sys.exit(1)
 
 
