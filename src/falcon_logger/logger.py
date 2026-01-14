@@ -70,12 +70,14 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     ## windows/msys2 uses cp1252 encoding, convert to utf-8
     # @return None
     def _init_win(self):
-        import sys
-        if sys.platform != 'win32':  # pragma: no cover
-            return
-        import io
+        pass
+        # TODO del; causes excps in UTs
+        # import sys
+        # if sys.platform != 'win32':  # pragma: no cover
+        #     return
+        # import io
         # Force stdout to use utf-8 and handle unencodable characters by replacing them with '?'
-        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+        # sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
     # --------------------
     ## initialize the configuration variables for the loop in elapsed mode

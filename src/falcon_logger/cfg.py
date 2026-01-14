@@ -1,4 +1,5 @@
 import copy
+import sys
 from dataclasses import dataclass
 
 
@@ -72,9 +73,16 @@ class Cfg:
     def abort(self, msg):
         print(f'BUG abort {msg}')
         import sys
-        sys.stdout.flush()
-        sys.stdout.buffer.flush()
+        self.flush_all()
         sys.exit(1)
+
+    # --------------------
+    def flush_all(self):
+        try:
+            sys.stdout.flush()
+        except ValueError:
+            # defensive only
+            pass
 
 
 cfg = Cfg()

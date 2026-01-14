@@ -71,8 +71,7 @@ class ModeNormalFacet(ModeBaseFacet):
             self._finished = True
             return
 
-        sys.stdout.flush()
-        sys.stdout.buffer.flush()
+        cfg.flush_all()
         count = self._queue.qsize()
         while count > 0:
             # in some closing/race conditions, the file may be closed in the middle of a loop
@@ -132,6 +131,7 @@ class ModeNormalFacet(ModeBaseFacet):
                 self._fp.flush()
         except BrokenPipeError:  # pragma: no cover
             # coverage: rare case: if stdout/file is closed this will throw an exception
+            self._fp = None
             pass
 
     # --------------------
