@@ -132,7 +132,6 @@ class ModeNormalFacet(ModeBaseFacet):
         except BrokenPipeError:  # pragma: no cover
             # coverage: rare case: if stdout/file is closed this will throw an exception
             self._fp = None
-            pass
 
     # --------------------
     ## initialize and start the thread

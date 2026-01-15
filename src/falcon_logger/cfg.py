@@ -72,7 +72,6 @@ class Cfg:
     # @return does not return, exits the script
     def abort(self, msg):
         print(f'BUG abort {msg}')
-        import sys
         self.flush_all()
         sys.exit(1)
 
