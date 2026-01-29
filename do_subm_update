@@ -2,18 +2,11 @@
 # branch to use in xplat_utils;
 #  * branch     : the current branch to use
 #  * branch_file: used to override the value in branch
+#  * git_xplat  : https path to xplat_utils git repo
 # Note: assumes the named branch exists (not checked)
 branch="v1.0.7"
 branch_file='zsubm_branch'
-if [ -f "${branch_file}" ]; then
-  # shellcheck disable=SC1090
-  source "${branch_file}"
-  printf "%-4s %s\n" "WARN" "using branch=${branch} (see file ${branch_file})"
-else
-  printf "%-4s %s\n" "OK" "using branch=${branch}"
-fi
-
-# at this point: branch is set to the branch to use
+git_xplat="https://arrizza@bitbucket.org/arrizza-public/xplat-utils.git"
 
 # -------------------
 # indicates the start of a command
@@ -34,6 +27,17 @@ function log_check {
   fi
 }
 
+printf "%-4s %s\n" "===="  "project repo: $(git config --get remote.origin.url)"
+if [ -f "${branch_file}" ]; then
+  # shellcheck disable=SC1090
+  source "${branch_file}"
+  printf "%-4s %s\n" "WARN" "using branch=${branch} (see file ${branch_file})"
+else
+  printf "%-4s %s\n" "  " "using branch=${branch}"
+fi
+
+# at this point: $branch is set to the branch to use
+
 # typically do "full" only once:
 #   * any changes in tools/xplat_utils will be lost
 #   * any untracked files will be lost
@@ -53,7 +57,7 @@ elif [ -n "$1" ]; then
 fi
 
 if [ "${full_mode}" = "full" ]; then
-  printf "%-4s %s\n" "====" "doing a 'full' install"
+  printf "%-4s %s\n" "----" "doing a 'full' install"
 
   log_start "rm prev"
   # remove the directory if it exists
@@ -63,7 +67,7 @@ if [ "${full_mode}" = "full" ]; then
   log_check
 
   log_start "clone"
-  git submodule add --force git@bitbucket.org:arrizza-public/xplat-utils.git tools/xplat_utils | sed -e 's/^/  -- /'
+  git submodule add --force "$git_xplat" tools/xplat_utils | sed -e 's/^/  -- /'
   log_check
 
   log_start "init"
@@ -71,29 +75,48 @@ if [ "${full_mode}" = "full" ]; then
   log_check
 fi
 
+# at this point: tools/xplat exists
+
 # update the submodule:
 #   * to the given branch
 #   * to the latest remote URL and other info for that repo
 #   * to the latest commit in that branch
 # show the current status and the current remote URL
-printf "%-4s %s\n" "====" "updating the xplat_utils submodule"
+pushd tools/xplat_utils > /dev/null || exit 1
 
-log_start "sync"
-git submodule sync --recursive | sed -e 's/^/  -- /'
+printf "%-4s %s\n" "  --" "checking the branch"
+git checkout "${branch}"  | sed -e 's/^/  -- /'
 log_check
 
-log_start "checkout"
-git submodule foreach "git checkout ${branch}" | sed -e 's/^/  -- /'
-log_check
+curr_branch="$(git branch --show-current)"
+# printf "%-4s %s\n" "  --" "curr branch: ${curr_branch}"
+if [[ "$curr_branch" != "$branch" ]]; then
+  printf "%-4s %s\n" "ERR" "branches do not match, exiting"
+  exit 1
+fi
 
-log_start "pull"
-git submodule foreach 'git pull' | sed -e 's/^/  -- /'
-log_check
+# at this point: tools/xplat exists and is on the correct branch
+printf "%-4s %s\n" "  --" "checking xplat_utils submodule"
+git fetch -q
+LOCAL=$(git rev-parse @ )
+REMOTE=$(git rev-parse @{u} )
+# BASE=$(git merge-base @ @{u})
+if [[ "$LOCAL" = "$REMOTE" ]]; then
+  if [ "$(git status --no-verbose --porcelain)" ]; then
+     printf "%-4s %s\n" "WARN" "there are local changes"
+  else
+     printf "%-4s %s\n" "OK" "up to date"
+  fi
+elif [[ "$LOCAL" = "$(git merge-base @ @{u})" ]]; then
+   log_start "git pull"
+   git pull  | sed -e 's/^/  -- /'
+   log_check
 
-log_start "status"
-git submodule foreach 'git status' | sed -e 's/^/  -- /'
-log_check
+   log_start "sync"
+   git submodule sync --recursive | sed -e 's/^/  -- /'
+   log_check
+else
+   printf "%-4s %s\n" "WARN" "need to push local changes"
+fi
 
-# confirm it is the correct remote URL
-printf "%-4s %s\n" "----" "branch=${branch}"
-git config --get remote.origin.url | sed -e 's/^/---- /'
+popd > /dev/null || exit 1
