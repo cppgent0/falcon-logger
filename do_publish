@@ -4,8 +4,9 @@ pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
+# shellcheck disable=2329
 function do_setup() {
-  $pyexe tools/xplat_utils/do_publish_setup.py -q sdist | cmn_tee
+  "$pyexe" tools/xplat_utils/do_publish_setup.py -q sdist | cmn_tee
   cmn_check_rc 'run setup'
 
   # check it
@@ -21,7 +22,7 @@ function do_setup() {
 # ---- Main
 tag="do_publish"
 
-cmn_main_setup
+cmn_main_setup "$tag"
 cmn_run_setup
 cmn_gen_setup_cfg
 cmn_clean_publish
@@ -32,4 +33,4 @@ if [ "$OVERALLRC" = 0 ] || [ "$1" = "allow" ]; then
 fi
 
 cmn_log_overall "$tag"
-exit "${OVERALLRC}"
+exit "$OVERALLRC"

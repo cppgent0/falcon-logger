@@ -27,10 +27,10 @@ function log_check {
   fi
 }
 
-printf "%-4s %s\n" "===="  "project repo: $(git config --get remote.origin.url)"
-if [ -f "${branch_file}" ]; then
+printf "%-4s %s\n" "====" "project repo: $(git config --get remote.origin.url)"
+if [ -f "$branch_file" ]; then
   # shellcheck disable=SC1090
-  source "${branch_file}"
+  source "$branch_file"
   printf "%-4s %s\n" "WARN" "using branch=${branch} (see file ${branch_file})"
 else
   printf "%-4s %s\n" "  " "using branch=${branch}"
@@ -51,12 +51,12 @@ elif [ ! -f "tools/xplat_utils/.gitignore" ]; then
 elif [ "$1" = "full" ]; then
   printf "%-4s %-8s\n" "OK" "'full' specified on CLI"
   full_mode="full"
-elif [ -n "$1" ]; then
+elif [ "$1" != "" ]; then
   printf "%-4s %-8s\n" "ERR" "unknown CLI arg: $1"
   exit 1
 fi
 
-if [ "${full_mode}" = "full" ]; then
+if [ "$full_mode" = "full" ]; then
   printf "%-4s %s\n" "----" "doing a 'full' install"
 
   log_start "rm prev"
@@ -75,17 +75,17 @@ if [ "${full_mode}" = "full" ]; then
   log_check
 fi
 
-# at this point: tools/xplat exists
+# at this point: tools/xplat exists, it may be fully updated
 
 # update the submodule:
 #   * to the given branch
 #   * to the latest remote URL and other info for that repo
 #   * to the latest commit in that branch
 # show the current status and the current remote URL
-pushd tools/xplat_utils > /dev/null || exit 1
+pushd tools/xplat_utils >/dev/null || exit 1
 
 printf "%-4s %s\n" "  --" "checking the branch"
-git checkout "${branch}"  | sed -e 's/^/  -- /'
+git checkout "$branch" | sed -e 's/^/  -- /'
 log_check
 
 curr_branch="$(git branch --show-current)"
@@ -98,25 +98,24 @@ fi
 # at this point: tools/xplat exists and is on the correct branch
 printf "%-4s %s\n" "  --" "checking xplat_utils submodule"
 git fetch -q
-LOCAL=$(git rev-parse @ )
-REMOTE=$(git rev-parse @{u} )
-# BASE=$(git merge-base @ @{u})
+LOCAL=$(git rev-parse HEAD)
+REMOTE=$(git rev-parse "@{upstream}")
 if [[ "$LOCAL" = "$REMOTE" ]]; then
   if [ "$(git status --no-verbose --porcelain)" ]; then
-     printf "%-4s %s\n" "WARN" "there are local changes"
+    printf "%-4s %s\n" "WARN" "there are local changes"
   else
-     printf "%-4s %s\n" "OK" "up to date"
+    printf "%-4s %s\n" "OK" "up to date"
   fi
-elif [[ "$LOCAL" = "$(git merge-base @ @{u})" ]]; then
-   log_start "git pull"
-   git pull  | sed -e 's/^/  -- /'
-   log_check
+elif [[ "$LOCAL" = "$(git merge-base HEAD "@{upstream}")" ]]; then
+  log_start "git pull"
+  git pull | sed -e 's/^/  -- /'
+  log_check
 
-   log_start "sync"
-   git submodule sync --recursive | sed -e 's/^/  -- /'
-   log_check
+  log_start "sync"
+  git submodule sync --recursive | sed -e 's/^/  -- /'
+  log_check
 else
-   printf "%-4s %s\n" "WARN" "need to push local changes"
+  printf "%-4s %s\n" "WARN" "need to push local changes"
 fi
 
-popd > /dev/null || exit 1
+popd >/dev/null || exit 1

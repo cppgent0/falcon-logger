@@ -61,9 +61,7 @@ class TestTp017Verbosity(unittest.TestCase):
         log.check_all(False, 'check_all false title', lines)
 
         # json
-        info = {
-            'key1': ['val1']
-        }
+        info = {'key1': ['val1']}
         log.json(info, f'{i}:', 'json', 'list')
 
         # excp
@@ -77,7 +75,7 @@ class TestTp017Verbosity(unittest.TestCase):
         # hex
         val = '\x12\x13\x14'
         log.hex(val, f'{i}:', 'hex 3 bytes')
-        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12'
+        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12'
         log.hex(val, f'{i}:', 'hex 18 bytes')
         val = 'abcd'
         log.hex(val, f'{i}:', 'str 4 chars')
@@ -153,9 +151,7 @@ class TestTp017Verbosity(unittest.TestCase):
         log.check_all(False, 'check_all false title', lines)
 
         # json
-        info = {
-            'key1': ['val1']
-        }
+        info = {'key1': ['val1']}
         log.json(info, 'json', 'list')
 
         # excp
@@ -168,7 +164,7 @@ class TestTp017Verbosity(unittest.TestCase):
         # hex
         val = '\x12\x13\x14'
         log.hex(val, 'hex 3 bytes')
-        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12'
+        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12'
         log.hex(val, 'hex 18 bytes')
         val = 'abcd'
         log.hex(val, 'str 4 chars')
@@ -196,13 +192,11 @@ class TestTp017Verbosity(unittest.TestCase):
         # excp
         grp = 6
         pth.ver.verify_equal('EXCP division by zero', log.ut_lines[grp + 0][10:], reqids=['SRS-009'])
-        pth.ver.verify_equal('EXCP Traceback (most recent call last):', log.ut_lines[grp + 1][10:],
-                             reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP Traceback (most recent call last):', log.ut_lines[grp + 1][10:], reqids=['SRS-009'])
         pth.ver.verify_regex(log.ut_lines[grp + 2][10:], r'EXCP   File .*', reqids=['SRS-009'])
         pth.ver.verify_equal('EXCP     val = val / 0', log.ut_lines[grp + 3][10:], reqids=['SRS-009'])
         pth.ver.verify_equal('EXCP           ~~~~^~~', log.ut_lines[grp + 4][10:], reqids=['SRS-009'])
-        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5][10:],
-                             reqids=['SRS-009'])
+        pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero', log.ut_lines[grp + 5][10:], reqids=['SRS-009'])
 
         # hex - none expected
 

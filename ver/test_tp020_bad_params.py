@@ -80,8 +80,7 @@ class TestTp020BadParams(unittest.TestCase):
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['SRS-002'])
         pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-002'])
         lines = mock_stdout.getvalue().splitlines()
-        pth.ver.verify_equal('BUG abort Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', lines[0],
-                             reqids=['SRS-002'])
+        pth.ver.verify_equal('BUG abort Unknown format: "bad_format", choose "elapsed", "prefix" or "none"', lines[0], reqids=['SRS-002'])
 
     # --------------------
     @mock.patch('sys.stdout', new_callable=io.StringIO)
@@ -96,8 +95,9 @@ class TestTp020BadParams(unittest.TestCase):
         pth.ver.verify_equal(SystemExit, excp.type, reqids=['SRS-011'])
         pth.ver.verify_equal(1, excp.value.code, reqids=['SRS-011'])
         lines = mock_stdout.getvalue().splitlines()
-        pth.ver.verify_equal('BUG abort Unknown mode: "bad_mode", choose "normal", "immediate", "ut", "mock" or "null"',
-                             lines[0], reqids=['SRS-011'])
+        pth.ver.verify_equal(
+            'BUG abort Unknown mode: "bad_mode", choose "normal", "immediate", "ut", "mock" or "null"', lines[0], reqids=['SRS-011']
+        )
 
     # --------------------
     @mock.patch('sys.stdout', new_callable=io.StringIO)

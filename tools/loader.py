@@ -1,7 +1,7 @@
 # -------------------
 def loader_init():
-    import os
     import inspect
+    import os
 
     # get caller's name
     caller = 'unknown'

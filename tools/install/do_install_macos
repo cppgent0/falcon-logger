@@ -15,17 +15,20 @@ fi
 pyexe=""
 pybin=""
 tools/xplat_utils/install/do_init_set_env "$tag"
+# shellcheck disable=SC1091
 source tools/set_env.sh
 
 # set up virtualenv
 tools/xplat_utils/install/do_venv_clean "$tag" "$1"
 $pyexe -m venv ./venv
+# shellcheck disable=SC1091
 source "${pybin}/activate"
 
 # update pips
 tools/xplat_utils/install/do_pip_install python_module || exit 1
 
 # check for anything out of date
+# shellcheck disable=SC1091
 source tools/xplat_utils/set_common.sh
 export tag="do_install"
 cmn_setup_outdir

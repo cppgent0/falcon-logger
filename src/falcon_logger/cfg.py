@@ -76,6 +76,8 @@ class Cfg:
         sys.exit(1)
 
     # --------------------
+    ## flush stdout
+    # @return None
     def flush_all(self):
         try:
             sys.stdout.flush()

@@ -5,16 +5,17 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run it
+# shellcheck disable=2329
 function run_it() {
   # repo ok:
   if [ "$1" == "immediate" ]; then
-    $pyexe sample/immediate_mode.py | cmn_tee
+    "$pyexe" sample/immediate_mode.py | cmn_tee
   elif [ "$1" == "normal" ]; then
-    $pyexe sample/normal_mode.py | cmn_tee
+    "$pyexe" sample/normal_mode.py | cmn_tee
   elif [ "$1" == "dev" ]; then
-    $pyexe sample/dev.py | cmn_tee
+    "$pyexe" sample/dev.py | cmn_tee
   else
-    $pyexe sample/main.py "$@" | cmn_tee
+    "$pyexe" sample/main.py "$@" | cmn_tee
   fi
   cmn_check_rc 'run_it'
 }
@@ -33,4 +34,4 @@ run_it "$@"
 cmn_version_info
 
 cmn_log_overall "$tag"
-exit "${OVERALLRC}"
+exit "$OVERALLRC"

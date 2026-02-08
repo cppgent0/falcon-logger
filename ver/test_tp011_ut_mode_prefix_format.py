@@ -63,9 +63,7 @@ class Testtp011UtMode(unittest.TestCase):
         log.check_all(False, 'check_all false title', lines)
 
         # json
-        info = {
-            'key1': ['val1']
-        }
+        info = {'key1': ['val1']}
         log.json(info, 'json', 'list')
 
         # excp
@@ -78,7 +76,7 @@ class Testtp011UtMode(unittest.TestCase):
         # hex
         val = '\x12\x13\x14'
         log.hex(val, 'hex 3 bytes')
-        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12'
+        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12'
         log.hex(val, 'hex 18 bytes')
         val = 'abcd'
         log.hex(val, 'str 4 chars')
@@ -162,8 +160,9 @@ class Testtp011UtMode(unittest.TestCase):
         pth.ver.verify_equal('     hex 3 bytes', log.ut_lines[grp + 0], reqids=['SRS-013'])
         pth.ver.verify_equal('         0 0x00: 12 13 14', log.ut_lines[grp + 1], reqids=['SRS-013'])
         pth.ver.verify_equal('     hex 18 bytes', log.ut_lines[grp + 2], reqids=['SRS-013'])
-        pth.ver.verify_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10',
-                             log.ut_lines[grp + 3], reqids=['SRS-013'])
+        pth.ver.verify_equal(
+            '         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10', log.ut_lines[grp + 3], reqids=['SRS-013']
+        )
         pth.ver.verify_equal('        16 0x10: 11 12', log.ut_lines[grp + 4], reqids=['SRS-013'])
         pth.ver.verify_equal('     str 4 chars', log.ut_lines[grp + 5], reqids=['SRS-013'])
         pth.ver.verify_equal('         0 0x00: 61 62 63 64', log.ut_lines[grp + 6], reqids=['SRS-013'])

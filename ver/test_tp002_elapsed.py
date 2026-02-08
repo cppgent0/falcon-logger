@@ -60,9 +60,7 @@ class TestTp002Elapsed(unittest.TestCase):
         log.check_all(False, 'check_all false title', lines)
 
         # json
-        info = {
-            'key1': ['val1']
-        }
+        info = {'key1': ['val1']}
         log.json(info, f'{i}:', 'json', 'list')
 
         info = '{ "key2": ["val2"] }'
@@ -78,7 +76,7 @@ class TestTp002Elapsed(unittest.TestCase):
         # hex
         val = '\x12\x13\x14'
         log.hex(val, f'{i}:', 'hex 3 bytes')
-        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12'
+        val = '\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12'
         log.hex(val, f'{i}:', 'hex 18 bytes')
         val = 'abcd'
         log.hex(val, f'{i}:', 'str 4 chars')
@@ -95,8 +93,7 @@ class TestTp002Elapsed(unittest.TestCase):
         # no auto DTS line here
         grp = 0
         # e.g.                                           DTS  2025/05/11 13:25:47.965
-        pth.ver.verify_regex(lines[grp + 0], r'          DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d',
-                             reqids=['SRS-007'])
+        pth.ver.verify_regex(lines[grp + 0], r'          DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d', reqids=['SRS-007'])
         pth.ver.verify_equal('==== 0: start\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: line\n', lines[grp + 2][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('---> 0: highlight\n', lines[grp + 3][10:], reqids=['SRS-007'])
@@ -159,8 +156,9 @@ class TestTp002Elapsed(unittest.TestCase):
         pth.ver.verify_equal('     0: hex 3 bytes\n', lines[grp + 0][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 12 13 14\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 18 bytes\n', lines[grp + 2][10:], reqids=['SRS-007'])
-        pth.ver.verify_equal('         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n',
-                             lines[grp + 3][10:], reqids=['SRS-007'])
+        pth.ver.verify_equal(
+            '         0 0x00: 01 02 03 04 05 06 07 08   09 0A 0B 0C 0D 0E 0F 10\n', lines[grp + 3][10:], reqids=['SRS-007']
+        )
         pth.ver.verify_equal('        16 0x10: 11 12\n', lines[grp + 4][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: str 4 chars\n', lines[grp + 5][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 61 62 63 64\n', lines[grp + 6][10:], reqids=['SRS-007'])

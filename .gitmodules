@@ -1,4 +1,3 @@
 [submodule "tools/xplat_utils"]
 	path = tools/xplat_utils
 	url = https://arrizza@bitbucket.org/arrizza-public/xplat-utils.git
-

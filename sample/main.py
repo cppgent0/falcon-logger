@@ -5,8 +5,9 @@ import time
 
 from normal_logger import NormalLogger
 from rsyslog_logger import RsyslogLogger
-from src.falcon_logger import FalconLogger
 from stdout_logger import StdoutLogger
+
+from src.falcon_logger import FalconLogger
 
 
 # -------------------
@@ -117,9 +118,7 @@ class App:
             self._log.check_all(True, 'check_all true title', lines)
             self._log.check_all(False, 'check_all false title', lines)
 
-            info = {
-                'key1': ['val1']
-            }
+            info = {'key1': ['val1']}
             self._log.json(info, f'{i}:', 'json', 'list')
 
             val = '\x12\x13\x14'

@@ -59,7 +59,7 @@ class FormatBaseFacet:
         cfg.start_time = dts
 
         cfg.save_config()
-        dts_str = time.strftime("%Y/%m/%d", time.localtime(cfg.start_time))
+        dts_str = time.strftime('%Y/%m/%d', time.localtime(cfg.start_time))
         t_str = datetime.fromtimestamp(cfg.start_time).strftime('%H:%M:%S.%f')[:12]
         full_dts = f'{"DTS": <4} {dts_str} {t_str}'
         if cfg.log_format == cfg.log_format_elapsed:

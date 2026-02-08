@@ -1,83 +1,83 @@
 {
-    // === basic related
-    "SRS-001": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "A log line shall be held in the queue at most for 1 second"
-    },
-    "SRS-002": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The loop_delay shall be 0.001s or greater"
-    },
-    "SRS-004": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "if term() is called, every line remaining in the queue (if any) shall be printed to the file"
-    },
-    "SRS-005": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The max_entries argument shall be greater than 0"
-    },
-    "SRS-006": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The basic python logger functions shall be available"
-    },
-    "SRS-007": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The logger functions shall be available"
-    },
-    "SRS-008": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The functions shall be able to have multiple arguments which are concatenated"
-    },
-    "SRS-009": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The logger shall be able to set verbosity"
-    },
-    "SRS-010": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The max_dots argument shall be greater than 0"
-    },
-    "SRS-011": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The mode argument shall allow a 'normal', 'ut', 'mock' or 'null' mode"
-    },
-    "SRS-012": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The mode argument shall allow a 'null' mode"
-    },
-    "SRS-013": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The ut mode with format 'prefix' shall display prefixes in ut lines"
-    },
-    "SRS-014": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The ut mode with format 'elapsed' shall display prefixes and elapsed time in ut lines"
-    },
-    "SRS-015": {
-        "tester": "auto",
-        "group": "basic",
-        "desc": "The ut mode with format 'none' shall not display prefixes or elapsed time in ut lines"
-    },
-    "SRS-016": {
-        "tester": "auto",
-        "group": "immediate",
-        "desc": "The immediate mode shall have the ability to display text in various colors"
-    },
-    "SRS-017": {
-        "tester": "auto",
-        "group": "immediate",
-        "desc": "The immediate mode shall have the ability to display a user defined prefix"
-    }
+  // === basic related
+  "SRS-001": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "A log line shall be held in the queue at most for 1 second"
+  },
+  "SRS-002": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The loop_delay shall be 0.001s or greater"
+  },
+  "SRS-004": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "if term() is called, every line remaining in the queue (if any) shall be printed to the file"
+  },
+  "SRS-005": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The max_entries argument shall be greater than 0"
+  },
+  "SRS-006": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The basic python logger functions shall be available"
+  },
+  "SRS-007": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The logger functions shall be available"
+  },
+  "SRS-008": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The functions shall be able to have multiple arguments which are concatenated"
+  },
+  "SRS-009": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The logger shall be able to set verbosity"
+  },
+  "SRS-010": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The max_dots argument shall be greater than 0"
+  },
+  "SRS-011": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The mode argument shall allow a 'normal', 'ut', 'mock' or 'null' mode"
+  },
+  "SRS-012": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The mode argument shall allow a 'null' mode"
+  },
+  "SRS-013": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The ut mode with format 'prefix' shall display prefixes in ut lines"
+  },
+  "SRS-014": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The ut mode with format 'elapsed' shall display prefixes and elapsed time in ut lines"
+  },
+  "SRS-015": {
+    "tester": "auto",
+    "group": "basic",
+    "desc": "The ut mode with format 'none' shall not display prefixes or elapsed time in ut lines"
+  },
+  "SRS-016": {
+    "tester": "auto",
+    "group": "immediate",
+    "desc": "The immediate mode shall have the ability to display text in various colors"
+  },
+  "SRS-017": {
+    "tester": "auto",
+    "group": "immediate",
+    "desc": "The immediate mode shall have the ability to display a user defined prefix"
+  }
 }

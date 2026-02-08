@@ -5,29 +5,28 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run verification tests
+# shellcheck disable=2329
 function run_verification() {
   cmn_log_start 'run verification tests'
 
-  ptargs="${COV_OPTS} ver/"
+  read -ra pt_args <<<"$COV_OPTS ver/"
   if [ $# -eq 0 ]; then
-    # shellcheck disable=SC2086
-    pytest $ptargs | cmn_tee
-    cmn_check_rc "${tag}"
+    pytest "${pt_args[@]}" | cmn_tee
+    cmn_check_rc "$tag"
   else
-    # shellcheck disable=SC2086
-    echo "$@" | xargs -t -I arg pytest $ptargs arg | cmn_tee
+    echo "$@" | xargs -t -I arg pytest "${pt_args[@]}" arg | cmn_tee
     # need the rc from the pytest (2nd) pipe
-    cmn_check_rc "${tag}" 1
+    cmn_check_rc "$tag" 1
   fi
 }
 
 # --------------------
 # run report
+# shellcheck disable=2329
 function run_report() {
   cmn_log_start 'run report'
 
-  # no coverage
-  $pyexe ver/helpers/gen_report.py | cmn_tee
+  "$pyexe" ver/helpers/gen_report.py | cmn_tee
   cmn_check_rc 'report'
 }
 
@@ -47,4 +46,4 @@ run_report
 cmn_coverage_run
 
 cmn_log_overall "$tag"
-exit "${OVERALLRC}"
+exit "$OVERALLRC"

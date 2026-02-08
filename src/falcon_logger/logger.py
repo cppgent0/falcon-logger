@@ -43,20 +43,23 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
         # set log mode; done once, cannot be changed
         if cfg.mode is None or cfg.mode == 'normal':
             from .mode_normal_facet import ModeNormalFacet
+
             self._mode_facet = ModeNormalFacet()
         elif cfg.mode == 'immediate':
             from .mode_immediate_facet import ModeImmediateFacet
+
             self._mode_facet = ModeImmediateFacet()
         elif cfg.mode in ['ut', 'mock']:
             cfg.mode = 'ut'  # reset mock; there may be differences in the future
             from .mode_ut_facet import ModeUtFacet
+
             self._mode_facet = ModeUtFacet()
         elif cfg.mode == 'null':
             from .mode_null_facet import ModeNullFacet
+
             self._mode_facet = ModeNullFacet()
         else:
-            cfg.abort(f'Unknown mode: "{cfg.mode}", '
-                      'choose "normal", "immediate", "ut", "mock" or "null"')
+            cfg.abort(f'Unknown mode: "{cfg.mode}", choose "normal", "immediate", "ut", "mock" or "null"')
 
         self._mode_facet.set_log_it_fn()
         ## holds the function to call to log the given content

@@ -1,6 +1,6 @@
 # TODO
 
-#### hi:
+#### hi
 
 * None
 
@@ -8,6 +8,6 @@
 
 * None
 
-#### lo:
+#### lo
 
 * None

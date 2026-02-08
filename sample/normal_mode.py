@@ -29,9 +29,9 @@ log.check_all(True, 'prefix title', lines, color='green', pfx='@@@@')
 lines = ['check_all1', 'check_all2']
 log.check_all(False, 'prefix title', lines, color='red', pfx='@@@@')
 
-j = {"foo": "bar", "foo2": "bar2"}
+j = {'foo': 'bar', 'foo2': 'bar2'}
 log.json(j, 'json1', 'json2', color='blue', pfx='@@@@')
-log.hex('\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E', 'hex1', 'hex2', color='blue', pfx='@@@@')
+log.hex('\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e', 'hex1', 'hex2', color='blue', pfx='@@@@')
 
 log.set_max_dots(5)
 for _ in range(4):
