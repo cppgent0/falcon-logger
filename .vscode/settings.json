@@ -55,6 +55,7 @@
     "editor.formatOnSave": true
   },
   // === c/cpp
+  "C_Cpp.errorSquiggles": "enabled",
   "[cpp]": {
     "editor.defaultFormatter": "ms-vscode.cpptools",
     "editor.formatOnSave": true,
@@ -69,7 +70,7 @@
   // "bashIde.shellcheckArguments": "-x -e 2317",
   // "shellcheck.disableVersionCheck": false,
   // "shellcheck.run": "onSave",
-  "shellcheck.customArgs": ["-x", "--source-path=."],
+  "shellcheck.customArgs": ["-x", "--source-path=SCRIPTDIR"],
   "shellcheck.exclude": ["2317"],
   "shellcheck.excludeInterpreter": ["python", "python3"],
   "shellcheck.ignorePatterns": {
@@ -145,6 +146,7 @@
     "debug",
     "build",
     ".coverage",
+    "coverage",
     ".idea",
     ".vscode",
     ".git",
@@ -156,6 +158,7 @@
     "staging",
     "web-under-const",
     "web-theme",
+    "flutter_build",
     "__pycache__",
     ".pytest_cache",
     ".ruff_cache",
