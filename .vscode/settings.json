@@ -26,7 +26,10 @@
   "python.analysis.typeCheckingMode": "off",
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   "ruff.configuration": {
     "line-length": 140,
@@ -45,26 +48,35 @@
   "[ruby]": {
     "editor.defaultFormatter": "Shopify.ruby-lsp",
     "editor.formatOnSave": true,
-    "editor.formatOnType": true
+    "editor.formatOnType": true,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   // === yaml
   "yaml.format.enable": true,
   "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.formatOnSave": true,
+    "editor.detectIndentation": false,
     "editor.insertSpaces": true,
-    "editor.formatOnSave": true
+    "editor.tabSize": 2
   },
   // === c/cpp
   "C_Cpp.errorSquiggles": "enabled",
   "[cpp]": {
     "editor.defaultFormatter": "ms-vscode.cpptools",
     "editor.formatOnSave": true,
-    "editor.insertSpaces": true
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   "[c]": {
     "editor.defaultFormatter": "ms-vscode.cpptools",
     "editor.formatOnSave": true,
-    "editor.insertSpaces": true
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   // === bash
   // "bashIde.shellcheckArguments": "-x -e 2317",
@@ -72,31 +84,43 @@
   // "shellcheck.run": "onSave",
   "shellcheck.customArgs": ["-x", "--source-path=SCRIPTDIR"],
   "shellcheck.exclude": ["2317"],
-  "shellcheck.excludeInterpreter": ["python", "python3"],
+  // "shellcheck.excludeInterpreter": ["python", "python3", "python3.12"],
   "shellcheck.ignorePatterns": {
     "**/*.py": true
   },
+  // -- shell script formatting
+  "shfmt.executablePath": "shfmt",
   "shellformat.flag": "-i 2",
   "shellformat.path": "shfmt",
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt",
     "editor.formatOnSave": true,
-    "editor.insertSpaces": true,
     "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
     "editor.tabSize": 2
   },
   // === json
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   // === markdown
   "[markdown]": {
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
     "editor.formatOnSave": true,
-    "editor.tabSize": 4,
-    "editor.insertSpaces": true,
     "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
     "editor.codeActionsOnSave": {
       "source.fixAll.markdownlint": "explicit"
     }
@@ -114,26 +138,32 @@
   // === web
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   // === other formatters
   "[go.mod]": {
     "editor.defaultFormatter": "golang.go",
     "editor.formatOnSave": true,
-    "editor.tabSize": 4,
-    "editor.insertSpaces": false
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
   },
   "[go.work]": {
     "editor.defaultFormatter": "golang.go",
     "editor.formatOnSave": true,
-    "editor.tabSize": 4,
-    "editor.insertSpaces": false
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
   },
   "[go]": {
     "editor.defaultFormatter": "golang.go",
     "editor.formatOnSave": true,
-    "editor.tabSize": 4,
-    "editor.insertSpaces": false
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
   },
   // === other formatters
   "[editorconfig]": {

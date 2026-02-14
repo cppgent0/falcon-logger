@@ -6,7 +6,7 @@
     "dbaeumer.vscode-eslint",
     "editorconfig.editorconfig",
     "esbenp.prettier-vscode",
-    "golong.go",
+    "golang.go",
     "jbockle.jbockle-format-files",
     "ldez.ignore-files",
     // "mads-hartmann.bash-ide-vscode",
