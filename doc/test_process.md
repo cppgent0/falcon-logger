@@ -38,7 +38,7 @@ Run the following in order:
     ./do_install
     ```
 
-   * **Expected**: no warnings or errors
+    * **Expected**: no warnings or errors
 
 1. **run doxygen**
 

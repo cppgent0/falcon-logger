@@ -10,9 +10,11 @@ function run_ut() {
 
   read -ra pt_args <<<"$COV_OPTS ut/"
   if [ $# -eq 0 ]; then
+    # shellcheck disable=SC2086
     pytest "${pt_args[@]}" | cmn_tee
     cmn_check_rc "$tag"
   else
+    # shellcheck disable=SC2086
     echo "$@" | xargs -t -I arg pytest "${pt_args[@]}" arg | cmn_tee
     # need the rc from the pytest (2nd) pipe
     cmn_check_rc "$tag" 1

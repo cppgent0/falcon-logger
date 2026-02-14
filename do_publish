@@ -4,7 +4,7 @@ pyexe="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
-# shellcheck disable=2329
+# shellcheck disable=SC2329
 function do_setup() {
   "$pyexe" tools/xplat_utils/do_publish_setup.py -q sdist | cmn_tee
   cmn_check_rc 'run setup'
