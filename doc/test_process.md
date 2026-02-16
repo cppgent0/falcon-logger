@@ -57,7 +57,8 @@ Run the following in order:
     This step runs various static analysis tests
 
     ```bash
-    ./do_lint
+    ./do_lint       # python linter
+    ./do_lint ruff  # python linter
     ```
 
     * **Expected**: no warnings or errors
@@ -67,7 +68,7 @@ Run the following in order:
     This step ensures the public version matches the current tested version
 
     ```bash
-    # if necessary, update lib/constants.py with the new version string
+    # if necessary, update xplat.cfg with a new version string
     ./do_publish
     # for development; allow publish if even there are open git operations
     ./do_publish allow
