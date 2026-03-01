@@ -22,10 +22,9 @@ class App:
     # -------------------
     def init(self):
         parser = argparse.ArgumentParser()
-        parser.add_argument('system')
+        parser.add_argument('system', default='falcon', type=str, nargs='?')
         parser.add_argument('--numlines', default=100, type=int, required=False)
         args = parser.parse_args()
-        # print(args)
 
         self._system = args.system
         self._num_lines = args.numlines
@@ -46,7 +45,7 @@ class App:
             self._log = FalconLogger()
             self._all = True
         else:
-            print(f'unknown system: {self._system}, choose stdout, falcon, normal, rsyslog')
+            print(f'unknown system: "{self._system}"; choose one of: stdout, falcon, normal, rsyslog')
             sys.exit(1)
 
     # -------------------

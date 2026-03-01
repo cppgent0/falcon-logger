@@ -21,6 +21,7 @@
     "ms-vscode.makefile-tools",
     "ms-vscode.powershell",
     "redhat.vscode-yaml",
+    "ritwickdey.liveserver",
     "shopify.ruby-lsp",
     "streetsidesoftware.code-spell-checker",
     "timonwong.shellcheck",

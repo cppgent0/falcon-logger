@@ -6,18 +6,10 @@ Run the following in order:
 
 1. **ensure xplat_utils is installed**
 
-    The first time after cloning this project, run:
+    The first time after cloning this project, or for any updates, run:
 
     ```bash
-    # note: any changes done in xplat_utils will be deleted
-    # only do once!
-    ./do_subm_update full
-    ```
-
-    If there is an update to xplat_utils, use:
-
-    ```bash
-    ./do_subm_update
+    zpm xplat-install
     ```
 
 1. **remove out directory**
@@ -25,8 +17,8 @@ Run the following in order:
     This step ensures the output directory has no stale data in it.
 
     ```bash
-    ./do_clean full   # to clean out venv and pycaches
-    ./do_clean
+    zpm clean full  # to clean out venv and pycaches
+    zpm clean
     ```
 
 1. **run do_install**
@@ -57,8 +49,8 @@ Run the following in order:
     This step runs various static analysis tests
 
     ```bash
-    ./do_lint       # python linter
-    ./do_lint ruff  # python linter
+    zpm lint       # python linter
+    zpm lint ruff  # python linter
     ```
 
     * **Expected**: no warnings or errors
@@ -69,13 +61,9 @@ Run the following in order:
 
     ```bash
     # if necessary, update xplat.cfg with a new version string
-    ./do_publish
+    zpm publish
     # for development; allow publish if even there are open git operations
-    ./do_publish allow
-
-    # wait 10s
-    ./do_update
-    # ... or repeat do_update until the new version is installed
+    zpm publish allow
     ```
 
     * **Expected**: no warnings or errors to stdout/stderr
@@ -87,19 +75,26 @@ Run the following in order:
     This step ensures the app runs correctly
 
     ```bash
-    ./doit falcon
-    ./doit stdout
-    ./doit normal
-    ./doit rsyslog
+    # these default to 100 lines and note the times are on an ubuntu OS. Mac and Windows are slower.
+    zpm doit falcon    # 0.1 ms
+    zpm doit stdout    # 0.0 ms
+    zpm doit normal    # 0.8 ms
+    zpm doit rsyslog   # 0.8 ms
 
     # to compare, start with stdout, this is the fastest possible time since it does not write to file
-    ./doit stdout --numlines 100000 #  115 ms
+    zpm doit stdout --numlines 100000    #  337 ms
     # then do falcon
-    ./doit falcon --numlines 100000 #  414 ms
+    zpm doit falcon --numlines 100000    #   71 ms
     # then do normal python logging
-    ./doit normal --numlines 100000 # 4106 ms
+    zpm doit normal --numlines 100000    #  862 ms
     # then do rsyslog logging
-    ./doit normal --numlines 100000 # 6111 ms
+    zpm doit normal --numlines 100000    # 1174 ms
+
+    zpm run doit-test immediate    # shows samples for immediate mode
+    zpm run doit-test normal       # shows samples for normal mode
+    zpm run doit-test dev          # shows samples for dev purposes
+    
+    zpm run doit-test stdout --numlines 100000  # or any of the options above
     ```
 
     * **Expected**: no failures or other warnings, PASSED only

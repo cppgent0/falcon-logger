@@ -29,7 +29,10 @@
     "editor.formatOnSave": true,
     "editor.detectIndentation": false,
     "editor.insertSpaces": true,
-    "editor.tabSize": 2
+    "editor.tabSize": 2,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "always"
+    }
   },
   "ruff.configuration": {
     "line-length": 140,

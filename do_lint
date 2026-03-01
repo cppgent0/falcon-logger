@@ -1,4 +1,0 @@
-#! /usr/bin/env bash
-
-source tools/xplat_utils/set_common.sh
-cmn_lint 'gen_constants' '' "$1"

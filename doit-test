@@ -1,0 +1,20 @@
+#! /usr/bin/env bash
+
+tag="doit-test"
+echo "$tag: in bash script, starting..."
+# echo "args : $@"
+# echo "arg1 : $1"
+# echo "pyexe: $pyexe"
+# echo "pybin: $pybin"
+# echo "pypath: $PYTHONPATH"
+
+# shellcheck disable=SC2154
+if [ "$1" == "immediate" ]; then
+  "$pyexe" sample/immediate_mode.py
+elif [ "$1" == "normal" ]; then
+  "$pyexe" sample/normal_mode.py
+elif [ "$1" == "dev" ]; then
+  "$pyexe" sample/dev.py
+else
+  "$pyexe" sample/main.py "$@"
+fi

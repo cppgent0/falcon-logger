@@ -1,11 +1,7 @@
 #! /usr/bin/env bash
 
 pyexe="unset"
-cmn_mod_name="unset"
-source tools/xplat_utils/set_common.sh
-
-export tag="do_update"
-cmn_activate_env
+source tools/zpm_env quiet
 
 # update the local modules
 # $pyexe -m pip install --config-settings editable_mode=compat ~/projects/web/medver/medver-pytest
@@ -14,4 +10,6 @@ cmn_activate_env
 
 pip install --upgrade pip
 
-cmn_pip_outofdate
+# check if anything else is out of date;
+# note: do not use "sync", it will overwrite the installs above
+zpm venv-install fast

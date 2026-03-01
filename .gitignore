@@ -52,12 +52,14 @@ build
 /build/*
 
 # local environment
+# note xplat_utils: since it's a softlink, no trailing slash!
+/tools/xplat_utils
+zsubm_branch
 /venv/
 /tools/version_info.json
 /tools/set_cfg.sh
 # generated file
 Findcpip.cmake
-zsubm_branch
 /staging/
 
 # ruby
