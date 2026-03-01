@@ -17,8 +17,8 @@ Run the following in order:
     This step ensures the output directory has no stale data in it.
 
     ```bash
-    zpm clean full  # to clean out venv and pycaches
-    zpm clean
+    zpm clean       # to clean out directory
+    zpm clean full  # to clean out pycaches, coverage, and other temp files
     ```
 
 1. **run do_install**
@@ -26,8 +26,10 @@ Run the following in order:
     This step ensures additional utilities and python modules are installed correctly
 
     ```bash
-    ./do_install full      # do this once and then periodically
-    ./do_install
+    zpm install full   # to install any OS packages and virtualenv
+    zpm install sync   # to install virtualenv only
+    zpm install fast   # to do a quick check of virtualenv
+    zpm install        # same as fast
     ```
 
     * **Expected**: no warnings or errors
@@ -37,8 +39,8 @@ Run the following in order:
     This step generates the low-level documentation
 
     ```bash
-    ./do_doc
-    ./do_check  # check Doxyfile content
+    zpm doc      # generate doxygen doc
+    zpm check    # check Doxyfile content
     ```
 
     * **Expected**: out/doxygen.txt is empty, has no warnings or errors
@@ -49,8 +51,8 @@ Run the following in order:
     This step runs various static analysis tests
 
     ```bash
-    zpm lint       # python linter
-    zpm lint ruff  # python linter
+    zpm lint       # run pylint linter
+    zpm lint ruff  # run ruff linter
     ```
 
     * **Expected**: no warnings or errors
@@ -102,8 +104,8 @@ Run the following in order:
 1. **run verification**
 
     ```bash
-    ./do_ver   # must be done first to clear coverage
-    ./do_ut    # currently unimplemented
+    zpm ver    # must be done first to clear coverage
+    zpm ut     # currently unimplemented
     ```
 
     * **Expected**: out/ver/summary.pdf shows all requirements tested and passed
