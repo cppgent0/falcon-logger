@@ -1,5 +1,5 @@
 #! /usr/bin/env bash
-export tag="do_ubu_install_additional"
+export tag="zpm_install_extra_macos"
 
 echo
 printf "%-4s %-8s %s\n" "====" "starting:" "$tag"

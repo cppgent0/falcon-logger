@@ -31,11 +31,16 @@
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.codeActionsOnSave": {
-      "source.organizeImports.ruff": "always"
+      "source.organizeImports.ruff": "always",
+      "source.fixAll.ruff": "always"
     }
   },
   "ruff.configuration": {
     "line-length": 140,
+    "lint": {
+      "select": ["E", "F", "W", "I"],
+      "fixable": ["ALL", "E261"]
+    },
     "format": {
       "quote-style": "single"
     }

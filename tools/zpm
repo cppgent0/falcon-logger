@@ -52,24 +52,29 @@ function set_branch {
   if [ -f "$local_branch_file" ]; then
     # shellcheck disable=SC1090
     source "$local_branch_file"
-    log_warn "local branch:  ${XPLAT_BRANCH}, see file $local_branch_file"
+    if [[ $1 = "verbose" ]]; then
+      log_warn "local branch:  ${XPLAT_BRANCH}, see file $local_branch_file"
+    fi
   elif [[ -f $global_branch_file ]]; then
     # shellcheck disable=SC1090
     source "$global_branch_file"
-    log_warn "global branch:  ${XPLAT_BRANCH}, see file $global_branch_file"
+    if [[ $1 = "verbose" ]]; then
+      log_warn "global branch:  ${XPLAT_BRANCH}, see file $global_branch_file"
+    fi
   elif [[ ! -f $default_branch_file ]]; then
-    printf "%-4s %s\n" "ERR" "could not find default file: $default_branch_file, exiting"
-    exit 1
+    # fallback branch
+    export XPLAT_BRANCH="v2.0.0"
   else
     # shellcheck disable=SC1090
     source "$default_branch_file"
-    log_line "default branch: ${XPLAT_BRANCH}"
+    if [[ $1 = "verbose" ]]; then
+      log_line "default branch: ${XPLAT_BRANCH}"
+    fi
   fi
 }
 
 # -------------------
 function set_params {
-  # TODO fix this for macos/windows
   # Ubuntu:
   export XP_CMN_MAIN="$HOME/.local/bin/$XP_MAIN"
   export XP_CMN_DIR="$HOME/.local/share/xplat-common"
@@ -78,7 +83,8 @@ function set_params {
 
   # macos:
   #    ~/bin or ~/.local/bin
-  #    ~/Library/Application Support/
+  #    ~/Library/Application\ Support/
+  # TODO fix this for macos/windows
   # windows:
   #    C:\Users\<YourName>\bin =>  ~/bin
   #    C:\Users\<YourName>\AppData\Local => ~/AppData/Local
@@ -176,7 +182,7 @@ function set_simlink {
 
 # --------------------
 function xplat_install {
-  set_branch
+  set_branch verbose
   set_params
   create_cmn_dir
   clone_xplat
@@ -213,8 +219,17 @@ if [[ "$1" = "xplat-install" ]]; then
   exit 0
 fi
 
+set_branch quiet
 set_params
-double_check
+
+if [[ "$1" = "set-params" ]]; then
+  echo "export XPLAT_BRANCH='$XPLAT_BRANCH'"
+  echo "export XP_CMN_MAIN='$XP_CMN_MAIN'"
+  echo "export XP_CMN_DIR='$XP_CMN_DIR'"
+  echo "export XP_CMN_XPLAT_DIR='$XP_CMN_XPLAT_DIR'"
+  echo "export XP_CMN_VENV_DIR='$XP_CMN_VENV_DIR'"
+  exit 0
+fi
 
 if [[ "$1" = "venv-install" ]]; then
   "$XPLAT_LOCAL_DIR/zpm_venv_install" "$@"
@@ -222,12 +237,3 @@ if [[ "$1" = "venv-install" ]]; then
 fi
 
 "$XPLAT_LOCAL_DIR/zpm_ubu_main" "$@"
-# if [[ "$1" = "check" ]]; then
-#   # shellcheck disable=SC1091
-#   # source "$XPLAT_LOCAL_DIR/set_common.sh"
-#   # cmn_do_check
-#   "$XPLAT_LOCAL_DIR/zpm_ubu_main" "$@"
-# else
-#   log_start "zpm"
-#   printf "%-4s %s\n" "ERR" "unknown cmd: \"$1\""
-# fi
