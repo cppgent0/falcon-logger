@@ -74,7 +74,7 @@ Run the following in order:
 
 1. **run the project**
 
-    This step ensures the app runs correctly
+    This step ensures sample tests of the module can be run
 
     ```bash
     # these default to 100 lines and note the times are on an ubuntu OS. Mac and Windows are slower.

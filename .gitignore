@@ -63,6 +63,7 @@ Findcpip.cmake
 /staging/
 
 # ruby
+/.bundle/
 /Gemfile.lock
 /.yardopts
 /.rubocop.yml

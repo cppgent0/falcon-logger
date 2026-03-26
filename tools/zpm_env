@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
+set -e
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   echo 'ERR  script must be sourced, e.g. "source do_env"'
