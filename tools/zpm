@@ -1,8 +1,10 @@
 #! /usr/bin/env bash
 
+# Note: this template must be executable so that zpm is executable.
+
 export XP_MAIN="zpm"
+export XP_CMN_MAIN_DIR="$HOME/.local/bin"
 export XPLAT_BRANCH="notset"
-# export XPLAT_REPO_URL="https://arrizza@bitbucket.org/arrizza-public/xplat-utils.git"
 export XPLAT_REPO_URL="git@bitbucket.org:arrizza-public/xplat-utils.git"
 export XPLAT_LOCAL_DIR="tools/xplat_utils"
 export XP_LOCAL_MAIN="./tools/$XP_MAIN"
@@ -75,29 +77,26 @@ function set_branch {
 
 # -------------------
 function set_params {
-  # Ubuntu:
-  export XP_CMN_MAIN="$HOME/.local/bin/$XP_MAIN"
+  export XP_CMN_MAIN_DIR="$HOME/.local/bin"
+  export XP_CMN_MAIN="$XP_CMN_MAIN_DIR/$XP_MAIN"
   export XP_CMN_DIR="$HOME/.local/share/xplat-common"
   export XP_CMN_XPLAT_DIR="$XP_CMN_DIR/$XPLAT_BRANCH/xplat_utils"
   export XP_CMN_VENV_DIR="$XP_CMN_DIR/venv"
   export GEM_HOME1="$XP_CMN_DIR/gems/ruby/3.2.0"
   export GEM_HOME="$GEM_HOME1/gems"
   export GEM_PATH="$GEM_HOME"
-
-  # macos:
-  #    ~/bin or ~/.local/bin
-  #    ~/Library/Application\ Support/
-  # TODO fix this for macos/windows
-  # windows:
-  #    C:\Users\<YourName>\bin =>  ~/bin
-  #    C:\Users\<YourName>\AppData\Local => ~/AppData/Local
 }
 
 # --------------------
 function create_cmn_dir {
+  if [[ ! -d $XP_CMN_MAIN_DIR ]]; then
+    mkdir -p "$XP_CMN_MAIN_DIR"
+    log_check "mkdir main_dir"
+  fi
+
   if [[ ! -d $XP_CMN_DIR ]]; then
     mkdir -p "$XP_CMN_DIR"
-    log_check "mkdir"
+    log_check "mkdir cmn_dir"
   fi
 }
 
@@ -197,6 +196,11 @@ function xplat_install {
 
 # --------------------
 function double_check {
+  if [[ ! -d $XP_CMN_MAIN_DIR ]]; then
+    log_warn "$XP_CMN_MAIN_DIR does not exist; run \"$XP_LOCAL_MAIN xplat-install\""
+    exit 1
+  fi
+
   if [[ ! -d $XPLAT_LOCAL_DIR ]]; then
     log_warn "$XPLAT_LOCAL_DIR does not exist; run \"$XP_LOCAL_MAIN xplat-install\""
     exit 1
