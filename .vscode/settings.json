@@ -14,6 +14,9 @@
     "editor.formatOnSave": false,
     "editor.defaultFormatter": null
   },
+  // === git
+  "git.blame.editorDecoration.enabled": false,
+  "gitlens.currentLine.enabled": false,
   // === general editor
   "editor.autoIndent": "advanced",
   "editor.autoIndentOnPaste": true,
