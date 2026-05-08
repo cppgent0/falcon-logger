@@ -82,9 +82,6 @@ function set_params {
   export XP_CMN_DIR="$HOME/.local/share/xplat-common"
   export XP_CMN_XPLAT_DIR="$XP_CMN_DIR/$XPLAT_BRANCH/xplat_utils"
   export XP_CMN_VENV_DIR="$XP_CMN_DIR/venv"
-  export GEM_HOME1="$XP_CMN_DIR/gems/ruby/3.2.0"
-  export GEM_HOME="$GEM_HOME1/gems"
-  export GEM_PATH="$GEM_HOME"
 }
 
 # --------------------
@@ -235,14 +232,17 @@ if [[ "$1" = "set-params" ]]; then
   echo "export XP_CMN_DIR='$XP_CMN_DIR'"
   echo "export XP_CMN_XPLAT_DIR='$XP_CMN_XPLAT_DIR'"
   echo "export XP_CMN_VENV_DIR='$XP_CMN_VENV_DIR'"
-  echo "export GEM_HOME1='$XP_CMN_DIR/gems/ruby/3.2.0'"
-  echo "export GEM_HOME='$GEM_HOME1/gems'"
-  echo "export GEM_PATH='$GEM_HOME'"
   exit 0
 fi
 
 if [[ "$1" = "env-install" ]]; then
   "$XPLAT_LOCAL_DIR/zpm_env_install" "$@"
+  exit 0
+fi
+
+if [[ ! -L "$XPLAT_LOCAL_DIR" ]]; then
+  echo "ERR  dir is not a softlink: $XPLAT_LOCAL_DIR"
+  echo "ERR run 'zpm xplat-install'"
   exit 0
 fi
 

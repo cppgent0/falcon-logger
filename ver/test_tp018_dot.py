@@ -92,8 +92,8 @@ class TestTp018Dot(unittest.TestCase):
         lines = helper.read_log()
         elapsed = end - start
         pth.ver.verify_equal(7, len(lines), reqids=['SRS-007'])
-        # faster than 100uS
-        pth.ver.verify_lt(elapsed, 0.000200, reqids=['SRS-007'])
+        # ubu faster than 100uS; macos requires 400uS
+        pth.ver.verify_lt(elapsed, 0.000400, reqids=['SRS-007'])
 
     # --------------------
     def _check_dots_none_format(self):
