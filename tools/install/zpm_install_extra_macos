@@ -1,4 +1,4 @@
-#! /usr/bin/env bash
+#! /usr/bin/env zsh
 export tag="zpm_install_extra_macos"
 
 echo
