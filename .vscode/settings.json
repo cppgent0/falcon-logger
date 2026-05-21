@@ -10,7 +10,9 @@
     "Makefile": "makefile",
     "Makefile.ubuntu": "makefile",
     "Makefile.macos": "makefile",
-    "Makefile.win": "makefile"
+    "Makefile.win": "makefile",
+    "**/clang_tidy_template.yaml": "yaml",
+    "**/.clang-tidy": "yaml"
   },
   "[skip-formatting]": {
     "editor.formatOnSave": false,
@@ -28,6 +30,10 @@
   // === prettier settings
   "prettier.documentSelectors": ["**/.editorconfig"],
   // === python
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "python-envs.workspaceSearchPaths": [
+    "%USERPROFILE%/.local/share/xplat-common"
+  ],
   "python.analysis.typeCheckingMode": "off",
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",

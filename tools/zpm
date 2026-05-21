@@ -22,15 +22,39 @@ function log_start {
 }
 
 # -------------------
-# indicates the start of a command
+# logs a line with a note indicator
+function log_note {
+  printf "%-4s %s\n" "  --" "$1"
+}
+
+# -------------------
+# logs a line with a note indicator
+function log_note2 {
+  printf "%-4s %-15s %s\n" "  --" "$1" "$2"
+}
+
+# -------------------
+# logs a line
 function log_line {
   printf "%-4s %s\n" " " "$1"
 }
 
 # -------------------
-# indicates the start of a command
+# logs an ok line
+function log_ok {
+  printf "%-4s %s\n" "OK" "$1"
+}
+
+# -------------------
+# logs a warning
 function log_warn {
   printf "%-4s %s\n" "WARN" "$1"
+}
+
+# -------------------
+# logs an error
+function log_err {
+  printf "%-4s %s\n" "ERR" "$1"
 }
 
 # -------------------
@@ -40,9 +64,9 @@ function log_check {
   rc="${PIPESTATUS[0]}"
   tag="$1"
   if [ "$rc" == 0 ]; then
-    printf "%-4s %-8s\n" "   >" "$tag rc=$rc"
+    log_note "$tag rc=$rc"
   else
-    printf "%-4s %-8s\n" "ERR" "$tag rc=$rc"
+    log_err "$tag rc=$rc"
   fi
 }
 
@@ -114,7 +138,7 @@ function checkout_xplat_branch {
 
   curr_branch="$(git branch --show-current)"
   if [[ "$curr_branch" != "$XPLAT_BRANCH" ]]; then
-    printf "%-4s could not go to branch %s, exiting\n" "ERR" "$XPLAT_BRANCH"
+    log_err "could not go to branch $XPLAT_BRANCH, exiting"
     exit 1
   fi
 }
@@ -122,21 +146,21 @@ function checkout_xplat_branch {
 # --------------------
 function check_for_xplat_updates {
   curr_branch="$1"
-  printf "%-4s %-15s %s\n" "  --" "check updates:" "$curr_branch"
+  log_note2 "check updates:" "$curr_branch"
   git fetch -q | sed -e 's/^/  -- /'
   LOCAL=$(git rev-parse HEAD)
   REMOTE=$(git rev-parse "@{upstream}")
   if [[ "$LOCAL" = "$REMOTE" ]]; then
     if [[ $(git status --no-verbose --porcelain) ]]; then
-      printf "%-4s %s\n" "" "there are local xplat changes"
+      log_warn "there are local xplat changes"
     else
-      printf "%-4s %s\n" "OK" "up to date"
+      log_ok "up to date"
     fi
   elif [[ $LOCAL = $(git merge-base HEAD "@{upstream}") ]]; then
     log_start "git pull"
     git pull | sed -e 's/^/  -- /'
     log_check
-    printf "%-4s %-15s %s\n" "  --" "updated branch:" "$curr_branch"
+    log_note2 "updated branch:" "$curr_branch"
   fi
 }
 
@@ -144,7 +168,7 @@ function check_for_xplat_updates {
 function update_xplat {
   pushd "$XP_CMN_XPLAT_DIR" >/dev/null || exit 1
   curr_branch="$(git branch --show-current)"
-  printf "%-4s %-15s %s\n" "  --" "curr branch:" "$curr_branch"
+  log_note2 "curr branch:" "$curr_branch"
 
   if [[ "$curr_branch" != "$XPLAT_BRANCH" ]]; then
     checkout_xplat_branch
@@ -157,25 +181,30 @@ function update_xplat {
 # --------------------
 function set_simlink {
   if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OSTYPE" == "win32" ]]; then
-    #     # WINDOWS: Use PowerShell's New-Item for reliable symlinks
-    #     # Note: Requires Developer Mode or Admin rights
-    echo "@@@ TODO softlink in windows"
+    # WINDOWS: requires Developer Mode enabled
+    # Use PowerShell's New-Item for reliable symlinks
+    export MSYS="winsymlinks:nativestrict"
+    ln -snf "$XP_CMN_XPLAT_DIR" "$XPLAT_LOCAL_DIR"
+
+    # LINK=$(cygpath -w "$XPLAT_LOCAL_DIR")
+    # TARGET=$(cygpath -w "$XP_CMN_XPLAT_DIR")
+    # # cmd //c "mklink /d \"$LINK\" \"$TARGET\""
+    # powershell.exe -Command "New-Item -ItemType SymbolicLink -Path '$LINK' -Value '$TARGET' -Force"
+
     #     powershell.exe -Command "New-Item -ItemType SymbolicLink -Path '$XP_CMN_XPLAT_DIR' -Target '$XPLAT_LOCAL_DIR' -Force"
     # windows: mklink /D ".\tools\xplat_utils" "C:\Users\arrizza\.local\share\xplat-common\xplat-utils"
   else
     # UNIX (Ubuntu/macOS): Standard ln command
     if [[ ! -L "$XPLAT_LOCAL_DIR" ]]; then
-      printf "%-4s %s\n" "  --" "not a link: $XPLAT_LOCAL_DIR, deleting it"
+      log_note "not a link: $XPLAT_LOCAL_DIR, deleting it"
       rm -rf $XPLAT_LOCAL_DIR
       # fix git status
       git rm -r --cached $XPLAT_LOCAL_DIR
     fi
     ln -snf "$XP_CMN_XPLAT_DIR" "$XPLAT_LOCAL_DIR"
   fi
-  # uncomment to debug
-  # ls -al tools
 
-  printf "%-4s %s\n" "  --" "softlink: $XPLAT_LOCAL_DIR -> $(readlink "$XPLAT_LOCAL_DIR")"
+  log_note "softlink: $XPLAT_LOCAL_DIR -> $(readlink "$XPLAT_LOCAL_DIR")"
   # windows: (Get-Item "$XPLAT_LOCAL_DIR").Target
 }
 
@@ -187,6 +216,7 @@ function xplat_install {
   clone_xplat
   update_xplat
   set_simlink
+  tools/xplat_utils/install/do_install_basic
 
   cp "$XP_LOCAL_MAIN" "$XP_CMN_MAIN"
 }
@@ -212,7 +242,7 @@ function double_check {
 # --------------------
 # ---- Main
 # uncomment for testing
-# printf "%-4s %s\n" "====" "project repo: $(git config --get remote.origin.url)"
+# log_start "project repo: $(git config --get remote.origin.url)"
 # rm -rf "$XP_CMN_XPLAT_DIR"
 # unlink "$XPLAT_LOCAL_DIR"
 # cp "$XP_LOCAL_MAIN" "$XP_CMN_BIN"
@@ -240,9 +270,15 @@ if [[ "$1" = "env-install" ]]; then
   exit 0
 fi
 
+if [[ ! -d "$XPLAT_LOCAL_DIR" ]]; then
+  log_err "dir does exist: $XPLAT_LOCAL_DIR"
+  log_err "move to a project directory"
+  exit 0
+fi
+
 if [[ ! -L "$XPLAT_LOCAL_DIR" ]]; then
-  echo "ERR  dir is not a softlink: $XPLAT_LOCAL_DIR"
-  echo "ERR run 'zpm xplat-install'"
+  log_err "dir is not a softlink: $XPLAT_LOCAL_DIR"
+  log_err "run 'zpm xplat-install'"
   exit 0
 fi
 
