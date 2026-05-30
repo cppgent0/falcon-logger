@@ -71,7 +71,7 @@ class Cfg:
     # @param msg   the message to print to stdout
     # @return does not return, exits the script
     def abort(self, msg):
-        print(f'BUG abort {msg}')
+        sys.stdout.write(f'BUG abort {msg}' + '\n')
         self.flush_all()
         sys.exit(1)
 
@@ -81,6 +81,7 @@ class Cfg:
     def flush_all(self):
         try:
             sys.stdout.flush()
+            sys.stdout.buffer.flush()
         except ValueError:
             # defensive only
             pass

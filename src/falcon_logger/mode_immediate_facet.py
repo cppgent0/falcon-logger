@@ -1,3 +1,5 @@
+import sys
+
 from .cfg import cfg
 from .mode_base_facet import ModeBaseFacet
 
@@ -40,7 +42,9 @@ class ModeImmediateFacet(ModeBaseFacet):
         else:
             # last call was a dot, so reset and print a newline ready for the new log line
             self._reset_dots()
-            print(full_line)
+
+            full_line = full_line.replace('←', '\x1b')
+            sys.stdout.write(full_line + '\n')
         cfg.flush_all()
 
     # --------------------
@@ -50,11 +54,11 @@ class ModeImmediateFacet(ModeBaseFacet):
     # @return none
     def _handle_dots(self, line):
         if cfg.dots >= cfg.max_dots:
-            print('')
+            sys.stdout.write('\n')
             cfg.flush_all()
             cfg.dots = 0
 
-        print(line, end='')
+        sys.stdout.write(line)
         cfg.flush_all()
         cfg.dots += 1
 
@@ -64,6 +68,6 @@ class ModeImmediateFacet(ModeBaseFacet):
     # @return None
     def _reset_dots(self):
         if cfg.dots != 0:
-            print('')
+            sys.stdout.write('\n')
             cfg.flush_all()
             cfg.dots = 0
