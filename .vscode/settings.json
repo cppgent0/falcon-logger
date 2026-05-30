@@ -11,6 +11,7 @@
     "Makefile.ubuntu": "makefile",
     "Makefile.macos": "makefile",
     "Makefile.win": "makefile",
+    "Makefile.msys2": "makefile",
     "**/clang_tidy_template.yaml": "yaml",
     "**/.clang-tidy": "yaml"
   },
@@ -273,6 +274,7 @@
     "pycro",
     "pyexe",
     "pylint",
+    "pyosal",
     "pypi",
     "pyproject",
     "pytest",
@@ -285,6 +287,7 @@
     "vfox",
     "venv",
     "virtualenv",
+    "winget",
     "xplat",
     "yardopts",
     "zsubm",
