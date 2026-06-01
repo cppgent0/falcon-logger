@@ -1,14 +1,17 @@
 /* === Build Info:
     python_version = '3.12.3'
-    os_name = 'nt:msys2'
-    version = '1.3.6'
-    git_sha = '7e63f34cc321f0c691c53faca1c7a92e703d64d3'
+    os_name = 'posix:ubuntu'
+    version = '1.3.7'
+    git_sha = '2cf684c69e6ad4f3ff3fe81f42de4c86715e5a1b'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  src/falcon_logger/.gitignore',
-        'D  src/falcon_logger/build_info.txt',
-        ' M src/falcon_logger/cfg.py',
-        ' M src/falcon_logger/mode_immediate_facet.py',
+        'M  .gitignore',
+        'M  do_update',
+        'MM src/falcon_logger/build_info.txt',
+        'M  src/falcon_logger/cfg.py',
+        ' M src/falcon_logger/constants_version.py',
+        'M  tools/zpm_env',
+        'M  xplat.cfg',
     ]
     git_unpushed = [
     ]

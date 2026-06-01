@@ -45,6 +45,7 @@ release
 
 # output directories
 /out/
+/node_modules/*
 dist
 /dist/*
 *.log
