@@ -2,16 +2,12 @@
     python_version = '3.12.3'
     os_name = 'posix:ubuntu'
     version = '1.3.7'
-    git_sha = '2cf684c69e6ad4f3ff3fe81f42de4c86715e5a1b'
+    git_sha = '637be32acd9e9b94cd72ba8029ba1aac055b36e2'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .gitignore',
-        'M  do_update',
+        'M  .vscode/settings.json',
+        'M  conftest.py',
         'MM src/falcon_logger/build_info.txt',
-        'M  src/falcon_logger/cfg.py',
-        ' M src/falcon_logger/constants_version.py',
-        'M  tools/zpm_env',
-        'M  xplat.cfg',
     ]
     git_unpushed = [
     ]
