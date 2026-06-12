@@ -2,8 +2,6 @@ import copy
 import sys
 from dataclasses import dataclass
 
-from pyosal import pyosal
-
 
 # --------------------
 ## configuration values from CLI, and others needed
@@ -83,7 +81,7 @@ class Cfg:
     def flush_all(self):
         try:
             sys.stdout.flush()
-            if pyosal.os_name in ['msys2', 'win']:
+            if hasattr(sys.stdout, 'buffer'):
                 sys.stdout.buffer.flush()
         except ValueError:
             # defensive only

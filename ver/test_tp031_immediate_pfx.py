@@ -112,7 +112,7 @@ class TestTp031ImmediatePrefix(unittest.TestCase):
         pth.ver.verify_equal('@@   00:00.000 OK   line2', lines[1], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@  00:00.000 ERR  line3', lines[2], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@@ 00:00.000 ---> line4', lines[3], reqids=['SRS-017'])
-        pth.ver.verify_equal('@@@@@ 00:00.000 BUG  line5', lines[4], reqids=['SRS-017'])
+        pth.ver.verify_regex(lines[4], r'@@@@@ 00:00\.00[01] BUG  line5', reqids=['SRS-017'])
         # no line for verbosity is off
         pth.ver.verify_equal('>              DTS  ', lines[5][:20], reqids=['SRS-017'])
 

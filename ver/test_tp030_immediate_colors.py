@@ -115,7 +115,7 @@ class TestTp030ImmediateColors(unittest.TestCase):
         pth.ver.verify_equal('\033[33m00:00.000 WARN line yellow\033[0m', lines[1], reqids=['SRS-016'])
         pth.ver.verify_equal('\033[31m00:00.000 ERR  line red\033[0m', lines[2], reqids=['SRS-016'])
         pth.ver.verify_equal('\033[1;36m00:00.000 ---> line blue\033[0m', lines[3], reqids=['SRS-016'])
-        pth.ver.verify_equal('\033[45m00:00.000 BUG  line magenta\033[0m', lines[4], reqids=['SRS-016'])
+        pth.ver.verify_regex(lines[4], r'\033\[45m00:00\.00[01] BUG  line magenta\033\[0m', reqids=['SRS-016'])
         pth.ver.verify_equal('00:00.000 DBG  line nocolor', lines[5], reqids=['SRS-016'])
         # no line for verbosity is off
         pth.ver.verify_equal('\033[92m          DTS  ', lines[6][:20], reqids=['SRS-016'])

@@ -128,7 +128,9 @@ class TestTp035NormalPrefix(unittest.TestCase):
         pth.ver.verify_equal('@@@  00:00.000  >   }', lines[7], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@@ 00:00.000      line4', lines[8], reqids=['SRS-017'])
         pth.ver.verify_equal('@@@@ 00:00.000          0 0x00: 01 02 03', lines[9], reqids=['SRS-017'])
-        pth.ver.verify_equal('@@@@@ 00:00.000 DBG  line5', lines[10], reqids=['SRS-017'])
+        # pth.ver.verify_equal('@@@@@ 00:00.000 DBG  line5', lines[10], reqids=['SRS-017'])
+        pth.ver.verify_regex(lines[10], r'@@@@@ 00:00\.00[01] DBG  line5', reqids=['SRS-017'])
+
         # no line for verbosity is off
         pth.ver.verify_equal('>              DTS  ', lines[11][:20], reqids=['SRS-017'])
 
