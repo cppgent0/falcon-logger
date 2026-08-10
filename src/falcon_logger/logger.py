@@ -19,6 +19,7 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @param mode         (optional) logging mode: default is None
     #                      None or "normal": log all lines as set by configuration, format, etc.
     #                      "immediate": same as normal, but print directly to stdout, no bg thread.
+    #                      "both": allow both stdout and file output
     #                      "ut" or "mock": for UT purposes, saves lines in ut_lines array
     #                      "null": do no logging; see verbosity for an alternative
     def __init__(self, path=None, max_entries=10, loop_delay=0.250, mode=None):
@@ -49,6 +50,10 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             from .mode_immediate_facet import ModeImmediateFacet
 
             self._mode_facet = ModeImmediateFacet()
+        elif cfg.mode == 'both':
+            from .mode_both_facet import ModeBothFacet
+
+            self._mode_facet = ModeBothFacet()
         elif cfg.mode in ['ut', 'mock']:
             cfg.mode = 'ut'  # reset mock; there may be differences in the future
             from .mode_ut_facet import ModeUtFacet

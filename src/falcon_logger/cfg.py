@@ -12,12 +12,14 @@ class Cfg:
     log_format_prefix = 2
     ## logging format with no prefixes or elapsed time
     log_format_none = 3
+    ## logging format with both stdout and file
+    log_format_both = 4
 
     ## the full path to the log file (if any)
     path = None
-    ## holds the logging mode (None, normal, ut, etc.
+    ## holds the logging mode (None, normal, ut, etc.)
     mode = None
-    ## verbosity; if True print all lines, if not print only errors, excp ad bug lines
+    ## verbosity; if True print all lines, if not print only errors, excp and bug lines
     verbose = True
     ## holds the last time a full DTS was written to the log; printed at the beginning and once per hour
     start_time = 0.0
@@ -33,6 +35,9 @@ class Cfg:
     runner_cfg = None
     ## backup for runner_cfg
     backup_cfg = None
+
+    ## output file if defined
+    fp = None
 
     # --------------------
     ## initialize config dataclass used for writing dots in normal mode
@@ -73,6 +78,11 @@ class Cfg:
     def abort(self, msg):
         sys.stdout.write(f'BUG abort {msg}' + '\n')
         self.flush_all()
+
+        if self.fp is not None:
+            self.fp.close()
+            self.fp = None
+
         sys.exit(1)
 
     # --------------------
@@ -86,6 +96,15 @@ class Cfg:
         except ValueError:
             # defensive only
             pass
+
+        # flush lines to file; protect with exception in case
+        if self.fp:
+            try:
+                if not self.fp.closed:
+                    self.fp.flush()
+            except BrokenPipeError:  # pragma: no cover
+                # coverage: rare case: if file is closed this will throw an exception
+                self.fp = None
 
 
 cfg = Cfg()

@@ -3,6 +3,7 @@ import os
 import sys
 import time
 
+from dev_logger import DevLogger
 from normal_logger import NormalLogger
 from rsyslog_logger import RsyslogLogger
 from stdout_logger import StdoutLogger
@@ -41,11 +42,14 @@ class App:
             self._log = FalconLogger(os.path.join('out', 'sample_falcon.log'))
         elif self._system == 'falcon2':
             self._log = FalconLogger(None)
+        elif self._system == 'dev':
+            self._num_lines = 1
+            self._log = DevLogger()
         elif self._system == 'all':
             self._log = FalconLogger()
             self._all = True
         else:
-            print(f'unknown system: "{self._system}"; choose one of: stdout, falcon, normal, rsyslog')
+            print(f'unknown system: "{self._system}"; choose one of: stdout, falcon, normal, rsyslog, dev')
             sys.exit(1)
 
     # -------------------

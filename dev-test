@@ -1,5 +1,7 @@
 #! /usr/bin/env bash
 
+source tools/zpm_env quiet
+
 tag="doit-test"
 echo "$tag: in bash script, starting..."
 # echo "args : $@"
@@ -13,8 +15,9 @@ if [ "$1" == "immediate" ]; then
   "$pyexe" sample/immediate_mode.py
 elif [ "$1" == "normal" ]; then
   "$pyexe" sample/normal_mode.py
-elif [ "$1" == "dev" ]; then
-  "$pyexe" sample/dev.py
 else
-  "$pyexe" sample/main.py "$@"
+  # "$pyexe" sample/main.py dev
+  rm -rf out/coverage
+  coverage run --source=src sample/main.py dev
+  coverage html
 fi

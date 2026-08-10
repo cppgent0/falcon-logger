@@ -16,8 +16,6 @@ class ModeNormalFacet(ModeBaseFacet):
         super().__init__()
 
         # === runner() related
-        ## file pointer to destination file or stdout
-        self._fp = None
         ## the bg thread used to run
         self._thread = None
         ## the queue used
@@ -42,9 +40,9 @@ class ModeNormalFacet(ModeBaseFacet):
     def _init(self):
         # initialize destination file pointer
         if cfg.path is None:
-            self._fp = sys.stdout
+            cfg.fp = sys.stdout
         else:
-            self._fp = open(cfg.path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
+            cfg.fp = open(cfg.path, 'w', encoding='UTF-8')  # pylint: disable=consider-using-with
 
         self._init_thread()
 
@@ -65,7 +63,7 @@ class ModeNormalFacet(ModeBaseFacet):
     # @return None
     def save(self):  # pylint: disable=too-many-branches, too-many-statements
         # if stdout or file is none/closed then nothing to do
-        if self._fp is None:  # pragma: no cover
+        if cfg.fp is None:  # pragma: no cover
             # coverage: can not be replicated
             # probably redundant to finish but do it anyway
             self._finished = True
@@ -76,7 +74,7 @@ class ModeNormalFacet(ModeBaseFacet):
         while count > 0:
             # in some closing/race conditions, the file may be closed in the middle of a loop
             # note this can be applied to stdout as well.
-            if self._fp.closed:  # pragma: no cover
+            if cfg.fp.closed:  # pragma: no cover
                 break
 
             try:
@@ -106,7 +104,7 @@ class ModeNormalFacet(ModeBaseFacet):
             # last call was a dot, so reset and print a newline ready for the new log line
             if cfg.dots != 0:
                 cfg.dots = 0
-                self._fp.write('\n')
+                cfg.fp.write('\n')
                 cfg.restore_config()
 
             if cfg.start_time == 0.0 and cfg.log_format not in [cfg.log_format_elapsed]:
@@ -122,16 +120,16 @@ class ModeNormalFacet(ModeBaseFacet):
 
             line1 = self.format.build_line(info)
             full_line = self.format.add_color_user_pfx(info, line1)
-            self._fp.write(full_line)
-            self._fp.write('\n')
+            cfg.fp.write(full_line)
+            cfg.fp.write('\n')
 
         # flush lines to stdout/file; protect with except in case
         try:
-            if not self._fp.closed:
-                self._fp.flush()
+            if not cfg.fp.closed:
+                cfg.fp.flush()
         except BrokenPipeError:  # pragma: no cover
             # coverage: rare case: if stdout/file is closed this will throw an exception
-            self._fp = None
+            cfg.fp = None
 
     # --------------------
     ## initialize and start the thread
@@ -177,10 +175,10 @@ class ModeNormalFacet(ModeBaseFacet):
             self.save()
 
             # close the file if necessary
-            if cfg.path and self._fp is not None:  # pragma: no cover
+            if cfg.path and cfg.fp is not None:  # pragma: no cover
                 # coverage: can't be replicated in UTs
-                self._fp.close()
-                self._fp = None
+                cfg.fp.close()
+                cfg.fp = None
 
     # --------------------
     ## If past max_dots, print a newline. Then print a dot.
@@ -197,12 +195,12 @@ class ModeNormalFacet(ModeBaseFacet):
             cfg.runner_cfg.max_count = 1
 
         if cfg.dots >= cfg.max_dots:
-            self._fp.write('\n')
+            cfg.fp.write('\n')
             cfg.dots = 0
 
         line1 = '.'
         full_line = self.format.add_color_user_pfx(info, line1)
-        self._fp.write(full_line)
+        cfg.fp.write(full_line)
         cfg.dots += 1
 
     # --------------------
@@ -212,5 +210,5 @@ class ModeNormalFacet(ModeBaseFacet):
     # @return None
     def _handle_full_dts(self, dts):
         full_dts = self.format.get_full_dts(dts)
-        self._fp.write(full_dts)
-        self._fp.write('\n')
+        cfg.fp.write(full_dts)
+        cfg.fp.write('\n')
