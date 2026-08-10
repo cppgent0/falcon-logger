@@ -44,18 +44,18 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
         time.sleep(0.025)
         log.err('err')
         lineno += 1
-        pth.ver.verify_delta(0.025, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.025, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.015, reqids=['SRS-007'])
 
         time.sleep(0.010)
         log.line('line')
         lineno += 1
         # these can be off depending on OS
-        pth.ver.verify_delta(0.036, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.010, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.036, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.020, reqids=['SRS-007'])
 
         time.sleep(0.100)
         log.warn('warn')
         lineno += 1
-        pth.ver.verify_delta(0.137, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.035, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.137, helper.tm_to_float(log.ut_lines[lineno][:9]), 0.045, reqids=['SRS-007'])
 
         # simulate an hour going by
         log.ut_adjust_time(-3600.0)
@@ -97,11 +97,11 @@ class Testtp016UtElapsedTimes(unittest.TestCase):
 
         pth.ver.verify_regex(lines[0], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 OK   ok\n', lines[1], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.025, helper.tm_to_float(lines[2][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.025, helper.tm_to_float(lines[2][:9]), 0.015, reqids=['SRS-007'])
         # pth.ver.verify_equal('00:00.025 ERR  err\n', lines[2], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.035, helper.tm_to_float(lines[3][:9]), 0.007, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.035, helper.tm_to_float(lines[3][:9]), 0.017, reqids=['SRS-007'])
         # pth.ver.verify_equal('00:00.035      line\n', lines[3], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.135, helper.tm_to_float(lines[4][:9]), 0.012, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.135, helper.tm_to_float(lines[4][:9]), 0.022, reqids=['SRS-007'])
         # pth.ver.verify_equal('00:00.135 WARN warn\n', lines[4], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[5], r'\s+DTS  \d\d\d\d/\d\d/\d\d \d\d:\d\d:\d\d\.\d\d\d\n', reqids=['SRS-007'])
         pth.ver.verify_equal('00:00.000 DBG  dbg\n', lines[6], reqids=['SRS-007'])

@@ -79,11 +79,16 @@ class Cfg:
         sys.stdout.write(f'BUG abort {msg}' + '\n')
         self.flush_all()
 
+        self.close_file()
+        sys.exit(1)
+
+    # --------------------
+    ## close the file, if any
+    # @return None
+    def close_file(self):
         if self.fp is not None:
             self.fp.close()
             self.fp = None
-
-        sys.exit(1)
 
     # --------------------
     ## flush stdout

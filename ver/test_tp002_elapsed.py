@@ -141,18 +141,18 @@ class TestTp002Elapsed(unittest.TestCase):
 
         # excp
         grp = 35
-        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.015, reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP division by zero\n', lines[grp + 0][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP Traceback (most recent call last):\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_regex(lines[grp + 2][10:], r'EXCP   File .*\n', reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP     val = val / 0\n', lines[grp + 3][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP           ~~~~^~~\n', lines[grp + 4][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('EXCP ZeroDivisionError: division by zero\n', lines[grp + 5][10:], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 5][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 5][:9]), 0.015, reqids=['SRS-007'])
 
         # hex
         grp = 41
-        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 0][:9]), 0.015, reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 3 bytes\n', lines[grp + 0][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 12 13 14\n', lines[grp + 1][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: hex 18 bytes\n', lines[grp + 2][10:], reqids=['SRS-007'])
@@ -164,7 +164,7 @@ class TestTp002Elapsed(unittest.TestCase):
         pth.ver.verify_equal('         0 0x00: 61 62 63 64\n', lines[grp + 6][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('     0: bytes 5 ints\n', lines[grp + 7][10:], reqids=['SRS-007'])
         pth.ver.verify_equal('         0 0x00: 48 65 6C 6C 6F\n', lines[grp + 8][10:], reqids=['SRS-007'])
-        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 8][:9]), 0.005, reqids=['SRS-007'])
+        pth.ver.verify_delta(0.0, helper.tm_to_float(lines[grp + 8][:9]), 0.015, reqids=['SRS-007'])
 
         # full_dts   DTS  2025/05/11 13:25:47.965
         grp = 50

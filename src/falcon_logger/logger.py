@@ -182,6 +182,8 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
             self._mode_facet.save()
         except Exception:  # pylint: disable=broad-exception-caught # pragma: no cover
             pass
+
+        # do any other cleanup required by the facet
         self._mode_facet.term_step2()
 
     # --------------------

@@ -25,7 +25,12 @@ class ModeBothFacet(ModeBaseFacet):
     def save(self):
         cfg.flush_all()
 
-    # no term_step2() needed
+    # --------------------
+    ## close the file if any
+    #
+    # @return None
+    def term_step2(self):
+        cfg.close_file()
 
     # --------------------
     ## callback function to log a line in both mode
