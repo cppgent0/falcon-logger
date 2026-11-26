@@ -196,7 +196,7 @@ self._log.set_format('elapsed')  # the default format
 # === except ZeroDivisionError as excp:
 # ===   self._log.exception(excp)
 00.000 EXCP Traceback (most recent call last):
-00.000 EXCP   File "/home/arrizza/projects/web/falcon-logger/sample/main.py", line 135, in _log_all
+00.000 EXCP   File "/home/arrizza/projects/web/python-falcon-logger/sample/main.py", line 135, in _log_all
 00.000 EXCP     val = val / 0
 00.000 EXCP ZeroDivisionError: division by zero
 
