@@ -506,3 +506,15 @@ class FalconLogger:  # pylint: disable=too-many-public-methods
     # @return None
     def ut_adjust_time(self, delta):
         cfg.start_time += delta
+
+    # --------------------
+    ## UT only: print ut_lines to stdout.
+    # usually for debug purposes
+    #
+    # @return None
+    def ut_print(self):
+        # @cond
+        print(f'UT   #ut_lines: {len(self.ut_lines)}', flush=True)
+        for lineno, line in enumerate(self.ut_lines):
+            print(f'UT   {lineno: >3}] {line}', flush=True)
+        # @endcond
